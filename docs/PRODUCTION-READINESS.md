@@ -26,3 +26,5 @@ The machine-readable [release gate manifest](../manifests/release-gates.json) dr
 The [second hardening pass](audits/release-hardening-pass-2.md) records the source-cache integrity, receipt, transport and release-gate regression checks.
 
 The [third hardening pass](audits/release-hardening-pass-3.md) records local update, dispatch revalidation and packaged CI evidence.
+
+The [fourth hardening pass](audits/release-hardening-pass-4.md) records bounded runtime verification, checkout-scoped receipts, MCP stream shutdown and release publication checks.

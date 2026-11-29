@@ -153,6 +153,12 @@ test('packaging refuses a linked dist and an active build lock', async () => {
     const busy = packageResult();
     assert.notEqual(busy.status, 0);
     assert.match(busy.stderr, /holds dist\/\.package-lock/);
+    await writeFile(join(fixture, '.cursor-plugin', 'plugin.json'), JSON.stringify({ version: '../not-a-version' }));
+    git('add', '.cursor-plugin/plugin.json');
+    git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'Invalid version fixture');
+    const invalid = packageResult();
+    assert.notEqual(invalid.status, 0);
+    assert.match(invalid.stderr, /Invalid release version/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

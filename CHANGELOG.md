@@ -27,3 +27,10 @@
 - Recheck the workspace binding and runtime immediately before dispatch.
 - Make workspace disable repeatable and test the extracted archive in CI.
 - Reduce redundant reads and bound parallel file checks during source verification.
+
+### Fourth hardening pass
+
+- Bound runtime hashing by committed executable byte lengths and reject wrong-size offline archives before copying.
+- Scope MCP receipts to the bound checkout while retaining operator access to historical receipts.
+- Close MCP sessions cleanly when their output reader disappears.
+- Serialize package writes, validate the release version, and publish checksums after staging.

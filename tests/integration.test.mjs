@@ -320,8 +320,8 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const bin = join(home, '.local', 'bin');
     await mkdir(bin, { recursive: true });
     const copy = join(bin, 'kujo');
-    const shellPath = "'" + binary.replaceAll("'", "'\\''") + "'";
-    const forwarder = '#!/bin/sh\nexec ' + shellPath + ' "$@"\n';
+    const shellLiteral = value => "'" + value.replaceAll("'", "'\\''") + "'";
+    const forwarder = '#!/bin/sh\nexec ' + shellLiteral(binary) + ' "$@"\n';
     await writeFile(copy, forwarder, { mode: 0o700 });
     const fixture = join(dir, 'runtime-plugin');
     await mkdir(fixture);
@@ -335,7 +335,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     try {
       assert.equal((await client.call('kujo_doctor')).ok, true);
       const marker = join(dir, 'changed-runtime-executed');
-      await writeFile(copy, '#!/bin/sh\n/usr/bin/touch "' + marker + '"\nprintf "{}\\n"\n');
+      await writeFile(copy, '#!/bin/sh\n/usr/bin/touch ' + shellLiteral(marker) + '\nprintf "{}\\n"\n');
       await chmod(copy, 0o700);
       const status = await client.call('kujo_doctor');
       assert.equal(status.code, 'runtime_missing');
@@ -381,7 +381,9 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(lines.some(frame => frame.id === 2), false);
   });
   await t.test('a disconnected MCP output consumer shuts down the session cleanly', { timeout: 8000 }, async () => {
-    const child = spawn(process.execPath, ['src/host/mcp.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, ['src/host/mcp.mjs'], {
+      cwd: plugin, env, stdio: ['pipe', 'pipe', 'pipe'], timeout: 6000,
+    });
     const closed = once(child, 'close');
     let stderr = '';
     child.stderr.setEncoding('utf8').on('data', data => { stderr += data; });
