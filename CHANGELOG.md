@@ -34,3 +34,9 @@
 - Scope MCP receipts to the bound checkout while retaining operator access to historical receipts.
 - Close MCP sessions cleanly when their output reader disappears.
 - Serialize package writes, validate the release version, and publish checksums after staging.
+
+### Fifth hardening pass
+
+- Invalidate pending workspace admission when Cursor reports changed roots.
+- Choose a ready local Ability for the first-run demo under custom profiles.
+- Validate dependency revisions in local execution evidence and check the CLI registration, tool inventory and removal transcript.
