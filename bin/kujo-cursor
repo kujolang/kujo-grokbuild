@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+export PATH
+if ! command -v node >/dev/null 2>&1; then
+  echo 'Kujo Cursor requires Node.js 22 or newer for the native stdio transport.' >&2
+  exit 1
+fi
+if [ "${1-}" = mcp ]; then
+  exec node "$root/src/host/mcp.mjs"
+fi
+exec node "$root/src/bootstrap/setup.mjs" "$@"

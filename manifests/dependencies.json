@@ -1,0 +1,63 @@
+{
+  "runtime_version": "1.10.0",
+  "runtimes": {
+    "linux-arm64": {
+      "url": "https://github.com/kujolang/kujo/releases/download/v1.10.0/kujo-v1.10.0-linux-arm64.tar.gz",
+      "asset": "kujo-v1.10.0-linux-arm64.tar.gz",
+      "sha256": "8bb5ff20076ac268d8d6f7622d569bf4ae61b180ff67f40ffd53e54f147980f9",
+      "binary_sha256": "99affb696128132376c122c8cac72f1017cef420bc90f945d8b897798b390964",
+      "bytes": 20316215
+    },
+    "linux-x64": {
+      "url": "https://github.com/kujolang/kujo/releases/download/v1.10.0/kujo-v1.10.0-linux-x64.tar.gz",
+      "asset": "kujo-v1.10.0-linux-x64.tar.gz",
+      "sha256": "a2ad3ebb599ef860281f3b30fa229586c2131b1cdd3bffba636ae8cb256b967a",
+      "binary_sha256": "9b5e06325724f0cb1a0c1b7ce6903c42def58712f3ce1926d34aa005ef2cc519",
+      "bytes": 21104411
+    },
+    "macos-arm64": {
+      "url": "https://github.com/kujolang/kujo/releases/download/v1.10.0/kujo-v1.10.0-macos-arm64.tar.gz",
+      "asset": "kujo-v1.10.0-macos-arm64.tar.gz",
+      "sha256": "cd6b03b2b59e1396452b7210e9fb83b47107efd69afd3722d79ff33e4c181900",
+      "binary_sha256": "5a864dd84ae9591b5ce4bdab89fd40d9afe281b0d15595376cfb5e1fe2c4f231",
+      "bytes": 19327609
+    },
+    "macos-x64": {
+      "url": "https://github.com/kujolang/kujo/releases/download/v1.10.0/kujo-v1.10.0-macos-x64.tar.gz",
+      "asset": "kujo-v1.10.0-macos-x64.tar.gz",
+      "sha256": "5c4f596df64c0e617b3cf735da9db9a0d1183432b511dcf0ba88d48f87677260",
+      "binary_sha256": "3cab11522ed34d22be09d33ac16d5c4af9887ec0e70f8c4ef93818864d514c14",
+      "bytes": 20168901
+    }
+  },
+  "sources": {
+    "ability": {
+      "revision": "13106032028d1f89645352b64d48f45b2cecaffe",
+      "url": "https://codeload.github.com/kujolang/ability/tar.gz/13106032028d1f89645352b64d48f45b2cecaffe",
+      "sha256": "a0117e880533394bf467ef58461d43812fe850f9ac5abbff38971b95ef48db1a",
+      "asset": "ability.tar.gz",
+      "bytes": 105354
+    },
+    "patchbrief": {
+      "revision": "92c5cc833730dc427b54a069e9a275bad5969ddc",
+      "url": "https://codeload.github.com/kujolang/patchbrief/tar.gz/92c5cc833730dc427b54a069e9a275bad5969ddc",
+      "sha256": "8c8bb3a14ae597e2ab5fa0bfb4ce3de18a4bc848bdf54a004ebb93814f2b9bd6",
+      "asset": "patchbrief.tar.gz",
+      "bytes": 107086
+    },
+    "changebucket": {
+      "revision": "030eea63c60449f82c9ba2680227485d318fdb6d",
+      "url": "https://codeload.github.com/kujolang/changebucket/tar.gz/030eea63c60449f82c9ba2680227485d318fdb6d",
+      "sha256": "2089c21a9f50d8df37ae68fab4fac4dbfdfd2b16c185fde82020f1bf3a5f20da",
+      "asset": "changebucket.tar.gz",
+      "bytes": 56999
+    },
+    "shipcheck": {
+      "revision": "7eedd9e02d8730d65e06e16f4984d909d23539bc",
+      "url": "https://codeload.github.com/kujolang/shipcheck/tar.gz/7eedd9e02d8730d65e06e16f4984d909d23539bc",
+      "sha256": "927707b3263a403c7a3adfc7967536e7345198ffa90c215f8b2c297e3fc9ae11",
+      "asset": "shipcheck.tar.gz",
+      "bytes": 41538
+    }
+  }
+}

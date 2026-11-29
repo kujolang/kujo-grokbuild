@@ -1,0 +1,55 @@
+from cursor_catalog import configured, discover, failure, find, load_json, public_ability, request, value
+from cursor_receipts import receipts
+
+func status(data, config, runtime) {
+    ready := 0
+    profile := value(config, "profile", "essentials")
+    for row in data {
+        item := public_ability(row, profile, config, runtime["ship_ready"])
+        if item["ready"] { ready = ready + 1 }
+    }
+    return {
+        "ok": true, "profile": profile, "mode": value(config, "mode", "passive"),
+        "execution": "local", "provider": "Cursor-managed", "catalog_entries": len(data),
+        "runtime_installed": runtime["installed"], "workspace_bound": configured(config),
+        "ready_local_abilities": ready, "workspace": value(config, "repository", null),
+        "workspace_state": runtime["workspace_state"]
+    }
+}
+
+func dispatch(req) {
+    input := req["input"]
+    config := req["config"]
+    runtime := req["runtime"]
+    root := req["plugin"]
+    tool := req["tool"]
+    if tool == "kujo_receipts" {
+        if configured(config) == false { return failure("workspace_unbound", "Select a trusted local workspace via setup.") }
+        return receipts(config, input)
+    }
+    data := load_json(root, "manifests/catalog.json", 1048576)
+    if tool == "kujo_discover" { return discover(data, input, config, runtime["ship_ready"]) }
+    if tool == "kujo_status" { return status(data, config, runtime) }
+    if tool == "kujo_doctor" {
+        info := status(data, config, runtime)
+        info["setup"] = ["Run the bundled bin/kujo-cursor plan from a terminal.",
+            "Use bin/kujo-cursor setup --workspace /absolute/trusted/repo after reviewing the plan.",
+            "Use --ship during setup to include the optional ShipCheck scan."]
+        info["dependency_probes"] = runtime["dependency_probes"]
+        return info
+    }
+    entry := find(data, input["id"])
+    if len(entry) == 0 { return failure("capability_unknown", "Use kujo_discover to find an exact ID.") }
+    if tool == "kujo_inspect" {
+        if entry["kind"] != "ability" { return {"ok": true, "capability": entry} }
+        parity := load_json(root, "manifests/parity.json", 2097152)
+        return {"ok": true, "capability": find(parity["abilities"], entry["id"]),
+            "availability": public_ability(entry, value(config, "profile", "essentials"), config, runtime["ship_ready"])}
+    }
+    if entry["execution"] != "repository_review" {
+        return failure("binding_unavailable", "This capability has no admitted local execution binding. Inspect its canonical source.")
+    }
+    return failure("workspace_unbound", "Select a trusted local workspace and verify dependencies using kujo_doctor.")
+}
+
+print(to_json(dispatch(request())))

@@ -1,0 +1,164 @@
+import { execFile } from 'node:child_process';
+import { cp, lstat, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { parseArgs, promisify } from 'node:util';
+import {
+  artifactDirectory, base, fileDigest, localIds, lock, modes, plugin, privateDirectory,
+  profiles, readRuntime, safePath, sourceReady, target, trustedGitDirectory, workspacePaths,
+} from '../host/platform.mjs';
+
+const run = promisify(execFile);
+const upstream = { PATH: safePath, LANG: 'C' };
+const sourceEntry = {
+  ability: 'packs/repository_review/runtime.kujo',
+  patchbrief: 'patchbrief.kujo',
+  changebucket: 'changebucket.kujo',
+  shipcheck: 'shipcheck.kujo',
+};
+const payload = ['.cursor-plugin', 'assets', 'bin', 'commands', 'rules', 'skills', 'manifests',
+  'src', 'mcp.json', 'LICENSE', 'README.md'];
+
+async function download(stage, pin) {
+  const archive = join(stage, pin.asset);
+  const offline = process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS;
+  if (offline) {
+    const source = join(resolve(offline), pin.asset);
+    if (!(await lstat(source)).isFile()) throw new Error(`Missing offline artifact: ${pin.asset}`);
+    await cp(source, archive, { errorOnExist: true, force: false });
+  } else {
+    await run('/usr/bin/curl', ['-q', '--proto', '=https', '--proto-redir', '=https', '--fail',
+      '--location', '--silent', '--show-error', '--max-time', '120', '--max-filesize', String(pin.bytes),
+      '--output', archive, pin.url], { timeout: 125000, env: upstream });
+  }
+  if ((await lstat(archive)).size !== pin.bytes || await fileDigest(archive) !== pin.sha256) {
+    throw new Error(`Dependency integrity check failed for ${pin.asset}.`);
+  }
+  return archive;
+}
+
+async function installArtifact(pin, entry, runtime = false) {
+  const destination = artifactDirectory(pin);
+  const parent = dirname(destination);
+  await privateDirectory(parent, true);
+  const stage = await mkdtemp(join(parent, '.stage-'));
+  try {
+    const archive = await download(stage, pin);
+    const content = await privateDirectory(join(stage, 'content'), true);
+    await run('/usr/bin/tar', ['-xzf', archive, '-C', content, '--no-same-owner',
+      ...(!runtime ? ['--strip-components=1'] : [])], { timeout: 30000, env: upstream });
+    const installed = join(content, entry);
+    if (!(await lstat(installed)).isFile() || (runtime && await fileDigest(installed) !== pin.binary_sha256)) {
+      throw new Error(`Pinned asset did not contain its expected entry: ${entry}.`);
+    }
+    try { await rename(content, destination); }
+    catch (error) {
+      if (!['EEXIST', 'ENOTEMPTY'].includes(error.code)) throw error;
+      await privateDirectory(destination);
+      if (!(await lstat(join(destination, entry))).isFile() ||
+          runtime && await fileDigest(join(destination, entry)) !== pin.binary_sha256) {
+        throw new Error(`An existing cached asset at ${destination} needs operator review.`);
+      }
+    }
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
+}
+
+async function plan(ship) {
+  const pin = lock.runtimes[target];
+  if (!pin) throw new Error(`Unsupported local execution target: ${target}.`);
+  const reuse = await readRuntime();
+  const steps = [];
+  if (!reuse) steps.push({ pin, entry: 'kujo', runtime: true });
+  for (const [repo, entry] of Object.entries(sourceEntry)) {
+    if (repo === 'shipcheck' && !ship) continue;
+    if (!await sourceReady(repo, entry)) steps.push({ pin: lock.sources[repo], entry });
+  }
+  return { reuse, steps };
+}
+
+async function configure(root, values, custom) {
+  await privateDirectory(join(base, 'workspaces'), true);
+  const paths = workspacePaths(root);
+  await privateDirectory(paths.state, true);
+  for (const sub of ['receipts', 'home', 'audit']) await privateDirectory(join(paths.state, sub), true);
+  const staged = await mkdtemp(join(paths.state, '.config-'));
+  try {
+    const config = { schema: 'kujo.cursor.workspace/v1', repository: root,
+      profile: values.profile, mode: values.mode, ship: values.ship, custom };
+    const file = join(staged, 'config.json');
+    await writeFile(file, JSON.stringify(config, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
+    await rename(file, paths.config);
+  } finally {
+    await rm(staged, { recursive: true, force: true });
+  }
+}
+
+async function installPlugin() {
+  const parent = join(homedir(), '.cursor', 'plugins', 'local');
+  const destination = join(parent, 'kujo-cursor');
+  await lstat(destination).then(
+    () => { throw new Error('Kujo Cursor already exists in local plugins. Move the previous folder aside before updating.'); },
+    error => { if (error.code !== 'ENOENT') throw error; },
+  );
+  await privateDirectory(parent, true);
+  const stage = await mkdtemp(join(dirname(parent), '.kujo-cursor-'));
+  try {
+    for (const name of payload) await cp(join(plugin, name), join(stage, name), { recursive: true, force: false });
+    await rename(stage, destination);
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
+  return { installed: destination, next: 'Reload Cursor and enable the Kujo MCP server in Customize.' };
+}
+
+async function main() {
+  const [command, ...args] = process.argv.slice(2);
+  const { values } = parseArgs({ args, options: {
+    workspace: { type: 'string' }, profile: { type: 'string', default: 'essentials' },
+    mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
+    ship: { type: 'boolean', default: false },
+  } });
+  if (!command || command === 'help') {
+    return { commands: ['plan [--ship]', 'setup --workspace /absolute/trusted/repo [--ship] [--profile essentials]',
+      'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin',
+      'disable-workspace --workspace /absolute/trusted/repo'] };
+  }
+  if (command === 'install-plugin') return installPlugin();
+  if (command === 'disable-workspace') {
+    if (!values.workspace) throw new Error('Specify --workspace.');
+    await privateDirectory(base);
+    await privateDirectory(join(base, 'workspaces'));
+    const { config, state } = workspacePaths(await trustedGitDirectory(resolve(values.workspace)));
+    await privateDirectory(state);
+    const disabled = await mkdtemp(join(state, '.disabled-'));
+    await rename(config, join(disabled, 'config.json'));
+    return { workspace: 'disabled', receipts: join(state, 'receipts') };
+  }
+  if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-cursor help.');
+  if (!profiles.includes(values.profile) || !modes.includes(values.mode) ||
+      values.ability.some(id => !localIds.includes(id)) ||
+      (values.ability.length && values.profile !== 'custom')) throw new Error('Invalid profile, mode or custom Ability.');
+  let repository;
+  if (command === 'setup') {
+    if (!values.workspace) throw new Error('Setup requires an operator-selected --workspace.');
+    repository = await trustedGitDirectory(resolve(values.workspace));
+  }
+  const { reuse, steps } = await plan(values.ship);
+  const summary = { target, runtime: lock.runtime_version, pinned_runtime_reused: Boolean(reuse),
+    download_bytes: steps.reduce((sum, item) => sum + item.pin.bytes, 0),
+    artifacts: steps.map(({ pin }) => ({ asset: pin.asset, sha256: pin.sha256 })), os_git: '/usr/bin/git',
+    kennel: 'Independent and optional for local review' };
+  if (command === 'plan') return summary;
+  await run('/usr/bin/git', ['--version'], { env: upstream, timeout: 5000 });
+  await privateDirectory(base, true);
+  for (const { pin, entry, runtime } of steps) await installArtifact(pin, entry, runtime);
+  if (!await readRuntime()) throw new Error('Installed Kujo runtime fingerprint could not be verified.');
+  await configure(repository, values, [...new Set(values.ability)]);
+  return { ...summary, repository, profile: values.profile, mode: values.mode,
+    next: 'Reload Cursor and invoke kujo_doctor from the selected workspace.' };
+}
+
+try { console.log(JSON.stringify(await main(), null, 2)); }
+catch (error) { console.error(error.message); process.exitCode = 1; }

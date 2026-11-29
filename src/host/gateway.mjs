@@ -1,0 +1,113 @@
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  artifactDirectory, base, lock, localIds, plugin, privateDirectory, readRuntime,
+  safePath, sourceReady, target, trustedGitDirectory, workspaceConfig,
+} from './platform.mjs';
+
+const dependencies = {
+  ability: 'packs/repository_review/runtime.kujo',
+  patchbrief: 'patchbrief.kujo',
+  changebucket: 'changebucket.kujo',
+  shipcheck: 'shipcheck.kujo',
+};
+const fail = (code, message) => ({ ok: false, code, message });
+
+async function workspace(roots) {
+  if (!roots) return { config: {}, workspace_state: 'host_roots_unavailable' };
+  if (roots.length !== 1 || typeof roots[0]?.uri !== 'string') {
+    return { config: {}, workspace_state: 'single_local_root_required' };
+  }
+  try {
+    const uri = new URL(roots[0].uri);
+    if (uri.protocol !== 'file:' || uri.host || uri.search || uri.hash) throw new Error('Nonlocal root');
+    const root = await trustedGitDirectory(fileURLToPath(uri));
+    return { config: await workspaceConfig(root), workspace_state: 'operator_bound' };
+  } catch {
+    return { config: {}, workspace_state: 'workspace_unbound' };
+  }
+}
+
+function worker(binary, entry, request, moduleRoot) {
+  const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
+    '--untrusted', '--allow-fs-read'];
+  if (moduleRoot) argv.push('--allow-fs-write', '--allow-process-exec', '--allow-env-read', '--allow-clock');
+  return new Promise(resolve => {
+    const child = spawn(binary, argv, {
+      cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}) },
+      stdio: ['pipe', 'pipe', 'ignore'], detached: true,
+    });
+    let bytes = 0;
+    let error = null;
+    const chunks = [];
+    const stop = () => {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
+    };
+    const deadline = setTimeout(() => { error = 'worker_deadline'; stop(); }, 40000);
+    child.stdout.on('data', chunk => {
+      bytes += chunk.length;
+      if (bytes > 524288) {
+        error = 'worker_output_limit';
+        stop();
+      } else chunks.push(chunk);
+    });
+    child.on('error', () => { error = 'runtime_start_failed'; });
+    child.stdin.on('error', () => {});
+    child.on('close', status => {
+      clearTimeout(deadline);
+      if (status === 0 && !error) {
+        try { resolve(JSON.parse(Buffer.concat(chunks))); return; } catch { error = 'worker_invalid_result'; }
+      }
+      resolve({ ...fail(error || 'worker_failed', 'Kujo did not return a confirmed result. Check receipts before retrying.'), invocation_id: request.invocation_id });
+    });
+    child.stdin.end(JSON.stringify(request));
+  });
+}
+
+export function createGateway() {
+  const session_id = randomUUID();
+  let runtime;
+  return async (tool, input, roots, cancelled) => {
+    const binary = await (runtime ||= readRuntime());
+    if (!binary) {
+      if (tool === 'kujo_doctor' || tool === 'kujo_status') {
+        return { ...fail('runtime_missing', 'Run the bundled bin/kujo-cursor plan, then setup. Reload Cursor after installation.'),
+          platform: target, required_runtime: lock.runtime_version };
+      }
+      return fail('runtime_missing', 'Use kujo_doctor for setup instructions.');
+    }
+    const context = await workspace(roots);
+    const config = context.config;
+    const dependency_probes = {};
+    for (const [name, path] of Object.entries(dependencies)) dependency_probes[name] = await sourceReady(name, path);
+    const installed = dependency_probes.ability && dependency_probes.patchbrief && dependency_probes.changebucket;
+    const ship_ready = config.ship === true && dependency_probes.shipcheck;
+    const invocation_id = `${Date.now()}-${randomUUID()}`;
+    const request = { tool, input, plugin, config, session_id, invocation_id,
+      runtime: { installed, ship_ready, dependency_probes, workspace_state: context.workspace_state } };
+
+    if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
+    const live = config.repository && installed && localIds.includes(input.id) &&
+      (input.id !== localIds[2] || ship_ready);
+    if ((tool === 'kujo_inspect' || tool === 'kujo_execute') && live) {
+      await privateDirectory(base);
+      const pack = { repository: config.repository, kujo: binary, git: '/usr/bin/git',
+        path: safePath, home: join(config.state, 'home'), revisions: {} };
+      for (const name of ['patchbrief', 'changebucket', ...(ship_ready ? ['shipcheck'] : [])]) {
+        const pin = lock.sources[name];
+        pack[name] = artifactDirectory(pin);
+        pack.revisions[`${name}.kujo`] = pin.revision;
+      }
+      pack.revisions.ability = lock.sources.ability.revision;
+      request.pack = pack;
+      if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
+      return worker(binary, 'review.kujo', request, artifactDirectory(lock.sources.ability));
+    }
+    if (tool === 'kujo_execute' && config.repository && localIds.includes(input.id)) {
+      return fail('dependency_missing', 'Run setup with the optional product enabled, or inspect dependency readiness with kujo_doctor.');
+    }
+    return worker(binary, 'gateway.kujo', request);
+  };
+}
