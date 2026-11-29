@@ -1,0 +1,6 @@
+from cursor_catalog import request
+from cursor_receipts import read_receipt
+
+data := request()
+config := {"state": data["state"], "repository": data["repository"]}
+print(to_json(read_receipt(config, data["id"], true)))

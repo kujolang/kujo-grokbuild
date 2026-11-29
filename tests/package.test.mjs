@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +37,10 @@ test('parity inventory covers every Hermes entry and preserves source schema var
   assert.equal(parity.abilities.filter(item => item.hermes_baseline).length, 51);
   assert.equal(parity.abilities.filter(item => item.execution === 'repository_review').length, 3);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
+  const discovery = await json('manifests/discovery.json');
+  const fields = ['id', 'title', 'kind', 'category', 'owner', 'execution', 'status', 'profiles'];
+  assert.deepEqual(discovery, catalog.map(item => Object.fromEntries(fields.map(key => [key, item[key]]))));
+  assert.ok((await read('manifests/discovery.json')).length < (await read('manifests/catalog.json')).length);
   for (const id of ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan']) {
     const row = parity.abilities.find(item => item.id === id);
     assert.equal(row.hermes_baseline, true);
@@ -80,4 +84,13 @@ test('local documentation links resolve', async () => {
       await access(join(plugin, parent, target));
     }
   }
+});
+
+test('production gate reports unsatisfied requirements and exits nonzero', async () => {
+  const gate = await json('manifests/release-gates.json');
+  const blocked = gate.gates.filter(row => row.status === 'blocked').map(row => row.id);
+  const result = spawnSync('kujo', ['run', 'scripts/release_gate.kujo', '--untrusted', '--allow-fs-read'],
+    { cwd: plugin, encoding: 'utf8' });
+  assert.equal(result.status, blocked.length ? 1 : 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), { ready: blocked.length === 0, gates_checked: gate.gates.length, blocked });
 });

@@ -4,12 +4,12 @@ import { lstat, mkdir, open, readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { modes, profiles } from './profiles.mjs';
 
 export const plugin = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
 export const lock = JSON.parse(await readFile(join(plugin, 'manifests/dependencies.json'), 'utf8'));
 export const target = `${process.platform === 'darwin' ? 'macos' : process.platform}-${process.arch}`;
 export const base = process.env.KUJO_CURSOR_STATE || join(homedir(), '.local', 'share', 'kujo-cursor');
-import { modes, profiles } from './profiles.mjs';
 export { modes, profiles };
 export const localIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
@@ -42,16 +42,16 @@ export function workspacePaths(root) {
 
 export async function trustedGitDirectory(path) {
   const root = await realpath(path);
-  const stat = await lstat(root);
-  const metadata = await lstat(join(root, '.git'));
-  if (!stat.isDirectory() || !metadata.isDirectory() || stat.uid !== process.getuid?.() ||
-      metadata.uid !== process.getuid?.() || ((stat.mode | metadata.mode) & 0o022)) {
+  const [stat, metadata] = await Promise.all([lstat(root, { bigint: true }), lstat(join(root, '.git'), { bigint: true })]);
+  const uid = BigInt(process.getuid());
+  if (!stat.isDirectory() || !metadata.isDirectory() || stat.uid !== uid ||
+      metadata.uid !== uid || ((stat.mode | metadata.mode) & 0o022n)) {
     throw new Error('Choose a locally owned Git checkout with a regular private .git directory.');
   }
-  return root;
+  return { root, identity: [stat.dev, stat.ino, metadata.dev, metadata.ino].join(':') };
 }
 
-export async function workspaceConfig(root) {
+export async function workspaceConfig({ root, identity }) {
   await privateDirectory(base);
   await privateDirectory(join(base, 'workspaces'));
   const paths = workspacePaths(root);
@@ -66,7 +66,13 @@ export async function workspaceConfig(root) {
     const { bytesRead } = await handle.read(bytes);
     if (bytesRead > 4096) throw new Error('Oversized config');
     const data = JSON.parse(bytes.subarray(0, bytesRead));
-    if (data.schema !== 'kujo.cursor.workspace/v1' || data.repository !== root ||
+    if (data.schema === 'kujo.cursor.workspace/v1' ||
+        data.schema === 'kujo.cursor.workspace/v2' && data.workspace_identity !== identity) {
+      const error = new Error('Confirm this checkout by rerunning setup.');
+      error.code = 'workspace_rebind_required';
+      throw error;
+    }
+    if (data.schema !== 'kujo.cursor.workspace/v2' || data.repository !== root ||
         !profiles.includes(data.profile) || !modes.includes(data.mode) ||
         typeof data.ship !== 'boolean' || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
         !data.custom.every(id => localIds.includes(id))) {
@@ -79,7 +85,25 @@ export async function workspaceConfig(root) {
   }
 }
 
-export async function readRuntime() {
+function isExecutable(stat) {
+  return stat.isFile() && (stat.mode & 0o022n) === 0n && (stat.mode & 0o111n) !== 0n &&
+    (stat.uid === BigInt(process.getuid()) || stat.uid === 0n);
+}
+
+function fileIdentity(stat) {
+  return [stat.dev, stat.ino, stat.size, stat.mode, stat.uid, stat.mtimeNs, stat.ctimeNs].join(':');
+}
+
+export async function runtimeUnchanged(runtime) {
+  try {
+    const stat = await lstat(runtime.path, { bigint: true });
+    return isExecutable(stat) && fileIdentity(stat) === runtime.identity;
+  } catch {
+    return false;
+  }
+}
+
+export async function verifyRuntime() {
   const pin = lock.runtimes[target];
   if (!pin) return null;
   const candidates = [join(artifactDirectory(pin), 'kujo'), join(homedir(), '.local', 'bin', 'kujo'),
@@ -87,15 +111,19 @@ export async function readRuntime() {
   for (const candidate of candidates) {
     try {
       const resolved = await realpath(candidate);
-      const stat = await lstat(resolved);
-      if (stat.isFile() && (stat.mode & 0o022) === 0 && (stat.mode & 0o111) !== 0 &&
-          (stat.uid === process.getuid?.() || stat.uid === 0) &&
-          await fileDigest(resolved) === pin.binary_sha256) return resolved;
+      const stat = await lstat(resolved, { bigint: true });
+      const record = { path: resolved, identity: fileIdentity(stat) };
+      if (isExecutable(stat) && await fileDigest(resolved) === pin.binary_sha256 &&
+          await runtimeUnchanged(record)) return record;
     } catch (error) {
       if (error.code !== 'ENOENT' && error.code !== 'EACCES') throw error;
     }
   }
   return null;
+}
+
+export async function readRuntime() {
+  return (await verifyRuntime())?.path ?? null;
 }
 
 export async function sourceReady(repo, entry) {

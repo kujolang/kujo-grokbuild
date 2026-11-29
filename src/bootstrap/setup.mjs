@@ -80,14 +80,14 @@ async function plan(ship) {
   return { reuse, steps };
 }
 
-async function configure(root, values, custom) {
+async function configure({ root, identity }, values, custom) {
   await privateDirectory(join(base, 'workspaces'), true);
   const paths = workspacePaths(root);
   await privateDirectory(paths.state, true);
   for (const sub of ['receipts', 'home', 'audit', 'observations']) await privateDirectory(join(paths.state, sub), true);
   const staged = await mkdtemp(join(paths.state, '.config-'));
   try {
-    const config = { schema: 'kujo.cursor.workspace/v1', repository: root,
+    const config = { schema: 'kujo.cursor.workspace/v2', repository: root, workspace_identity: identity,
       profile: values.profile, mode: values.mode, ship: values.ship, observe: values.observe, custom };
     const file = join(staged, 'config.json');
     await writeFile(file, JSON.stringify(config, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
@@ -143,14 +143,14 @@ async function installPlugin(selection, agents) {
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   const { values } = parseArgs({ args, options: {
-    workspace: { type: 'string' }, profile: { type: 'string', default: 'essentials' },
+    workspace: { type: 'string' }, 'invocation-id': { type: 'string' }, profile: { type: 'string', default: 'essentials' },
     mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
     ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
   } });
   if (!command || command === 'help') {
     return { commands: ['plan [--ship]', 'setup --workspace /absolute/trusted/repo [--ship] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin',
-      'demo --workspace /absolute/trusted/repo', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
+      'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
   }
   if (['install-plugin', 'install-specialists', 'install-observer'].includes(command)) {
     return installPlugin(command === 'install-plugin' ? 'cursor' : command.slice(8), values.agent);
@@ -160,7 +160,7 @@ async function main() {
   }
   if (command === 'demo') {
     if (!values.workspace) throw new Error('Specify --workspace.');
-    const root = await trustedGitDirectory(resolve(values.workspace));
+    const { root } = await trustedGitDirectory(resolve(values.workspace));
     const { createGateway } = await import('../host/gateway.mjs');
     const invoke = createGateway();
     const roots = [{ uri: pathToFileURL(root).href }];
@@ -169,11 +169,27 @@ async function main() {
     if (!result.ok) process.exitCode = 1;
     return { driver: 'local operator CLI', status, result };
   }
+  if (command === 'receipt') {
+    if (!values.workspace || !values['invocation-id']) throw new Error('Specify --workspace and --invocation-id.');
+    const { root } = await trustedGitDirectory(resolve(values.workspace));
+    await privateDirectory(base);
+    await privateDirectory(join(base, 'workspaces'));
+    const { state } = workspacePaths(root);
+    await privateDirectory(state);
+    const binary = await readRuntime();
+    if (!binary) throw new Error('The pinned Kujo runtime is required to verify a receipt.');
+    const { worker } = await import('../host/gateway.mjs');
+    const result = await worker(binary, 'export_receipt.kujo', { state, repository: root, id: values['invocation-id'] }, { maxOutput: 2097152 });
+    if (!result.ok) throw new Error(result.message);
+    process.stdout.write(result.receipt_bytes);
+    return;
+  }
   if (command === 'disable-workspace') {
     if (!values.workspace) throw new Error('Specify --workspace.');
     await privateDirectory(base);
     await privateDirectory(join(base, 'workspaces'));
-    const { config, state } = workspacePaths(await trustedGitDirectory(resolve(values.workspace)));
+    const { root } = await trustedGitDirectory(resolve(values.workspace));
+    const { config, state } = workspacePaths(root);
     await privateDirectory(state);
     const disabled = await mkdtemp(join(state, '.disabled-'));
     await rename(config, join(disabled, 'config.json'));
@@ -198,10 +214,15 @@ async function main() {
   await privateDirectory(base, true);
   for (const { pin, entry, runtime } of steps) await installArtifact(pin, entry, runtime);
   if (!await readRuntime()) throw new Error('Installed Kujo runtime fingerprint could not be verified.');
+  const current = await trustedGitDirectory(repository.root);
+  if (current.identity !== repository.identity) throw new Error('The Git checkout changed during setup. Reconfirm it and retry.');
   await configure(repository, values, [...new Set(values.ability)]);
-  return { ...summary, repository, profile: values.profile, mode: values.mode,
+  return { ...summary, repository: repository.root, profile: values.profile, mode: values.mode,
     next: 'Reload Cursor and invoke kujo_doctor from the selected workspace.' };
 }
 
-try { console.log(JSON.stringify(await main(), null, 2)); }
+try {
+  const result = await main();
+  if (result !== undefined) console.log(JSON.stringify(result, null, 2));
+}
 catch (error) { console.error(error.message); process.exitCode = 1; }

@@ -289,6 +289,8 @@ def main():
     counts = Counter(entry["kind"] for entry in index)
     write("manifests/ecosystem.json", list(snapshots.values()))
     write("manifests/catalog.json", index)
+    fields = ("id", "title", "kind", "category", "owner", "execution", "status", "profiles")
+    write("manifests/discovery.json", [{key: row[key] for key in fields} for row in index])
     write("manifests/parity.json", {"schema": "kujo.cursor.parity/v1", "counts": dict(counts),
                                   "hermes_reference": sum(r["hermes_baseline"] for r in entries), "abilities": entries})
     print(dict(counts))

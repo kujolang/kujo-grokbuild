@@ -1,0 +1,4882 @@
+[
+  {
+    "id": "kujo.ability.catalog.list",
+    "title": "List Kujo abilities",
+    "kind": "ability",
+    "category": "ability",
+    "owner": "ability",
+    "execution": "gateway",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.ability.receipts.list",
+    "title": "Inspect Ability receipts",
+    "kind": "ability",
+    "category": "ability",
+    "owner": "ability",
+    "execution": "gateway",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.casefile.failure.capture",
+    "title": "Capture failure evidence",
+    "kind": "ability",
+    "category": "casefile",
+    "owner": "casefile",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.changebucket.changes.measure",
+    "title": "Measure change footprint",
+    "kind": "ability",
+    "category": "changebucket",
+    "owner": "changebucket",
+    "execution": "repository_review",
+    "status": "Supported and verified",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.concord.artifacts.scan",
+    "title": "Scan artifact drift",
+    "kind": "ability",
+    "category": "concord",
+    "owner": "concord",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dispatch.checkpoint.decide",
+    "title": "Decide inspected Dispatch checkpoint",
+    "kind": "ability",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dispatch.run.inspect",
+    "title": "Inspect Dispatch run",
+    "kind": "ability",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dispatch.runs.list",
+    "title": "Find retained Dispatch runs",
+    "kind": "ability",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dispatch.workflow.run",
+    "title": "Run Dispatch workflow",
+    "kind": "ability",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dispatch.workflow.validate",
+    "title": "Validate Dispatch workflow",
+    "kind": "ability",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dossier.records.report",
+    "title": "Report evidence ledger",
+    "kind": "ability",
+    "category": "dossier",
+    "owner": "dossier",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.dossier.records.validate",
+    "title": "Validate evidence ledger",
+    "kind": "ability",
+    "category": "dossier",
+    "owner": "dossier",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.eval.suite.run",
+    "title": "Run Eval suite",
+    "kind": "ability",
+    "category": "eval",
+    "owner": "eval",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.fence.architecture.check",
+    "title": "Check architecture boundaries",
+    "kind": "ability",
+    "category": "fence",
+    "owner": "fence",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.foreman.change.analyze",
+    "title": "Analyze a Git change set",
+    "kind": "ability",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.foreman.release.judge",
+    "title": "Judge release readiness",
+    "kind": "ability",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.foreman.repair.apply-bounded",
+    "title": "Apply a bounded repair",
+    "kind": "ability",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.foreman.verification.execute",
+    "title": "Execute a verification check",
+    "kind": "ability",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.foreman.verification.plan",
+    "title": "Plan repository verification",
+    "kind": "ability",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.hermes.format.execute",
+    "title": "Format Kujo source",
+    "kind": "ability",
+    "category": "hermes",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.hermes.lint.execute",
+    "title": "Lint Kujo source",
+    "kind": "ability",
+    "category": "hermes",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.hermes.lsp.complete.execute",
+    "title": "Get Kujo completion candidates",
+    "kind": "ability",
+    "category": "hermes",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.hermes.lsp.diagnostics.execute",
+    "title": "Get Kujo editor diagnostics",
+    "kind": "ability",
+    "category": "hermes",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.hermes.mcp.make.execute",
+    "title": "Generate Kujo MCP repository profile",
+    "kind": "ability",
+    "category": "hermes",
+    "owner": "mcp",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.howl.showcase.render",
+    "title": "Render showcase artifacts",
+    "kind": "ability",
+    "category": "howl",
+    "owner": "howl",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.howl.showcase.validate",
+    "title": "Validate showcase manifest",
+    "kind": "ability",
+    "category": "howl",
+    "owner": "howl",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.kennel.dependencies.install",
+    "title": "Install Kennel dependencies",
+    "kind": "ability",
+    "category": "kennel",
+    "owner": "kennel",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.kennel.project.validate",
+    "title": "Validate Kennel project",
+    "kind": "ability",
+    "category": "kennel",
+    "owner": "kennel",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.lens.flow.validate",
+    "title": "Validate browser flow",
+    "kind": "ability",
+    "category": "lens",
+    "owner": "lens",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.lens.page.check",
+    "title": "Check rendered page",
+    "kind": "ability",
+    "category": "lens",
+    "owner": "lens",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.mcp.manifest.validate",
+    "title": "kujo.mcp.manifest.validate",
+    "kind": "ability",
+    "category": "mcp",
+    "owner": "mcp",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.mcp.repository.profile",
+    "title": "kujo.mcp.repository.profile",
+    "kind": "ability",
+    "category": "mcp",
+    "owner": "mcp",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.muzzle.workflow.run",
+    "title": "Run quiet workflow",
+    "kind": "ability",
+    "category": "muzzle",
+    "owner": "muzzle",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.agents.smoke",
+    "title": "Run Agents SDK offline examples",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.gateway.call",
+    "title": "Execute reviewed gateway Ability",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "gateway",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.gateway.list",
+    "title": "Discover application gateway Abilities",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "gateway",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.knowledge.index",
+    "title": "Build reviewed offline knowledge",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.knowledge.preview",
+    "title": "Preview offline knowledge",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.knowledge.query",
+    "title": "Query current offline knowledge",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.knowledge.recover",
+    "title": "Recover knowledge installation",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.knowledge.status",
+    "title": "Inspect knowledge freshness",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.leash.deliver",
+    "title": "Submit a Leash intervention",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "leash",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.leash.status",
+    "title": "Inspect Leash configuration",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "leash",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.mcp.generate",
+    "title": "Generate guarded repository MCP scaffold",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.mcp.preview",
+    "title": "Preview repository MCP generation",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.runledger.correlate",
+    "title": "Link RunLedger evidence",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "runledger",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.source.execute",
+    "title": "Run reviewed Kujo source or tests",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.source.format",
+    "title": "Preview Kujo formatting",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.source.inspect",
+    "title": "Check and lint Kujo source",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.source.preview",
+    "title": "Preview source execution",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.starter.create",
+    "title": "Create canonical starter",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.starter.inspect",
+    "title": "Inspect canonical starter",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.starter.preview",
+    "title": "Preview canonical starter",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.opencode.watchdog.read",
+    "title": "Read configured Watchdog telemetry",
+    "kind": "ability",
+    "category": "opencode",
+    "owner": "watchdog",
+    "execution": "inventory",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.packwrite.pack.init",
+    "title": "Generate agent pack",
+    "kind": "ability",
+    "category": "packwrite",
+    "owner": "packwrite",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.packwrite.pack.summary",
+    "title": "Summarize agent pack",
+    "kind": "ability",
+    "category": "packwrite",
+    "owner": "packwrite",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.packwrite.pack.validate",
+    "title": "Validate agent pack",
+    "kind": "ability",
+    "category": "packwrite",
+    "owner": "packwrite",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.patchbrief.changes.summarize",
+    "title": "Summarize git changes",
+    "kind": "ability",
+    "category": "patchbrief",
+    "owner": "patchbrief",
+    "execution": "repository_review",
+    "status": "Supported and verified",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.rag.knowledge.ingest",
+    "title": "Ingest local knowledge",
+    "kind": "ability",
+    "category": "rag",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.rag.knowledge.query",
+    "title": "Query local Kujo RAG",
+    "kind": "ability",
+    "category": "rag",
+    "owner": "rag",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.redact.document.sanitize",
+    "title": "Sanitize sensitive document",
+    "kind": "ability",
+    "category": "redact",
+    "owner": "redact",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.redact.document.scan",
+    "title": "Scan document for sensitive data",
+    "kind": "ability",
+    "category": "redact",
+    "owner": "redact",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.runledger.runs.finish",
+    "title": "Finish RunLedger record",
+    "kind": "ability",
+    "category": "runledger",
+    "owner": "runledger",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.runledger.runs.report",
+    "title": "Report agent runs",
+    "kind": "ability",
+    "category": "runledger",
+    "owner": "runledger",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.runledger.runs.start",
+    "title": "Start RunLedger record",
+    "kind": "ability",
+    "category": "runledger",
+    "owner": "runledger",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.runtime.source.check",
+    "title": "Check Kujo source",
+    "kind": "ability",
+    "category": "runtime",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.runtime.source.run",
+    "title": "Run Kujo source",
+    "kind": "ability",
+    "category": "runtime",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.runtime.version.inspect",
+    "title": "Inspect Kujo runtime version",
+    "kind": "ability",
+    "category": "runtime",
+    "owner": "kujo",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.scent.context.pack",
+    "title": "Build Scent context pack",
+    "kind": "ability",
+    "category": "scent",
+    "owner": "scent",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.scout.repository.inspect",
+    "title": "Inspect repository with Scout",
+    "kind": "ability",
+    "category": "scout",
+    "owner": "scout",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.shipcheck.repository.scan",
+    "title": "Scan release readiness",
+    "kind": "ability",
+    "category": "shipcheck",
+    "owner": "shipcheck",
+    "execution": "repository_review",
+    "status": "Supported and verified",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.spec.contract.validate",
+    "title": "Validate task contract",
+    "kind": "ability",
+    "category": "spec",
+    "owner": "spec",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.tribunal.proposal.validate",
+    "title": "Validate decision proposal",
+    "kind": "ability",
+    "category": "tribunal",
+    "owner": "tribunal",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.tribunal.review.mock",
+    "title": "Run offline decision hearing",
+    "kind": "ability",
+    "category": "tribunal",
+    "owner": "tribunal",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.versionseal.records.validate",
+    "title": "Validate VersionSeal records",
+    "kind": "ability",
+    "category": "versionseal",
+    "owner": "versionseal",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.watchdog.service.health",
+    "title": "Check local Watchdog",
+    "kind": "ability",
+    "category": "watchdog",
+    "owner": "watchdog",
+    "execution": "inventory",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.watchdog.telemetry.record",
+    "title": "Record Watchdog telemetry",
+    "kind": "ability",
+    "category": "watchdog",
+    "owner": "watchdog",
+    "execution": "inventory",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.workcell.definition.inspect",
+    "title": "Workcell inspect",
+    "kind": "ability",
+    "category": "workcell",
+    "owner": "workcell",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.workcell.definition.run",
+    "title": "Workcell run",
+    "kind": "ability",
+    "category": "workcell",
+    "owner": "workcell",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.workcell.definition.validate",
+    "title": "Workcell validate",
+    "kind": "ability",
+    "category": "workcell",
+    "owner": "workcell",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.workcell.runtime.doctor",
+    "title": "Workcell runtime diagnostics",
+    "kind": "ability",
+    "category": "workcell",
+    "owner": "workcell",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo.workflows.loop.run",
+    "title": "Run Loop engineering gates",
+    "kind": "ability",
+    "category": "workflows",
+    "owner": "kujo-workflows",
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_doctor",
+    "title": "Doctor",
+    "kind": "host-capability",
+    "category": "core",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_status",
+    "title": "Status",
+    "kind": "host-capability",
+    "category": "core",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_check",
+    "title": "Check",
+    "kind": "host-capability",
+    "category": "core",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_scout",
+    "title": "Scout",
+    "kind": "host-capability",
+    "category": "understand",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_scent",
+    "title": "Scent",
+    "kind": "host-capability",
+    "category": "understand",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_review_changes",
+    "title": "PatchBrief",
+    "kind": "host-capability",
+    "category": "review",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_changebucket",
+    "title": "ChangeBucket",
+    "kind": "host-capability",
+    "category": "review",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_shipcheck",
+    "title": "ShipCheck",
+    "kind": "host-capability",
+    "category": "ship",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_runledger",
+    "title": "RunLedger",
+    "kind": "host-capability",
+    "category": "ship",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_dispatch_run",
+    "title": "Dispatch",
+    "kind": "host-capability",
+    "category": "orchestrate",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_agents_smoke",
+    "title": "Agents SDK",
+    "kind": "host-capability",
+    "category": "orchestrate",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_mcp_make",
+    "title": "MCP",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_rag_query",
+    "title": "RAG",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_ability_list",
+    "title": "Ability discovery",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_ability_call",
+    "title": "Ability execution",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_watchdog",
+    "title": "Watchdog",
+    "kind": "host-capability",
+    "category": "observe",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "pi:kujo_leash_approval",
+    "title": "Leash",
+    "kind": "host-capability",
+    "category": "observe",
+    "owner": "kujo-pi",
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "software-factory",
+    "title": "Software Factory",
+    "kind": "factory",
+    "category": "factory",
+    "owner": "software-factory",
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-factory",
+    "title": "Webops Factory",
+    "kind": "factory",
+    "category": "factory",
+    "owner": "webops-factory",
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-factory",
+    "title": "Videoops Factory",
+    "kind": "factory",
+    "category": "factory",
+    "owner": "videoops-factory",
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-factory",
+    "title": "Publishing House Factory",
+    "kind": "factory",
+    "category": "factory",
+    "owner": "publishing-house-factory",
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "product-launch-factory",
+    "title": "Product Launch Factory",
+    "kind": "factory",
+    "category": "factory",
+    "owner": "product-launch-factory",
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.backend-developer",
+    "title": "Backend Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.chief-of-staff",
+    "title": "Chief of Staff",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.code-reviewer",
+    "title": "Code Reviewer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.context-packager",
+    "title": "Context Packager",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.core-developer",
+    "title": "Core Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.dependency-scanner",
+    "title": "Dependency Scanner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.documentation-writer",
+    "title": "Documentation Writer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.frontend-developer",
+    "title": "Frontend Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.general-commander",
+    "title": "General Commander",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.integration-engineer",
+    "title": "Integration Engineer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.issue-hygiene-worker",
+    "title": "Issue Hygiene Worker",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.lint-runner",
+    "title": "Lint Runner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.planner",
+    "title": "Planner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.product-strategist",
+    "title": "Product Strategist",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.qa-lead",
+    "title": "QA Lead",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.receipt-collector",
+    "title": "Receipt Collector",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.release-verifier",
+    "title": "Release Verifier",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.research-analyst",
+    "title": "Research Analyst",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.risk-officer",
+    "title": "Risk Officer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.routine-worker",
+    "title": "Routine Worker",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.security-reviewer",
+    "title": "Security Reviewer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.sitrep-agent",
+    "title": "SITREP Agent",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.spec-writer",
+    "title": "Spec Writer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.systems-architect",
+    "title": "Systems Architect",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.test-runner",
+    "title": "Test Runner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.tooling-developer",
+    "title": "Tooling Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.triage-agent",
+    "title": "Triage Agent",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "chain.visual-qa-agent",
+    "title": "Visual QA Agent",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "execution": "cursor-specialist",
+    "status": "Supported but not yet verified",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.trend-scout",
+    "title": "Trend Scout",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.keyword-opportunity-analyst",
+    "title": "Keyword Opportunity Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.competitor-intelligence-analyst",
+    "title": "Competitor Intelligence Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.content-gap-analyst",
+    "title": "Content Gap Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.backlink-mention-analyst",
+    "title": "Backlink & Mention Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.seo-auditor",
+    "title": "SEO Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.search-performance-analyst",
+    "title": "Search Performance Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.indexation-analyst",
+    "title": "Indexation Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.technical-seo-auditor",
+    "title": "Technical SEO Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.ai-search-visibility-analyst",
+    "title": "AI Search Visibility Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.content-decay-analyst",
+    "title": "Content Decay Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.internal-link-specialist",
+    "title": "Internal Link Specialist",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.content-accuracy-reviewer",
+    "title": "Content Accuracy Reviewer",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.cannibalization-analyst",
+    "title": "Cannibalization Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.content-portfolio-manager",
+    "title": "Content Portfolio Manager",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.content-pruning-analyst",
+    "title": "Content Pruning Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.site-qa-operator",
+    "title": "Site QA Operator",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.performance-analyst",
+    "title": "Performance Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.accessibility-auditor",
+    "title": "Accessibility Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.schema-auditor",
+    "title": "Schema Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.link-health-auditor",
+    "title": "Link Health Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.metadata-auditor",
+    "title": "Metadata Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.search-submission-operator",
+    "title": "Search Submission Operator",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.analytics-analyst",
+    "title": "Analytics Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.information-architecture-auditor",
+    "title": "Information Architecture Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.distribution-operator",
+    "title": "Distribution Operator",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.search-web-standards-watch",
+    "title": "Search & Web Standards Watch",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops.webops-reporter",
+    "title": "WebOps Reporter",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.publisher",
+    "title": "Publisher",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.editor-in-chief",
+    "title": "Editor-in-Chief",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.managing-editor",
+    "title": "Managing Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.editorial-strategy-director",
+    "title": "Editorial Strategy Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.brand-strategy-director",
+    "title": "Brand Strategy Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.director-of-editorial-intelligence",
+    "title": "Director of Editorial Intelligence",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.creative-director",
+    "title": "Creative Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.commissioning-editor",
+    "title": "Commissioning Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.features-writer",
+    "title": "Features Writer",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.technical-editor-writer",
+    "title": "Technical Editor & Writer",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.campaign-copywriter",
+    "title": "Campaign Copywriter",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.art-director",
+    "title": "Art Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.developmental-editor",
+    "title": "Developmental Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.copy-chief",
+    "title": "Copy Chief",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.standards-evidence-editor",
+    "title": "Standards & Evidence Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.franchise-adaptation-editor",
+    "title": "Franchise & Adaptation Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.audience-development-director",
+    "title": "Audience Development Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.production-editor",
+    "title": "Production Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.publishing-operations-director",
+    "title": "Publishing Operations Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.newsletter-editor",
+    "title": "Newsletter Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.social-community-editor",
+    "title": "Social & Community Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.case-study-editor",
+    "title": "Case Study Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house.video-audio-producer",
+    "title": "Video & Audio Producer",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops.producer",
+    "title": "VideoOps Producer",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops.creative-director",
+    "title": "Video Creative Director",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops.asset-scout",
+    "title": "Video Asset Scout",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops.media-generator",
+    "title": "Video Media Generator",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops.hyperframes-editor",
+    "title": "Video HyperFrames Editor",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops.video-critic",
+    "title": "Video Critic",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "execution": "canonical-agent-registry",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-agents-sdk-workflows",
+    "title": "kujo-agents-sdk-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-ai-chat-workflows",
+    "title": "kujo-ai-chat-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-ai-sdk-workflows",
+    "title": "kujo-ai-sdk-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-assetworks-workflows",
+    "title": "kujo-assetworks-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-backlog-normalizer",
+    "title": "kujo-backlog-normalizer",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-benchmarks-capsule-workflows",
+    "title": "kujo-benchmarks-capsule-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-bluepencil-workflows",
+    "title": "kujo-bluepencil-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-casefile-workflows",
+    "title": "kujo-casefile-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-changebucket-workflows",
+    "title": "kujo-changebucket-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-cli-contracts",
+    "title": "kujo-cli-contracts",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-cms-workflows",
+    "title": "kujo-cms-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-concord-workflows",
+    "title": "kujo-concord-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-contentgraph-workflows",
+    "title": "kujo-contentgraph-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-core-language",
+    "title": "kujo-core-language",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-cross-repo-dogfood-runner",
+    "title": "kujo-cross-repo-dogfood-runner",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-crud-api-workflows",
+    "title": "kujo-crud-api-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-dependabot-alert-triage",
+    "title": "kujo-dependabot-alert-triage",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-dispatch-workflows",
+    "title": "kujo-dispatch-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-docgen-agent-readable",
+    "title": "kujo-docgen-agent-readable",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-docgen-public-docs-refresh",
+    "title": "kujo-docgen-public-docs-refresh",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-docs-drift-auditor",
+    "title": "kujo-docs-drift-auditor",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-dossier-workflows",
+    "title": "kujo-dossier-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-ecosystem-launch",
+    "title": "kujo-ecosystem-launch",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-enterprise-automation",
+    "title": "kujo-enterprise-automation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-eval-workflows",
+    "title": "kujo-eval-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-fence-workflows",
+    "title": "kujo-fence-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-galleypack-workflows",
+    "title": "kujo-galleypack-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-hardening",
+    "title": "kujo-hardening",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-howl-workflows",
+    "title": "kujo-howl-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-kennel-workflows",
+    "title": "kujo-kennel-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-language-implementation",
+    "title": "kujo-language-implementation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-lens-workflows",
+    "title": "kujo-lens-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-loop-engineering-workflows",
+    "title": "kujo-loop-engineering-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-maintainer-review",
+    "title": "kujo-maintainer-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-mcp-workflows",
+    "title": "kujo-mcp-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-muzzle-workflows",
+    "title": "kujo-muzzle-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-packwrite-workflows",
+    "title": "kujo-packwrite-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-patchbrief-workflows",
+    "title": "kujo-patchbrief-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-presswire-workflows",
+    "title": "kujo-presswire-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-publishing-house-workflows",
+    "title": "kujo-publishing-house-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-rag-workflows",
+    "title": "kujo-rag-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-readersignal-workflows",
+    "title": "kujo-readersignal-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-readiness-auditor",
+    "title": "kujo-readiness-auditor",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-redact-workflows",
+    "title": "kujo-redact-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-relay-workflows",
+    "title": "kujo-relay-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-release-gate-runner",
+    "title": "kujo-release-gate-runner",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-release-video",
+    "title": "kujo-release-video",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-runledger-workflows",
+    "title": "kujo-runledger-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-runtime-parity",
+    "title": "kujo-runtime-parity",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-scent-workflows",
+    "title": "kujo-scent-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-scout-workflows",
+    "title": "kujo-scout-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-searchbridge-workflows",
+    "title": "kujo-searchbridge-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-security-hardening",
+    "title": "kujo-security-hardening",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-shipcheck-workflows",
+    "title": "kujo-shipcheck-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-site-kit-workflows",
+    "title": "kujo-site-kit-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-sitekit-workflows",
+    "title": "kujo-sitekit-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-siteprobe-workflows",
+    "title": "kujo-siteprobe-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-skill-auditor",
+    "title": "kujo-skill-auditor",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-spec-workflows",
+    "title": "kujo-spec-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-ssg-workflows",
+    "title": "kujo-ssg-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-standard-library",
+    "title": "kujo-standard-library",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-storydesk-workflows",
+    "title": "kujo-storydesk-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-testing-release-gates",
+    "title": "kujo-testing-release-gates",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-tool-building",
+    "title": "kujo-tool-building",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-tribunal-workflows",
+    "title": "kujo-tribunal-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-versionseal-workflows",
+    "title": "kujo-versionseal-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-video-styles",
+    "title": "kujo-video-styles",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-videoops-workflows",
+    "title": "kujo-videoops-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-watchdog-workflows",
+    "title": "kujo-watchdog-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-way-development",
+    "title": "kujo-way-development",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "kujo-workcell-workflows",
+    "title": "kujo-workcell-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-profile-setup",
+    "title": "publishing-house-profile-setup",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-quality-calibration",
+    "title": "publishing-house-quality-calibration",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-actionable-fix-writing",
+    "title": "videoops-actionable-fix-writing",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-approval-decision",
+    "title": "videoops-approval-decision",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-asset-manifest-maintenance",
+    "title": "videoops-asset-manifest-maintenance",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-asset-requirement-specification",
+    "title": "videoops-asset-requirement-specification",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-asset-rights-triage",
+    "title": "videoops-asset-rights-triage",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-audio-sync",
+    "title": "videoops-audio-sync",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-audio-visual-review",
+    "title": "videoops-audio-visual-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-brand-style-translation",
+    "title": "videoops-brand-style-translation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-first-party-asset-discovery",
+    "title": "videoops-first-party-asset-discovery",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-fix-list-application",
+    "title": "videoops-fix-list-application",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-generated-asset-manifesting",
+    "title": "videoops-generated-asset-manifesting",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-generated-motion-production",
+    "title": "videoops-generated-motion-production",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-generated-still-production",
+    "title": "videoops-generated-still-production",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-generation-handoff",
+    "title": "videoops-generation-handoff",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-generation-variant-selection",
+    "title": "videoops-generation-variant-selection",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-hyperframes-project-bootstrap",
+    "title": "videoops-hyperframes-project-bootstrap",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-kinetic-typography",
+    "title": "videoops-kinetic-typography",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-lens-product-capture",
+    "title": "videoops-lens-product-capture",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-licensed-media-research",
+    "title": "videoops-licensed-media-research",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-media-compositing",
+    "title": "videoops-media-compositing",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-media-normalization",
+    "title": "videoops-media-normalization",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-media-provider-execution",
+    "title": "videoops-media-provider-execution",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-motion-quality-review",
+    "title": "videoops-motion-quality-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-pacing-analysis",
+    "title": "videoops-pacing-analysis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-platform-duration-planning",
+    "title": "videoops-platform-duration-planning",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-render-validation",
+    "title": "videoops-render-validation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-shader-and-transition-selection",
+    "title": "videoops-shader-and-transition-selection",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-shot-context-generation",
+    "title": "videoops-shot-context-generation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-shot-list-to-timeline",
+    "title": "videoops-shot-list-to-timeline",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-shot-planning",
+    "title": "videoops-shot-planning",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-technical-render-review",
+    "title": "videoops-technical-render-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-transcript-and-onscreen-copy",
+    "title": "videoops-transcript-and-onscreen-copy",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-video-brief-synthesis",
+    "title": "videoops-video-brief-synthesis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-video-spec-comparison",
+    "title": "videoops-video-spec-comparison",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-visual-hierarchy-review",
+    "title": "videoops-visual-hierarchy-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-visual-reference-decomposition",
+    "title": "videoops-visual-reference-decomposition",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-accessibility-review",
+    "title": "webops-accessibility-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-ai-search-visibility",
+    "title": "webops-ai-search-visibility",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-analytics-analysis",
+    "title": "webops-analytics-analysis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-backlink-and-mention-analysis",
+    "title": "webops-backlink-and-mention-analysis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-cannibalization",
+    "title": "webops-cannibalization",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-capability-preflight",
+    "title": "webops-capability-preflight",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-competitor-intelligence",
+    "title": "webops-competitor-intelligence",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-content-accuracy",
+    "title": "webops-content-accuracy",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-content-decay",
+    "title": "webops-content-decay",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-content-gap",
+    "title": "webops-content-gap",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-content-portfolio",
+    "title": "webops-content-portfolio",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-content-pruning",
+    "title": "webops-content-pruning",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-distribution",
+    "title": "webops-distribution",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-indexation",
+    "title": "webops-indexation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-information-architecture",
+    "title": "webops-information-architecture",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-internal-linking",
+    "title": "webops-internal-linking",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-keyword-opportunity",
+    "title": "webops-keyword-opportunity",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-link-health",
+    "title": "webops-link-health",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-longitudinal-findings",
+    "title": "webops-longitudinal-findings",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-reporting",
+    "title": "webops-reporting",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-schema-and-metadata",
+    "title": "webops-schema-and-metadata",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-search-performance",
+    "title": "webops-search-performance",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-search-standards-watch",
+    "title": "webops-search-standards-watch",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-search-submission",
+    "title": "webops-search-submission",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-site-profile",
+    "title": "webops-site-profile",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-technical-seo",
+    "title": "webops-technical-seo",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-web-performance",
+    "title": "webops-web-performance",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "execution": "canonical-skill-source",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "owned-agent-project",
+    "title": "owned-agent-project",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "agency-runner",
+    "title": "agency-runner",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "agency-verified-fix-loop",
+    "title": "agency-verified-fix-loop",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "ai-sdk-muzzle-benchmark",
+    "title": "ai-sdk-muzzle-benchmark",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "ai-sdk-watchdog-showcase",
+    "title": "ai-sdk-watchdog-showcase",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "casefile-incident-evidence-packet",
+    "title": "casefile-incident-evidence-packet",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "codebase-cleanup",
+    "title": "codebase-cleanup",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "docsgen-repo-contract-runner",
+    "title": "docsgen-repo-contract-runner",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "enterprise-dispatch-approval-router",
+    "title": "enterprise-dispatch-approval-router",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "feature-card-workflow",
+    "title": "feature-card-workflow",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "howl-content-factory",
+    "title": "howl-content-factory",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "loop-engineering",
+    "title": "loop-engineering",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "mcp-agent-gateway-review",
+    "title": "mcp-agent-gateway-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-adaptation",
+    "title": "publishing-house-adaptation",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-approval-publication",
+    "title": "publishing-house-approval-publication",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-asset-production",
+    "title": "publishing-house-asset-production",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-commissioning",
+    "title": "publishing-house-commissioning",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-daily-desk",
+    "title": "publishing-house-daily-desk",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-editorial-review",
+    "title": "publishing-house-editorial-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-evidence-dossier",
+    "title": "publishing-house-evidence-dossier",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-format-production",
+    "title": "publishing-house-format-production",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-governance",
+    "title": "publishing-house-governance",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-post-publication",
+    "title": "publishing-house-post-publication",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "publishing-house-primary-piece",
+    "title": "publishing-house-primary-piece",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "rag-enterprise-knowledge-gate",
+    "title": "rag-enterprise-knowledge-gate",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "relay-lifecycle-handoff",
+    "title": "relay-lifecycle-handoff",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "tribunal-decision-gate",
+    "title": "tribunal-decision-gate",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-ai-visibility-benchmark",
+    "title": "webops-ai-visibility-benchmark",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-content-refresh",
+    "title": "webops-content-refresh",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-finding-to-fix",
+    "title": "webops-finding-to-fix",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-monthly-seo-review",
+    "title": "webops-monthly-seo-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-post-publish",
+    "title": "webops-post-publish",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-quarterly-content-portfolio",
+    "title": "webops-quarterly-content-portfolio",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-site-bootstrap",
+    "title": "webops-site-bootstrap",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-weekly-content-intelligence",
+    "title": "webops-weekly-content-intelligence",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-weekly-search-intelligence",
+    "title": "webops-weekly-search-intelligence",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "webops-weekly-site-health",
+    "title": "webops-weekly-site-health",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "workcell-execution-gate",
+    "title": "workcell-execution-gate",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-production",
+    "title": "videoops-production",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-creative-planning",
+    "title": "videoops-creative-planning",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-asset-resolution",
+    "title": "videoops-asset-resolution",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-media-generation",
+    "title": "videoops-media-generation",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-hyperframes-edit",
+    "title": "videoops-hyperframes-edit",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  },
+  {
+    "id": "videoops-quality-review",
+    "title": "videoops-quality-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "profiles": [
+      "full",
+      "custom"
+    ]
+  }
+]

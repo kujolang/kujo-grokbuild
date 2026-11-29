@@ -64,7 +64,7 @@ export func receipt_envelope(config, receipt, revisions, input) {
     return {"ok": true, "evidence": receipt_summary(receipt, digest, data)}
 }
 
-func read_receipt(config, key) {
+export func read_receipt(config, key, include_bytes) {
     if receipt_key(key) == false {return failure("invalid_receipt_id", "Expected the invocation ID shown in the tool result.")}
     envelope := {}
     try {
@@ -85,13 +85,14 @@ func read_receipt(config, key) {
     }
     receipt := parse_json(raw)
     if receipt["invocation_id"] != key {return failure("receipt_identity", "Receipt identity verification failed.")}
+    if include_bytes {return {"ok": true, "receipt_bytes": raw}}
     return {"ok": true, "evidence": receipt_summary(receipt, digest, envelope)}
 }
 
 export func receipts(config, input) {
     state := config["state"]
     id := value(input, "invocation_id", "")
-    if id != "" {return read_receipt(config, id)}
+    if id != "" {return read_receipt(config, id, false)}
     after := value(input, "after", "")
     if after != ""&&receipt_key(after) == false {return failure("invalid_cursor", "Use the next_after value from the previous page.")}
     cursor := ""
@@ -102,7 +103,7 @@ export func receipts(config, input) {
     next_after := null
     for name in page["names"] {
         key := replace(name, ".json", "")
-        item := read_receipt(config, key)
+        item := read_receipt(config, key, false)
         if item["ok"] == false||value(input, "ability", "") == ""||item["evidence"]["ability_id"] == input["ability"] {
             items = push(items, item)
         }

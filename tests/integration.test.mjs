@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, copyFile, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { once } from 'node:events';
@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
 import test from 'node:test';
 import { mcpClient } from './client.mjs';
-import { sha } from '../src/host/platform.mjs';
+import { readRuntime, sha } from '../src/host/platform.mjs';
 
 const run = promisify(execFile);
 const plugin = fileURLToPath(new URL('../', import.meta.url));
@@ -62,7 +62,9 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   });
   await t.test('all factories and canonical workflow catalog are discoverable', async () => {
     assert.equal((await mcp.call('kujo_discover', { kind: 'factory' })).total, 5);
-    assert.equal((await mcp.call('kujo_discover', { kind: 'workflow' })).total, 44);
+    const workflows = await mcp.call('kujo_discover', { kind: 'workflow' });
+    assert.equal(workflows.total, 44);
+    assert.ok((await mcp.call('kujo_inspect', { id: workflows.items[0].id })).capability.details.entry);
     const first = await mcp.call('kujo_discover', { kind: 'ability', limit: 1 });
     const second = await mcp.call('kujo_discover', { kind: 'ability', offset: first.next_offset, limit: 1 });
     assert.notEqual(first.items[0].id, second.items[0].id);
@@ -110,10 +112,13 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const raw = await readFile(receiptFile);
     const parsed = JSON.parse(raw);
     assert.equal(sha(parsed.receipt_bytes), evidence[0].sha256);
+    const exported = await cli('receipt', '--workspace', workspace, '--invocation-id', id);
+    assert.equal(exported.stdout, parsed.receipt_bytes);
     assert.match(await readFile(join(state, 'audit', id + '-completed.json'), 'utf8'), /"phase":"completed"/);
     const altered = { ...parsed, receipt_bytes: parsed.receipt_bytes + ' ' };
     await writeFile(receiptFile, JSON.stringify(altered));
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).code, 'receipt_integrity');
+    await assert.rejects(cli('receipt', '--workspace', workspace, '--invocation-id', id), /digest verification failed/);
     await writeFile(receiptFile, raw);
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: '../config' })).code, 'invalid_receipt_id');
   });
@@ -148,9 +153,14 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     mcp.send({ method: 'notifications/cancelled', params: { requestId: operation.id } });
     const early = await Promise.race([operation.reply.then(() => 'reply'), wait(250, 'cancelled')]);
     assert.equal(early, 'cancelled');
-    // Resolve the harness waiter without a long timeout by reusing the completed request ID.
-    mcp.send({ id: operation.id, method: 'ping', params: {} });
-    assert.deepEqual((await operation.reply).result, {});
+    operation.forget();
+    assert.deepEqual((await mcp.request('ping', {})).result, {});
+  });
+  await t.test('an overlapping RPC ID cannot be used for another request', async () => {
+    const requested = mcp.begin('tools/call', { name: 'kujo_discover', arguments: { query: 'patchbrief' } });
+    mcp.send({ id: requested.id, method: 'ping', params: {} });
+    assert.equal(JSON.parse((await requested.reply).result.content[0].text).total > 0, true);
+    assert.ok(mcp.unsolicited.some(frame => frame.error?.message === 'Request id already in use'));
   });
   await t.test('overlong frame drains through newline and parsing recovers', async () => {
     mcp.server.stdin.write(' '.repeat(70000) + JSON.stringify({ jsonrpc: '2.0', id: 'suffix', method: 'ping' }) + '\n');
@@ -166,6 +176,8 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await cli('disable-workspace', '--workspace', workspace);
     assert.equal((await execute(mcp, changebucket)).code, 'workspace_unbound');
     assert.ok((await readFile(receiptFile)).length > 0);
+    const historical = await cli('receipt', '--workspace', workspace, '--invocation-id', evidence[0].invocation_id);
+    assert.equal(sha(historical.stdout), evidence[0].sha256);
     await setup('--profile', 'ship', '--ship');
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: evidence[0].invocation_id })).ok, true);
   });
@@ -175,6 +187,28 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await symlink(folder + '.old', folder);
     try { assert.equal((await execute(mcp, patchbrief)).code, 'workspace_unbound'); }
     finally { await rm(folder); await rename(folder + '.old', folder); }
+  });
+  await t.test('legacy bindings and replaced Git directories require explicit confirmation', async () => {
+    const file = join(dirname(dirname(receiptFile)), 'config.json');
+    const valid = await readFile(file, 'utf8');
+    const legacy = JSON.parse(valid);
+    legacy.schema = 'kujo.cursor.workspace/v1';
+    delete legacy.workspace_identity;
+    await writeFile(file, JSON.stringify(legacy));
+    assert.equal((await mcp.call('kujo_status')).workspace_state, 'workspace_rebind_required');
+    await setup('--profile', 'ship', '--ship');
+    const metadata = join(workspace, '.git');
+    const original = join(dir, 'git-original');
+    await rename(metadata, original);
+    await git(workspace, 'init', '-q');
+    try {
+      assert.equal((await mcp.call('kujo_status')).workspace_state, 'workspace_rebind_required');
+      assert.equal((await execute(mcp, patchbrief)).code, 'workspace_rebind_required');
+    } finally {
+      await rename(metadata, join(dir, 'git-replacement'));
+      await rename(original, metadata);
+    }
+    assert.equal((await mcp.call('kujo_status')).workspace_state, 'operator_bound');
   });
   await t.test('native install, independent specialists and safe CLI config round trip', async () => {
     const isolated = { ...env, HOME: pid };
@@ -217,6 +251,28 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const last = await readFile(join(observations, events.find(name => name.endsWith('session_finished.json'))), 'utf8');
     assert.equal(JSON.parse(last).duration_ms, 32);
     assert.doesNotMatch(last, /sensitive tool output|critical-session-identifier/);
+  });
+  await t.test('a running gateway rejects a replaced runtime executable', async () => {
+    const binary = await readRuntime();
+    assert.ok(binary, 'Install a pinned runtime before running the test');
+    const home = join(dir, 'runtime-home');
+    const bin = join(home, '.local', 'bin');
+    await mkdir(bin, { recursive: true });
+    const copy = join(bin, 'kujo');
+    await copyFile(binary, copy);
+    const isolated = { ...env, HOME: home, KUJO_CURSOR_STATE: join(dir, 'isolated-runtime-state') };
+    const client = await mcpClient(plugin, isolated);
+    try {
+      assert.equal((await client.call('kujo_doctor')).ok, true);
+      const marker = join(dir, 'changed-runtime-executed');
+      await writeFile(copy, '#!/bin/sh\n/usr/bin/touch "' + marker + '"\nprintf "{}\\n"\n');
+      await chmod(copy, 0o700);
+      const status = await client.call('kujo_doctor');
+      assert.ok(status.ok === true || status.code === 'runtime_missing');
+      await assert.rejects(readFile(marker), { code: 'ENOENT' });
+    } finally {
+      await client.close();
+    }
   });
   await t.test('corrupt offline artifact fails before a workspace binding is published', async () => {
     const corrupt = join(dir, 'bad-archives');

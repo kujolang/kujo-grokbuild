@@ -53,7 +53,7 @@ const error = (id, code, message) => write({ id, error: { code, message } });
 
 function toolResult(id, result) {
   let encoded = JSON.stringify(result);
-  if (Buffer.byteLength(encoded) > MAX_RESULT) {
+  if (Buffer.byteLength(JSON.stringify(encoded)) > MAX_RESULT) {
     result = { ok: false, code: 'result_limit', message: 'Result exceeds the MCP response budget. Use narrower inspection.' };
     encoded = JSON.stringify(result);
   }
@@ -76,7 +76,7 @@ async function call(id, params) {
   const schema = schemas.get(params.name);
   const args = Object.hasOwn(params, 'arguments') ? params.arguments : {};
   if (!schema || !valid(schema, args)) return error(id, -32602, 'Invalid tool name or arguments');
-  if (active.has(id) || active.size >= 4) return error(id, -32000, 'Request duplicated or gateway busy');
+  if (active.size >= 4) return error(id, -32000, 'Gateway busy');
   const job = { cancelled: false };
   active.set(id, job);
   try {
@@ -114,6 +114,7 @@ function accept(frame) {
     return;
   }
   if (!hasId) return;
+  if (active.has(id)) return error(null, -32600, 'Request id already in use');
   if (method === 'initialize' && !initialized) {
     if (typeof params.protocolVersion !== 'string' || !object(params.capabilities)) {
       return error(id, -32602, 'Expected MCP protocol version and client capabilities');
@@ -152,6 +153,7 @@ for await (const chunk of process.stdin) {
     }
     if (newline === -1) break;
     if (!discarding && used) accept(frame.subarray(0, used));
+    if (process.stdout.writableNeedDrain) await once(process.stdout, 'drain');
     used = 0;
     discarding = false;
     start = stop + 1;

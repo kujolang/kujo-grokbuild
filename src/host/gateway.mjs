@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  artifactDirectory, base, lock, localIds, plugin, privateDirectory, readRuntime,
+  artifactDirectory, base, lock, localIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
   safePath, sourceReady, target, trustedGitDirectory, workspaceConfig,
 } from './platform.mjs';
 
@@ -23,14 +23,15 @@ async function workspace(roots) {
   try {
     const uri = new URL(roots[0].uri);
     if (uri.protocol !== 'file:' || uri.host || uri.search || uri.hash) throw new Error('Nonlocal root');
-    const root = await trustedGitDirectory(fileURLToPath(uri));
-    return { config: await workspaceConfig(root), workspace_state: 'operator_bound' };
-  } catch {
-    return { config: {}, workspace_state: 'workspace_unbound' };
+    const checkout = await trustedGitDirectory(fileURLToPath(uri));
+    return { config: await workspaceConfig(checkout), workspace_state: 'operator_bound' };
+  } catch (error) {
+    const reason = error.code === 'workspace_rebind_required' ? error.code : 'workspace_unbound';
+    return { config: {}, workspace_state: reason };
   }
 }
 
-export function worker(binary, entry, request, { moduleRoot, write = false, timeout = 40000 } = {}) {
+export function worker(binary, entry, request, { moduleRoot, write = false, timeout = 40000, maxOutput = 524288 } = {}) {
   const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
     '--untrusted', '--allow-fs-read'];
   if (write || moduleRoot) argv.push('--allow-fs-write', '--allow-clock');
@@ -49,7 +50,7 @@ export function worker(binary, entry, request, { moduleRoot, write = false, time
     const deadline = setTimeout(() => { error = 'worker_deadline'; stop(); }, timeout);
     child.stdout.on('data', chunk => {
       bytes += chunk.length;
-      if (bytes > 524288) {
+      if (bytes > maxOutput) {
         error = 'worker_output_limit';
         stop();
       } else chunks.push(chunk);
@@ -71,7 +72,20 @@ export function createGateway() {
   const session_id = randomUUID();
   let runtime;
   return async (tool, input, roots, cancelled) => {
-    const binary = await (runtime ||= readRuntime());
+    let pending = (runtime ||= verifyRuntime());
+    let verified;
+    try {
+      verified = await pending;
+      if (verified && !await runtimeUnchanged(verified)) {
+        if (runtime === pending) runtime = undefined;
+        pending = (runtime ||= verifyRuntime());
+        verified = undefined;
+        verified = await pending;
+      }
+    } finally {
+      if (!verified && runtime === pending) runtime = undefined;
+    }
+    const binary = verified?.path;
     if (!binary) {
       if (tool === 'kujo_doctor' || tool === 'kujo_status') {
         return { ...fail('runtime_missing', 'Run the bundled bin/kujo-cursor plan, then setup. Reload Cursor after installation.'),

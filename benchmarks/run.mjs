@@ -77,8 +77,7 @@ try {
     const response = await mcp.request('ping', {});
     if (!response.result) throw new Error('Ping failed after cancellation');
   });
-  mcp.send({ id: fallback.id, method: 'ping', params: {} });
-  await fallback.reply;
+  fallback.forget();
   const report = {
     environment: { platform: platform(), arch: arch(), release: release(), node: process.version, cpu: cpus()[0].model },
     sample_units: 'milliseconds unless named otherwise',

@@ -23,7 +23,7 @@ func audit_writer(config) {
 func invoke(req) {
     config := req["config"]
     id := req["input"]["id"]
-    row := find(load_json(req["plugin"], "manifests/catalog.json", 1048576), id)
+    row := find(load_json(req["plugin"], "manifests/discovery.json", 1048576), id)
     if len(row) == 0||row["execution"] != "repository_review" {
         return failure("binding_unavailable", "This capability has no admitted local execution binding.")
     }

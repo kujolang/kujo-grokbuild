@@ -23,11 +23,15 @@ func dispatch(req) {
     runtime := req["runtime"]
     root := req["plugin"]
     tool := req["tool"]
+    if runtime["workspace_state"] == "workspace_rebind_required"&&
+    (tool == "kujo_execute"||tool == "kujo_receipts") {
+        return failure("workspace_rebind_required", "The checkout changed or its binding predates identity checks. Confirm the checkout by rerunning setup.")
+    }
     if tool == "kujo_receipts" {
         if configured(config) == false {return failure("workspace_unbound", "Select a trusted local workspace via setup.")}
         return receipts(config, input)
     }
-    data := load_json(root, "manifests/catalog.json", 1048576)
+    data := load_json(root, "manifests/discovery.json", 1048576)
     if tool == "kujo_discover" {return discover(data, input, config, runtime)}
     if tool == "kujo_status" {
         state := status(data, config, runtime)
@@ -51,7 +55,9 @@ func dispatch(req) {
     entry := find(data, input["id"])
     if len(entry) == 0 {return failure("capability_unknown", "Use kujo_discover to find an exact ID.")}
     if tool == "kujo_inspect" {
-        if entry["kind"] != "ability" {return {"ok": true, "capability": entry}}
+        if entry["kind"] != "ability" {
+            return {"ok": true, "capability": find(load_json(root, "manifests/catalog.json", 1048576), entry["id"])}
+        }
         parity := load_json(root, "manifests/parity.json", 2097152)
         return {"ok": true, "capability": find(parity["abilities"], entry["id"]),
             "availability": public_ability(entry, value(config, "profile", "essentials"), config, runtime)}

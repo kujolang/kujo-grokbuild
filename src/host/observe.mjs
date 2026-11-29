@@ -18,8 +18,8 @@ async function observe() {
   if (!event || typeof session !== 'string' || session.length === 0 || session.length > 128 ||
       data.is_background_agent === true || !Array.isArray(data.workspace_roots) ||
       data.workspace_roots.length !== 1 || typeof data.workspace_roots[0] !== 'string') return;
-  const root = await trustedGitDirectory(data.workspace_roots[0]);
-  const config = await workspaceConfig(root);
+  const checkout = await trustedGitDirectory(data.workspace_roots[0]);
+  const config = await workspaceConfig(checkout);
   if (!config.observe || config.mode === 'passive') return;
   const binary = await readRuntime();
   if (!binary) return;

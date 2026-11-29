@@ -24,7 +24,7 @@ export async function mcpClient(plugin, env, roots = [], advertise = true) {
       pending.set(id, value => { clearTimeout(timer); resolve(value); });
       send({ id, method, params });
     });
-    return { id, reply };
+    return { id, reply, forget: () => { const done = pending.get(id); pending.delete(id); done?.(null); } };
   };
   const request = async (method, params) => (await begin(method, params).reply);
   const init = await request('initialize', { protocolVersion: '2025-11-25',
