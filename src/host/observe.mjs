@@ -1,4 +1,4 @@
-import { trustedGitDirectory, workspaceConfig, readRuntime } from './platform.mjs';
+import { trustedGitDirectory, workspaceConfig, workspaceUnchanged, readRuntime } from './platform.mjs';
 import { worker } from './gateway.mjs';
 
 const events = new Map([['sessionStart', 'session_started'], ['sessionEnd', 'session_finished']]);
@@ -22,7 +22,7 @@ async function observe() {
   const config = await workspaceConfig(checkout);
   if (!config.observe || config.mode === 'passive') return;
   const binary = await readRuntime();
-  if (!binary) return;
+  if (!binary || !await workspaceUnchanged(config)) return;
   const duration = data.duration_ms;
   await worker(binary, 'observe.kujo', {
     state: config.state, event, session,

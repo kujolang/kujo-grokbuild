@@ -1,7 +1,7 @@
 import { verifySourceTree } from '../host/source-integrity.mjs';
 import { configureCli } from './cli-config.mjs';
 import { execFile } from 'node:child_process';
-import { cp, lstat, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, mkdtemp, readFile, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -104,47 +104,106 @@ async function configure({ root, identity }, values, custom) {
   }
 }
 
-async function installPlugin(selection, agents) {
-  const parent = join(homedir(), '.cursor', 'plugins', 'local');
-  const destination = join(parent, 'kujo-' + selection);
-  await lstat(destination).then(
-    () => { throw new Error('Kujo Cursor already exists in local plugins. Move the previous folder aside before updating.'); },
-    error => { if (error.code !== 'ENOENT') throw error; },
-  );
-  await mkdir(parent, { recursive: true, mode: 0o700 });
-  for (const folder of [dirname(parent), parent]) {
-    const dir = await lstat(folder);
-    if (!dir.isDirectory() || dir.uid !== process.getuid?.() || (dir.mode & 0o022)) {
-      throw new Error('Cursor local plugin folders must be owner-controlled directories.');
-    }
+async function copyPlugin(stage, selection, agents) {
+  if (selection === 'specialists') {
+    const source = join(plugin, 'specialists');
+    for (const name of ['.cursor-plugin', 'LICENSE']) await cp(join(source, name), join(stage, name), { recursive: true });
+    if (agents.length) {
+      await privateDirectory(join(stage, 'agents'), true);
+      for (const agent of new Set(agents)) {
+        if (!/^[a-z][a-z-]{1,48}$/.test(agent)) throw new Error('Expected a bundled specialist name.');
+        await cp(join(source, 'agents', agent + '.md'), join(stage, 'agents', agent + '.md'));
+      }
+    } else await cp(join(source, 'agents'), join(stage, 'agents'), { recursive: true });
+  } else if (selection === 'observer') {
+    const source = join(plugin, 'observer');
+    for (const name of ['.cursor-plugin', 'hooks']) await cp(join(source, name), join(stage, name), { recursive: true });
+    await cp(join(plugin, 'LICENSE'), join(stage, 'LICENSE'));
+    for (const name of ['bin', 'src']) await cp(join(plugin, name), join(stage, name), { recursive: true });
+    await privateDirectory(join(stage, 'manifests'), true);
+    await cp(join(plugin, 'manifests', 'dependencies.json'), join(stage, 'manifests', 'dependencies.json'));
+  } else {
+    for (const name of payload) await cp(join(plugin, name), join(stage, name), { recursive: true, force: false });
   }
-  const stage = await mkdtemp(join(dirname(parent), '.kujo-cursor-'));
+}
+
+async function ownerDirectory(path) {
+  const stat = await lstat(path);
+  if (!stat.isDirectory() || stat.uid !== process.getuid?.() || (stat.mode & 0o022)) {
+    throw new Error('Cursor local plugin folders must be owner-controlled directories.');
+  }
+}
+
+async function installedManifest(path, name) {
+  await ownerDirectory(path);
+  const manifestPath = join(path, '.cursor-plugin', 'plugin.json');
+  await ownerDirectory(dirname(manifestPath));
+  const stat = await lstat(manifestPath);
+  if (!stat.isFile() || stat.size > 32768) throw new Error('Cannot identify the existing local plugin.');
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  if (manifest.name !== name) throw new Error('Cannot update an independently managed plugin.');
+}
+
+async function installPlugin(selection, agents, update = false) {
+  const cursor = join(homedir(), '.cursor');
+  const plugins = join(cursor, 'plugins');
+  const parent = join(plugins, 'local');
+  const name = 'kujo-' + selection;
+  const destination = join(parent, name);
+  for (const folder of [cursor, plugins, parent]) {
+    await mkdir(folder, { recursive: true, mode: 0o700 });
+    await ownerDirectory(folder);
+  }
+  const lockPath = join(plugins, '.' + name + '-update-lock');
   try {
-    if (selection === 'specialists') {
-      const source = join(plugin, 'specialists');
-      for (const name of ['.cursor-plugin', 'LICENSE']) await cp(join(source, name), join(stage, name), { recursive: true });
-      if (agents.length) {
-        await privateDirectory(join(stage, 'agents'), true);
-        for (const agent of new Set(agents)) {
-          if (!/^[a-z][a-z-]{1,48}$/.test(agent)) throw new Error('Expected a bundled specialist name.');
-          await cp(join(source, 'agents', agent + '.md'), join(stage, 'agents', agent + '.md'));
-        }
-      } else await cp(join(source, 'agents'), join(stage, 'agents'), { recursive: true });
-    } else if (selection === 'observer') {
-      const source = join(plugin, 'observer');
-      for (const name of ['.cursor-plugin', 'hooks']) await cp(join(source, name), join(stage, name), { recursive: true });
-      await cp(join(plugin, 'LICENSE'), join(stage, 'LICENSE'));
-      for (const name of ['bin', 'src']) await cp(join(plugin, name), join(stage, name), { recursive: true });
-      await privateDirectory(join(stage, 'manifests'), true);
-      await cp(join(plugin, 'manifests', 'dependencies.json'), join(stage, 'manifests', 'dependencies.json'));
-    } else {
-      for (const name of payload) await cp(join(plugin, name), join(stage, name), { recursive: true, force: false });
-    }
-    await rename(stage, destination);
-  } finally {
-    await rm(stage, { recursive: true, force: true });
+    await mkdir(lockPath, { mode: 0o700 });
+  } catch (error) {
+    if (error.code === 'EEXIST') throw new Error(`Plugin installation is locked at ${lockPath}. See the update recovery guide.`);
+    throw error;
   }
-  return { installed: destination, next: 'Reload Cursor and inspect the components in Customize.' };
+  let stage;
+  let previous;
+  let rollbackFailed = false;
+  try {
+    const exists = await lstat(destination).then(() => true, error => {
+      if (error.code === 'ENOENT') return false;
+      throw error;
+    });
+    if (exists && !update) throw new Error('Kujo Cursor already exists in local plugins. Use update-plugin for the core plugin.');
+    if (!exists && update) throw new Error('Kujo Cursor is missing from local plugins. Use install-plugin first.');
+    if (update) await installedManifest(destination, name);
+    stage = await mkdtemp(join(plugins, '.kujo-cursor-stage-'));
+    await copyPlugin(stage, selection, agents);
+    await installedManifest(stage, name);
+    if (update) {
+      const backup = await mkdtemp(join(plugins, 'kujo-cursor-backup-'));
+      previous = join(backup, name);
+      await rename(destination, previous);
+    }
+    try {
+      await rename(stage, destination);
+    } catch (error) {
+      if (previous) {
+        try {
+          // Never replace a folder created independently during the update.
+          await lstat(destination).then(() => {
+            throw new Error('Destination changed during the update.');
+          }, check => {
+            if (check.code !== 'ENOENT') throw check;
+          });
+          await rename(previous, destination);
+        } catch {
+          rollbackFailed = true;
+          throw new Error(`Update could not be restored automatically. The previous plugin remains at ${previous}. See the update recovery guide.`);
+        }
+      }
+      throw error;
+    }
+    return { installed: destination, ...(previous ? { previous } : {}), next: 'Reload Cursor and inspect the components in Customize.' };
+  } finally {
+    if (stage) await rm(stage, { recursive: true, force: true });
+    if (!rollbackFailed) await rmdir(lockPath);
+  }
 }
 
 async function main() {
@@ -156,9 +215,10 @@ async function main() {
   } });
   if (!command || command === 'help') {
     return { commands: ['plan [--ship]', 'setup --workspace /absolute/trusted/repo [--ship] [--profile essentials]',
-      'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin',
+      'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin', 'update-plugin',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
   }
+  if (command === 'update-plugin') return installPlugin('cursor', [], true);
   if (['install-plugin', 'install-specialists', 'install-observer'].includes(command)) {
     return installPlugin(command === 'install-plugin' ? 'cursor' : command.slice(8), values.agent);
   }
@@ -199,8 +259,14 @@ async function main() {
     const { config, state } = workspacePaths(root);
     await privateDirectory(state);
     const disabled = await mkdtemp(join(state, '.disabled-'));
-    await rename(config, join(disabled, 'config.json'));
-    return { workspace: 'disabled', receipts: join(state, 'receipts') };
+    try {
+      await rename(config, join(disabled, 'config.json'));
+      return { workspace: 'disabled', receipts: join(state, 'receipts'), changed: true };
+    } catch (error) {
+      await rmdir(disabled);
+      if (error.code === 'ENOENT') return { workspace: 'disabled', receipts: join(state, 'receipts'), changed: false };
+      throw error;
+    }
   }
   if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-cursor help.');
   if (!profiles.includes(values.profile) || !modes.includes(values.mode) ||

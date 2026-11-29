@@ -183,7 +183,11 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await setup('--profile', 'custom', '--mode', 'governed', '--ability', changebucket);
     assert.equal((await execute(mcp, patchbrief)).code, 'profile_disabled');
     assert.equal((await mcp.call('kujo_status')).completion_gate, 'unavailable');
-    await cli('disable-workspace', '--workspace', workspace);
+    assert.equal(JSON.parse((await cli('disable-workspace', '--workspace', workspace)).stdout).changed, true);
+    const configDir = dirname(dirname(receiptFile));
+    const beforeRepeat = await readdir(configDir);
+    assert.equal(JSON.parse((await cli('disable-workspace', '--workspace', workspace)).stdout).changed, false);
+    assert.deepEqual(await readdir(configDir), beforeRepeat);
     assert.equal((await execute(mcp, changebucket)).code, 'workspace_unbound');
     assert.ok((await readFile(receiptFile)).length > 0);
     const historical = await cli('receipt', '--workspace', workspace, '--invocation-id', evidence[0].invocation_id);
@@ -224,10 +228,27 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const isolated = { ...env, HOME: pid };
     const command = (...args) => run(process.execPath, ['src/bootstrap/setup.mjs', ...args], { cwd: plugin, env: isolated });
     await mkdir(join(pid, '.cursor', 'plugins', 'local'), { recursive: true, mode: 0o755 });
+    await assert.rejects(command('update-plugin'), /missing from local plugins/);
     await command('install-plugin');
     await command('install-specialists', '--agent', 'code-reviewer');
     await assert.rejects(command('install-plugin'), /already exists/);
     const cursor = join(pid, '.cursor');
+    const pluginDir = join(cursor, 'plugins', 'local', 'kujo-cursor');
+    const manifestPath = join(pluginDir, '.cursor-plugin', 'plugin.json');
+    const originalManifest = await readFile(manifestPath, 'utf8');
+    await writeFile(manifestPath, JSON.stringify({ name: 'other-plugin' }));
+    await assert.rejects(command('update-plugin'), /independently managed/);
+    assert.equal(JSON.parse(await readFile(manifestPath)).name, 'other-plugin');
+    await writeFile(manifestPath, originalManifest);
+    await writeFile(join(pluginDir, 'old-marker'), 'Prior installed files.');
+    const result = JSON.parse((await command('update-plugin')).stdout);
+    assert.equal(result.installed, pluginDir);
+    assert.equal(await readFile(join(result.previous, 'old-marker'), 'utf8'), 'Prior installed files.');
+    await assert.rejects(readFile(join(pluginDir, 'old-marker')), { code: 'ENOENT' });
+    const lockPath = join(cursor, 'plugins', '.kujo-cursor-update-lock');
+    await mkdir(lockPath);
+    try { await assert.rejects(command('update-plugin'), /installation is locked/); }
+    finally { await rm(lockPath, { recursive: true }); }
     const server = join(cursor, 'mcp.json');
     const unrelated = { mcpServers: { other: { command: '/usr/bin/true' } }, custom: ['keep'] };
     await writeFile(server, JSON.stringify(unrelated), { mode: 0o600 });
@@ -327,6 +348,30 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal((await closed)[0], 0);
     assert.ok(lines.some(frame => frame.method === 'roots/list'));
     assert.equal(lines.some(frame => frame.id === 2), false);
+  });
+  await t.test('workspace revalidation rejects revoked and changed operator bindings', async () => {
+    const { stdout } = await run(process.execPath, ['--input-type=module', '-e', `
+      import { trustedGitDirectory, workspaceConfig, workspaceUnchanged } from './src/host/platform.mjs';
+      import { readFile, writeFile, rename } from 'node:fs/promises';
+      import assert from 'node:assert/strict';
+      const checkout = await trustedGitDirectory(process.argv[1]);
+      const config = await workspaceConfig(checkout);
+      assert.equal(await workspaceUnchanged(config), true);
+      const file = await readFile(config.config, 'utf8');
+      const updated = { ...JSON.parse(file), profile: 'essentials' };
+      try {
+        await writeFile(config.config, JSON.stringify(updated));
+        assert.equal(await workspaceUnchanged(config), false);
+        await rename(config.config, config.config + '.test-disabled');
+        assert.equal(await workspaceUnchanged(config), false);
+        await rename(config.config + '.test-disabled', config.config);
+      } finally {
+        await writeFile(config.config, file);
+      }
+      assert.equal(await workspaceUnchanged(config), true);
+      console.log('binding revalidated');
+    `, workspace], { cwd: plugin, env });
+    assert.match(stdout, /binding revalidated/);
   });
   await t.test('corrupt offline artifact fails before a workspace binding is published', async () => {
     const corrupt = join(dir, 'bad-archives');

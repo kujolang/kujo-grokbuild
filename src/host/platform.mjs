@@ -92,6 +92,16 @@ export async function workspaceConfig({ root, identity }) {
   }
 }
 
+export async function workspaceUnchanged(snapshot) {
+  try {
+    const checkout = await trustedGitDirectory(snapshot.repository);
+    const current = await workspaceConfig(checkout);
+    return JSON.stringify(current) === JSON.stringify(snapshot);
+  } catch {
+    return false;
+  }
+}
+
 function isExecutable(stat) {
   return stat.isFile() && (stat.mode & 0o022n) === 0n && (stat.mode & 0o111n) !== 0n &&
     (stat.uid === BigInt(process.getuid()) || stat.uid === 0n);

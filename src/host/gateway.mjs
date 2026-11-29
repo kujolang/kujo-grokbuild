@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   artifactDirectory, base, lock, localIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
-  safePath, sourceEntries, sourceState, target, trustedGitDirectory, workspaceConfig,
+  safePath, sourceEntries, sourceState, target, trustedGitDirectory, workspaceConfig, workspaceUnchanged,
 } from './platform.mjs';
 
 const fail = (code, message) => ({ ok: false, code, message });
@@ -115,6 +115,14 @@ export function createGateway() {
       }
       pack.revisions.ability = lock.sources.ability.revision;
       request.pack = pack;
+      if (tool === 'kujo_execute') {
+        if (!await workspaceUnchanged(config)) {
+          return fail('workspace_changed', 'The workspace binding changed before execution. Check Status and confirm the intended workspace.');
+        }
+        if (!await runtimeUnchanged(verified)) {
+          return fail('runtime_changed', 'The Kujo executable changed before execution. Check Doctor before retrying.');
+        }
+      }
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
       return worker(binary, 'review.kujo', request, { moduleRoot: artifactDirectory(lock.sources.ability) });
     }
