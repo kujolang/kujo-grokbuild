@@ -4,12 +4,13 @@ import { chmod, copyFile, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { once } from 'node:events';
+import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
 import test from 'node:test';
 import { mcpClient } from './client.mjs';
-import { readRuntime, sha } from '../src/host/platform.mjs';
+import { lock, readRuntime, sha } from '../src/host/platform.mjs';
 
 const run = promisify(execFile);
 const plugin = fileURLToPath(new URL('../', import.meta.url));
@@ -112,6 +113,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const raw = await readFile(receiptFile);
     const parsed = JSON.parse(raw);
     assert.equal(sha(parsed.receipt_bytes), evidence[0].sha256);
+    assert.match(parsed.metadata.checkout_identity_digest, /^[a-f0-9]{64}$/);
     const exported = await cli('receipt', '--workspace', workspace, '--invocation-id', id);
     assert.equal(exported.stdout, parsed.receipt_bytes);
     assert.match(await readFile(join(state, 'audit', id + '-completed.json'), 'utf8'), /"phase":"completed"/);
@@ -119,8 +121,16 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await writeFile(receiptFile, JSON.stringify(altered));
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).code, 'receipt_integrity');
     await assert.rejects(cli('receipt', '--workspace', workspace, '--invocation-id', id), /digest verification failed/);
+    await writeFile(receiptFile, '{');
+    assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).code, 'receipt_format');
     await writeFile(receiptFile, raw);
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: '../config' })).code, 'invalid_receipt_id');
+    await writeFile(join(state, 'receipts', '0-not-a-receipt.json'), '{}');
+    const malformedPage = await mcp.call('kujo_receipts', { limit: 1 });
+    assert.equal(malformedPage.items[0].code, 'invalid_receipt_id');
+    const validPage = await mcp.call('kujo_receipts', { after: malformedPage.next_after, limit: 1 });
+    assert.equal(validPage.items[0].ok, true);
+    assert.equal((await mcp.call('kujo_receipts', { limit: 25 })).next_after, null);
   });
   await t.test('scope, effect and approval injection attempts fail closed', async () => {
     assert.equal((await mcp.call('kujo_execute', { id: patchbrief, input: {}, approved: true })).code, -32602);
@@ -222,7 +232,15 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const unrelated = { mcpServers: { other: { command: '/usr/bin/true' } }, custom: ['keep'] };
     await writeFile(server, JSON.stringify(unrelated), { mode: 0o600 });
     assert.equal(JSON.parse((await command('register-cli')).stdout).changed, true);
+    const config = JSON.parse(await readFile(server));
+    const entry = config.mcpServers['kujo-local'];
+    config.mcpServers['kujo-local'] = { cwd: entry.cwd, args: entry.args, command: entry.command, type: entry.type };
+    await writeFile(server, JSON.stringify(config));
     assert.equal(JSON.parse((await command('register-cli')).stdout).changed, false);
+    config.mcpServers['kujo-local'].command = join(pid, 'old-node-version', 'node');
+    await writeFile(server, JSON.stringify(config));
+    assert.equal(JSON.parse((await command('register-cli')).stdout).changed, true);
+    assert.equal(JSON.parse(await readFile(server)).mcpServers['kujo-local'].command, process.execPath);
     assert.equal(JSON.parse((await command('unregister-cli')).stdout).changed, true);
     assert.deepEqual(JSON.parse(await readFile(server)), unrelated);
     assert.match(await readFile(join(cursor, 'plugins', 'local', 'kujo-specialists', 'agents', 'code-reviewer.md'), 'utf8'), /readonly: true/);
@@ -273,6 +291,42 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     } finally {
       await client.close();
     }
+  });
+  await t.test('modified source files fail integrity checks at execution and setup', async () => {
+    const installed = join(env.KUJO_CURSOR_STATE, 'artifacts', lock.sources.ability.sha256);
+    const source = join(installed, 'src', 'runtime.kujo');
+    const initial = await readFile(source);
+    await writeFile(source, Buffer.concat([initial, Buffer.from('\n# local fixture edit\n')]));
+    try {
+      const doctor = await mcp.call('kujo_doctor');
+      assert.equal(doctor.source_states.ability, 'modified');
+      assert.equal(doctor.ready_local_abilities, 0);
+      const result = await execute(mcp, patchbrief);
+      assert.equal(result.code, 'source_integrity');
+      assert.deepEqual(result.products, ['ability']);
+      await assert.rejects(cli('plan'), /Cached ability source failed integrity checks/);
+    } finally {
+      await writeFile(source, initial);
+    }
+    assert.equal((await mcp.call('kujo_doctor')).source_states.ability, 'present');
+  });
+  await t.test('MCP EOF cancels pending roots admission without a late tool response', async () => {
+    const child = spawn(process.execPath, ['src/host/mcp.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'inherit'] });
+    const log = createInterface({ input: child.stdout });
+    const closed = once(child, 'close');
+    const lines = [];
+    log.on('line', line => {
+      const frame = JSON.parse(line);
+      lines.push(frame);
+      if (frame.method === 'roots/list') child.stdin.end();
+    });
+    for (const request of [
+      { id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: { roots: {} } } },
+      { id: 2, method: 'tools/call', params: { name: 'kujo_status' } },
+    ]) child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...request }) + '\n');
+    assert.equal((await closed)[0], 0);
+    assert.ok(lines.some(frame => frame.method === 'roots/list'));
+    assert.equal(lines.some(frame => frame.id === 2), false);
   });
   await t.test('corrupt offline artifact fails before a workspace binding is published', async () => {
     const corrupt = join(dir, 'bad-archives');

@@ -14,6 +14,15 @@ for gate in gates {
     seen[id] = true
     if status == "blocked" {blocked = push(blocked, id)}
 }
+required := [
+"local-canonical-pack", "cursor-cli-registration", "native-desktop-execution",
+"execution-parity", "effectful-approvals", "interactive-host-matrix",
+"factory-integration", "cross-harness-coexistence", "flagship-demonstrations",
+"startup-budget", "distribution-authorization"
+]
+for id in required {
+    assert(has_key(seen, id) == 1, "Missing required release gate " + id)
+}
 ready := len(blocked) == 0
 print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked}))
 if ready == false {exit(1)}

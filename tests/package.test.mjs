@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { access, readFile, readdir } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -93,4 +94,22 @@ test('production gate reports unsatisfied requirements and exits nonzero', async
     { cwd: plugin, encoding: 'utf8' });
   assert.equal(result.status, blocked.length ? 1 : 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), { ready: blocked.length === 0, gates_checked: gate.gates.length, blocked });
+});
+
+test('release gate rejects an incomplete manifest even when every remaining entry passes', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-release-gate-'));
+  try {
+    await mkdir(join(dir, 'manifests'));
+    await writeFile(join(dir, 'evidence.txt'), 'Test fixture evidence.\n');
+    const manifest = await json('manifests/release-gates.json');
+    manifest.gates = manifest.gates.filter(row => row.id !== 'native-desktop-execution')
+      .map(row => ({ ...row, status: 'passed', evidence: 'evidence.txt' }));
+    await writeFile(join(dir, 'manifests', 'release-gates.json'), JSON.stringify(manifest));
+    const result = spawnSync('kujo', ['run', join(plugin, 'scripts', 'release_gate.kujo'),
+      '--untrusted', '--allow-fs-read'], { cwd: dir, encoding: 'utf8' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Missing required release gate native-desktop-execution/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

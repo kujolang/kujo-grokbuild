@@ -2,6 +2,7 @@ import { once } from 'node:events';
 import { profiles } from './profiles.mjs';
 
 let gateway;
+const utf8 = new TextDecoder('utf-8', { fatal: true });
 const MAX_FRAME = 65536;
 const MAX_RESULT = 49152;
 const versions = new Set(['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']);
@@ -21,7 +22,7 @@ const tools = [
     dict({ id: str(), input: { type: 'object' } }, ['id', 'input']), false),
   tool('kujo_status', 'Show current profile, mode, workspace binding and local readiness.', dict({})),
   tool('kujo_receipts', 'Look up one invocation or page through retained evidence and verify its byte digest.',
-    dict({ invocation_id: str(50), ability: str(), after: str(50), limit: int(25, 1) })),
+    dict({ invocation_id: str(50), ability: str(), after: str(255), limit: int(25, 1) })),
   tool('kujo_doctor', 'Check dependencies and get workspace setup instructions.', dict({})),
 ];
 const schemas = new Map(tools.map(item => [item.name, item.inputSchema]));
@@ -44,12 +45,19 @@ function valid(schema, value) {
 
 const active = new Map();
 let initialized = false;
+let disconnected = false;
 let supportsRoots = false;
 let pendingRoots;
 let sequence = 0;
-const write = payload => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...payload }) + '\n');
+const write = payload => !disconnected && process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...payload }) + '\n');
 const reply = (id, result) => write({ id, result });
 const error = (id, code, message) => write({ id, error: { code, message } });
+
+function disconnect() {
+  disconnected = true;
+  for (const job of active.values()) job.cancelled = true;
+  pendingRoots?.resolve(null);
+}
 
 function toolResult(id, result) {
   let encoded = JSON.stringify(result);
@@ -94,12 +102,12 @@ async function call(id, params) {
 
 function accept(frame) {
   let msg;
-  try { msg = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(frame)); }
+  try { msg = JSON.parse(utf8.decode(frame)); }
   catch { return error(null, -32700, 'Malformed JSON'); }
   if (!object(msg) || msg.jsonrpc !== '2.0') return error(null, -32600, 'Invalid JSON-RPC envelope');
   if (typeof msg.method !== 'string') {
     if (pendingRoots && msg.id === pendingRoots.id) {
-      const roots = msg.result?.roots;
+      const roots = Object.hasOwn(msg, 'error') ? null : msg.result?.roots;
       pendingRoots.resolve(Array.isArray(roots) ? roots : null);
     }
     return;
@@ -160,3 +168,5 @@ for await (const chunk of process.stdin) {
   }
   if (process.stdout.writableNeedDrain) await once(process.stdout, 'drain');
 }
+
+disconnect();

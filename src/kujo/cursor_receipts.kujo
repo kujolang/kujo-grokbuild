@@ -1,5 +1,7 @@
 from cursor_catalog import failure, value
 
+receipt_byte_limit := 2097152
+
 func receipt_key(key) {
     return len(key) == 50&&regex_match(key, "^[0-9]{13}-[0-9a-f-]{36}$")
 }
@@ -49,6 +51,7 @@ export func receipt_envelope(config, receipt, revisions, input) {
     digest := sha256(raw)
     metadata := {
         "workspace_digest": sha256(config["repository"]),
+        "checkout_identity_digest": sha256(config["workspace_identity"]),
         "input_digest": sha256(to_json(input)),
         "dependency_revisions": revisions
     }
@@ -58,35 +61,60 @@ export func receipt_envelope(config, receipt, revisions, input) {
         "envelope_sha256": sha256(digest + ":" + to_json(metadata))
     }
     name := "receipts/" + receipt["invocation_id"] + ".json"
-    if write_file_atomic_beneath(config["state"], name, to_json(data), false) != true {
-        return failure("receipt_persist_failed", "Execution ended. Receipt publication could not be confirmed.")
+    encoded := to_json(data)
+    if byte_length(encoded) > receipt_byte_limit {
+        return {"ok": false, "code": "receipt_size_limit", "message": "Execution ended. The receipt exceeds the read and export limit.", "invocation_id": receipt["invocation_id"]}
+    }
+    published := false
+    try {
+        published = write_file_atomic_beneath(config["state"], name, encoded, false)
+    } except error {
+        published = false
+    }
+    if published != true {
+        return {"ok": false, "code": "receipt_persist_failed", "message": "Execution ended. Receipt publication could not be confirmed.", "invocation_id": receipt["invocation_id"]}
     }
     return {"ok": true, "evidence": receipt_summary(receipt, digest, data)}
 }
 
 export func read_receipt(config, key, include_bytes) {
     if receipt_key(key) == false {return failure("invalid_receipt_id", "Expected the invocation ID shown in the tool result.")}
-    envelope := {}
+    file := ""
     try {
-        envelope = parse_json(read_file_beneath(config["state"], "receipts/" + key + ".json", 2097152))
+        file = read_file_beneath(config["state"], "receipts/" + key + ".json", receipt_byte_limit)
     } except error {
         return failure("receipt_not_found", "No readable receipt exists for that invocation.")
     }
-    if value(envelope, "schema", "") != "kujo.cursor.receipt-envelope/v1" {
+    envelope := {}
+    try {
+        envelope = parse_json(file)
+    } except error {
+        return failure("receipt_format", "Receipt envelope is not valid JSON.")
+    }
+    if type(envelope) != "dict"||value(envelope, "schema", "") != "kujo.cursor.receipt-envelope/v1" {
         return failure("receipt_format", "Receipt envelope schema verification failed.")
     }
     raw := value(envelope, "receipt_bytes", "")
+    if type(raw) != "string" {return failure("receipt_format", "Canonical receipt bytes must be a string.")}
     digest := sha256(raw)
     if digest != value(envelope, "sha256", "") {return failure("receipt_integrity", "Receipt byte digest verification failed.")}
     metadata := value(envelope, "metadata", {})
-    if sha256(digest + ":" + to_json(metadata)) != value(envelope, "envelope_sha256", "")||
+    if type(metadata) != "dict"||sha256(digest + ":" + to_json(metadata)) != value(envelope, "envelope_sha256", "")||
     value(metadata, "workspace_digest", "") != sha256(config["repository"]) {
         return failure("receipt_integrity", "Receipt metadata or workspace digest verification failed.")
     }
-    receipt := parse_json(raw)
-    if receipt["invocation_id"] != key {return failure("receipt_identity", "Receipt identity verification failed.")}
-    if include_bytes {return {"ok": true, "receipt_bytes": raw}}
-    return {"ok": true, "evidence": receipt_summary(receipt, digest, envelope)}
+    try {
+        receipt := parse_json(raw)
+        if type(receipt) != "dict"||value(receipt, "schema", "") != "kujo.ability.receipt/v1" {
+            return failure("receipt_format", "Canonical receipt schema verification failed.")
+        }
+        if value(receipt, "invocation_id", "") != key {return failure("receipt_identity", "Receipt identity verification failed.")}
+        summary := receipt_summary(receipt, digest, envelope)
+        if include_bytes {return {"ok": true, "receipt_bytes": raw}}
+        return {"ok": true, "evidence": summary}
+    } except error {
+        return failure("receipt_format", "Canonical receipt could not be decoded.")
+    }
 }
 
 export func receipts(config, input) {
@@ -94,20 +122,20 @@ export func receipts(config, input) {
     id := value(input, "invocation_id", "")
     if id != "" {return read_receipt(config, id, false)}
     after := value(input, "after", "")
-    if after != ""&&receipt_key(after) == false {return failure("invalid_cursor", "Use the next_after value from the previous page.")}
-    cursor := ""
-    if after != "" {cursor = after}
+    if byte_length(after) > 255||contains(after, "/") == 1||contains(after, parse_json("\"\\u0000\"")) == 1 {
+        return failure("invalid_cursor", "Use the next_after value from the previous page.")
+    }
     limit := value(input, "limit", 10)
-    page := list_dir_beneath(state, "receipts", cursor, ".json", limit, 100000)
+    page := list_dir_beneath(state, "receipts", after, ".json", limit, 100000)
     items := []
-    next_after := null
     for name in page["names"] {
-        key := replace(name, ".json", "")
+        key := substring(name, 0, len(name) - 5)
         item := read_receipt(config, key, false)
         if item["ok"] == false||value(input, "ability", "") == ""||item["evidence"]["ability_id"] == input["ability"] {
             items = push(items, item)
         }
-        if page["truncated"] {next_after = key}
     }
+    next_after := null
+    if page["truncated"] {next_after = page["next_cursor"]}
     return {"ok": true, "items": items, "next_after": next_after}
 }

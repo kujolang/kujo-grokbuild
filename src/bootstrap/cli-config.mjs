@@ -1,7 +1,7 @@
 import { constants } from 'node:fs';
 import { link, lstat, mkdir, mkdtemp, open, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { basename, isAbsolute, join } from 'node:path';
 
 const maxConfig = 1048576;
 const name = 'kujo-local';
@@ -26,6 +26,13 @@ async function snapshot(path) {
     if (size > maxConfig) throw new Error('The Cursor user MCP configuration is too large.');
     return buffer.subarray(0, size);
   } finally { await handle.close(); }
+}
+
+function ownsRegistration(entry, expected) {
+  return object(entry) && Object.keys(entry).length === 4 && entry.type === expected.type &&
+    entry.cwd === expected.cwd && Array.isArray(entry.args) && entry.args.length === 1 &&
+    entry.args[0] === expected.args[0] && typeof entry.command === 'string' &&
+    isAbsolute(entry.command) && ['node', 'nodejs', basename(expected.command)].includes(basename(entry.command));
 }
 
 export async function configureCli(plugin, remove = false) {
@@ -54,10 +61,10 @@ export async function configureCli(plugin, remove = false) {
       args: [join(plugin, 'src', 'host', 'mcp.mjs')], cwd: plugin };
     const exists = Object.hasOwn(config.mcpServers, name);
     const existing = config.mcpServers[name];
-    if (exists && JSON.stringify(existing) !== JSON.stringify(entry)) {
+    if (exists && !ownsRegistration(existing, entry)) {
       throw new Error('An independently managed kujo-local MCP entry already exists.');
     }
-    if (remove === !exists) return { path: file, changed: false };
+    if (remove ? !exists : exists && existing.command === entry.command) return { path: file, changed: false };
     if (remove) delete config.mcpServers[name];
     else config.mcpServers[name] = entry;
     stage = await mkdtemp(join(dir, '.kujo-cursor-mcp-'));
