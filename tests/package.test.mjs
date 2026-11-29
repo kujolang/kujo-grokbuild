@@ -74,9 +74,19 @@ test('static source checks succeed', async () => {
   }
 });
 
+async function docsIn(directory) {
+  const files = [];
+  for (const entry of await readdir(join(plugin, directory), { withFileTypes: true })) {
+    const relative = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await docsIn(relative));
+    else if (entry.isFile() && entry.name.endsWith('.md')) files.push(relative);
+  }
+  return files;
+}
+
 test('local documentation links resolve', async () => {
   const pages = ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'demos/README.md',
-    ...(await readdir(join(plugin, 'docs'))).filter(name => name.endsWith('.md')).map(name => 'docs/' + name)];
+    ...await docsIn('docs')];
   for (const page of pages) {
     for (const match of (await read(page)).matchAll(/\]\(([^)]+)\)/g)) {
       const target = match[1].split('#')[0];

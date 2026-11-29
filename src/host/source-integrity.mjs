@@ -9,17 +9,17 @@ async function digestFile(path, maxBytes) {
     const before = await fd.stat({ bigint: true });
     if (!before.isFile() || before.size > BigInt(maxBytes)) throw new Error('Unpinned source size or file type');
     const hash = createHash('sha256');
-    const buffer = Buffer.alloc(32768);
+    const size = Number(before.size);
+    const buffer = Buffer.alloc(Math.min(size, 32768));
     let bytes = 0;
-    for (;;) {
-      const { bytesRead } = await fd.read(buffer);
-      if (bytesRead === 0) break;
+    while (bytes < size) {
+      const { bytesRead } = await fd.read(buffer, 0, Math.min(buffer.length, size - bytes));
+      if (bytesRead === 0) throw new Error('Source changed during verification');
       bytes += bytesRead;
-      if (bytes > maxBytes) throw new Error('Source changed during verification');
       hash.update(buffer.subarray(0, bytesRead));
     }
     const after = await fd.stat({ bigint: true });
-    if (BigInt(bytes) !== before.size || after.size !== before.size || after.ctimeNs !== before.ctimeNs) {
+    if (after.size !== before.size || after.ctimeNs !== before.ctimeNs) {
       throw new Error('Source changed during verification');
     }
     return { digest: hash.digest('hex'), bytes };
@@ -29,6 +29,7 @@ async function digestFile(path, maxBytes) {
 }
 
 export async function verifySourceTree(root, pin) {
+  const files = [];
   const records = [];
   let entries = 0;
   let bytes = 0;
@@ -42,19 +43,30 @@ export async function verifySourceTree(root, pin) {
       if (entry.isDirectory()) {
         await scan(path, relative + '/');
       } else {
-        if (!entry.isFile() || records.length >= pin.tree_files) throw new Error('Unpinned source entry');
-        const file = await digestFile(path, pin.tree_bytes - bytes);
-        bytes += file.bytes;
-        records.push({ name: Buffer.from(relative), digest: file.digest });
+        if (!entry.isFile() || files.length >= pin.tree_files) throw new Error('Unpinned source entry');
+        files.push({ name: Buffer.from(relative), path });
       }
     }
   }
   try {
     await scan(root, '');
+    if (files.length !== pin.tree_files) return false;
+    // Limit file descriptors and read buffers even when several trees are checked in parallel.
+    for (let start = 0; start < files.length; start += 4) {
+      const batch = files.slice(start, start + 4);
+      const remaining = pin.tree_bytes - bytes;
+      const results = await Promise.allSettled(batch.map(async ({ path }) => digestFile(path, remaining)));
+      for (const [index, result] of results.entries()) {
+        if (result.status !== 'fulfilled') return false;
+        bytes += result.value.bytes;
+        if (bytes > pin.tree_bytes) return false;
+        records.push({ name: batch[index].name, digest: result.value.digest });
+      }
+    }
   } catch {
     return false;
   }
-  if (records.length !== pin.tree_files || bytes !== pin.tree_bytes) return false;
+  if (bytes !== pin.tree_bytes) return false;
   const tree = createHash('sha256');
   records.sort((a, b) => Buffer.compare(a.name, b.name));
   for (const { name, digest } of records) tree.update(name).update('\0' + digest + '\n');
