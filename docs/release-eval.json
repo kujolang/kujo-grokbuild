@@ -1,0 +1,10 @@
+{
+  "name": "kujo-cursor-offline-release-evidence",
+  "tests": [
+    { "name": "Native package manifest exists", "check": "file_exists", "params": { "path": ".cursor-plugin/plugin.json" } },
+    { "name": "Hermes baseline is fully accounted for", "check": "json_path_equals",
+      "params": { "path": "manifests/parity.json", "json_path": "hermes_reference", "expected": 51 } },
+    { "name": "Real Cursor CLI transcript exists", "check": "file_exists", "params": { "path": "demos/cursor-cli-evidence.json" } },
+    { "name": "Explicit readiness gate", "check": "file_contains", "params": { "path": "docs/PRODUCTION-READINESS.md", "expected": "Release gate" } }
+  ]
+}

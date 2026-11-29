@@ -10,4 +10,7 @@ fi
 if [ "${1-}" = mcp ]; then
   exec node "$root/src/host/mcp.mjs"
 fi
+if [ "${1-}" = observe ]; then
+  exec node "$root/src/host/observe.mjs"
+fi
 exec node "$root/src/bootstrap/setup.mjs" "$@"

@@ -1,0 +1,8 @@
+{
+  "name": "kujo-observer",
+  "displayName": "Kujo Observer",
+  "description": "Optional metadata-only session observations for Kujo Cursor.",
+  "version": "0.1.0",
+  "author": { "name": "Kujolang" },
+  "license": "MIT"
+}

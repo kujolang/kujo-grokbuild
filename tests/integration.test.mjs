@@ -1,0 +1,234 @@
+import assert from 'node:assert/strict';
+import { execFile, spawn } from 'node:child_process';
+import { mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { once } from 'node:events';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
+import { setTimeout as wait } from 'node:timers/promises';
+import test from 'node:test';
+import { mcpClient } from './client.mjs';
+import { sha } from '../src/host/platform.mjs';
+
+const run = promisify(execFile);
+const plugin = fileURLToPath(new URL('../', import.meta.url));
+const patchbrief = 'kujo.patchbrief.changes.summarize';
+const changebucket = 'kujo.changebucket.changes.measure';
+const shipcheck = 'kujo.shipcheck.repository.scan';
+const execute = (mcp, id, input = {}) => mcp.call('kujo_execute', { id, input });
+
+async function git(repo, ...args) {
+  return run('/usr/bin/git', ['-C', repo, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', ...args]);
+}
+
+test('packaged local gateway and installer acceptance', { timeout: 240000 }, async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-fixture-'));
+  const env = { ...process.env, KUJO_CURSOR_STATE: join(dir, 'state') };
+  const pid = await mkdtemp(join(tmpdir(), 'kujo-cursor-install-home-'));
+  const workspace = join(dir, 'repository');
+  await mkdir(workspace);
+  await git(workspace, 'init', '-q');
+  await writeFile(join(workspace, 'pricing.txt'), 'price=20\n');
+  await git(workspace, 'add', '.');
+  await git(workspace, 'commit', '-qm', 'Initial fixture');
+  await writeFile(join(workspace, 'pricing.txt'), 'price=25\n');
+  const root = { uri: pathToFileURL(workspace).href };
+  const cli = (...args) => run(process.execPath, ['src/bootstrap/setup.mjs', ...args], { cwd: plugin, env });
+  const setup = (...args) => cli('setup', '--workspace', workspace, ...args);
+  let mcp;
+  t.after(async () => {
+    if (mcp) await mcp.close();
+    await rm(dir, { recursive: true, force: true });
+    await rm(pid, { recursive: true, force: true });
+  });
+  let receiptFile, evidence = [];
+  await t.test('dry plan does not write state and warm plan reuses verified artifacts', async () => {
+    const cold = JSON.parse((await cli('plan', '--ship')).stdout);
+    assert.equal(cold.artifacts.length >= 4, true);
+    await assert.rejects(readdir(env.KUJO_CURSOR_STATE), { code: 'ENOENT' });
+    await setup('--ship', '--profile', 'ship');
+    const warm = JSON.parse((await cli('plan', '--ship')).stdout);
+    assert.equal(warm.artifacts.length, 0);
+    assert.equal(warm.pinned_runtime_reused, true);
+    assert.equal(warm.download_bytes, 0);
+    mcp = await mcpClient(plugin, env, [root]);
+  });
+  await t.test('only six tools and compact schemas are visible at startup', async () => {
+    assert.equal(mcp.init.result.serverInfo.name, 'kujo-cursor');
+    const { result } = await mcp.request('tools/list', {});
+    assert.equal(result.tools.length, 6);
+    assert.ok(Buffer.byteLength(JSON.stringify(result)) < 5000);
+  });
+  await t.test('all factories and canonical workflow catalog are discoverable', async () => {
+    assert.equal((await mcp.call('kujo_discover', { kind: 'factory' })).total, 5);
+    assert.equal((await mcp.call('kujo_discover', { kind: 'workflow' })).total, 44);
+    const first = await mcp.call('kujo_discover', { kind: 'ability', limit: 1 });
+    const second = await mcp.call('kujo_discover', { kind: 'ability', offset: first.next_offset, limit: 1 });
+    assert.notEqual(first.items[0].id, second.items[0].id);
+    assert.equal(first.total, 82);
+  });
+  await t.test('trusted status and canonical inspect reflect installed pack', async () => {
+    const status = await mcp.call('kujo_status');
+    assert.equal(status.workspace_bound, true);
+    assert.equal(status.ready_local_abilities, 3);
+    const inspection = await mcp.call('kujo_inspect', { id: patchbrief });
+    assert.deepEqual(inspection.definition.input_schema, { type: 'object', properties: {}, additionalProperties: false });
+    assert.match(inspection.definition_digest, /^[0-9a-f]{64}$/);
+  });
+  await t.test('real concurrent PatchBrief and ChangeBucket results have canonical evidence', async () => {
+    const results = await Promise.all([execute(mcp, patchbrief), execute(mcp, changebucket)]);
+    for (const result of results) {
+      assert.equal(result.ok, true, JSON.stringify(result));
+      assert.equal(result.evidence.product_summary.files_changed, 1);
+      assert.equal(result.evidence.policy, 'allow');
+      assert.match(result.evidence.receipt_id, /^receipt-[a-f\d]+$/);
+    }
+    evidence.push(...results.map(result => result.evidence));
+    assert.notEqual(results[0].evidence.invocation_id, results[1].evidence.invocation_id);
+  });
+  await t.test('ShipCheck can execute successfully with a failed product gate', async () => {
+    const result = await execute(mcp, shipcheck);
+    assert.equal(result.ok, true);
+    assert.equal(result.evidence.scan_gate, 'failed');
+    assert.equal(result.evidence.product_summary.total_checks, 16);
+    evidence.push(result.evidence);
+  });
+  await t.test('receipt pagination, retrieval, audit records and tamper rejection', async () => {
+    const first = await mcp.call('kujo_receipts', { limit: 1 });
+    assert.equal(first.items.length, 1);
+    assert.ok(first.next_after);
+    const second = await mcp.call('kujo_receipts', { after: first.next_after, limit: 1 });
+    assert.equal(second.items.length, 1);
+    assert.notEqual(first.items[0].evidence.receipt_id, second.items[0].evidence.receipt_id);
+    const id = evidence[0].invocation_id;
+    const lookup = await mcp.call('kujo_receipts', { invocation_id: id });
+    assert.equal(lookup.evidence.sha256, evidence[0].sha256);
+    const workspaces = join(env.KUJO_CURSOR_STATE, 'workspaces');
+    const state = join(workspaces, (await readdir(workspaces))[0]);
+    receiptFile = join(state, 'receipts', id + '.json');
+    const raw = await readFile(receiptFile);
+    const parsed = JSON.parse(raw);
+    assert.equal(sha(parsed.receipt_bytes), evidence[0].sha256);
+    assert.match(await readFile(join(state, 'audit', id + '-completed.json'), 'utf8'), /"phase":"completed"/);
+    const altered = { ...parsed, receipt_bytes: parsed.receipt_bytes + ' ' };
+    await writeFile(receiptFile, JSON.stringify(altered));
+    assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).code, 'receipt_integrity');
+    await writeFile(receiptFile, raw);
+    assert.equal((await mcp.call('kujo_receipts', { invocation_id: '../config' })).code, 'invalid_receipt_id');
+  });
+  await t.test('scope, effect and approval injection attempts fail closed', async () => {
+    assert.equal((await mcp.call('kujo_execute', { id: patchbrief, input: {}, approved: true })).code, -32602);
+    const injected = await execute(mcp, patchbrief, { path: '/etc', approval: true });
+    assert.equal(injected.ok, false, JSON.stringify(injected));
+    assert.equal(injected.evidence.status, 'rejected');
+    assert.equal((await execute(mcp, 'kujo.eval.suite.run')).code, 'binding_unavailable');
+    const multiroot = await mcpClient(plugin, env, [root, { uri: 'file:///etc' }]);
+    try {
+      assert.equal((await multiroot.call('kujo_status')).workspace_state, 'single_local_root_required');
+      assert.equal((await execute(multiroot, patchbrief)).code, 'workspace_unbound');
+    } finally { await multiroot.close(); }
+    const noRoots = await mcpClient(plugin, env, [], false);
+    try { assert.equal((await execute(noRoots, patchbrief)).code, 'workspace_unbound'); }
+    finally { await noRoots.close(); }
+  });
+  await t.test('canonical git filter guards preserve failure evidence', async () => {
+    const canary = join(workspace, 'executed.marker');
+    await git(workspace, 'config', 'filter.fixture.clean', 'touch ' + canary);
+    try {
+      const result = await execute(mcp, patchbrief);
+      assert.equal(result.ok, false);
+      assert.equal(result.evidence.error_code, 'repository_executable_configuration');
+      await assert.rejects(readFile(canary), { code: 'ENOENT' });
+      evidence.push(result.evidence);
+    } finally { await git(workspace, 'config', '--unset', 'filter.fixture.clean'); }
+  });
+  await t.test('cancellation suppresses the response and the MCP session stays usable', async () => {
+    const operation = mcp.begin('tools/call', { name: 'kujo_discover', arguments: { query: 'patchbrief' } });
+    mcp.send({ method: 'notifications/cancelled', params: { requestId: operation.id } });
+    const early = await Promise.race([operation.reply.then(() => 'reply'), wait(250, 'cancelled')]);
+    assert.equal(early, 'cancelled');
+    // Resolve the harness waiter without a long timeout by reusing the completed request ID.
+    mcp.send({ id: operation.id, method: 'ping', params: {} });
+    assert.deepEqual((await operation.reply).result, {});
+  });
+  await t.test('overlong frame drains through newline and parsing recovers', async () => {
+    mcp.server.stdin.write(' '.repeat(70000) + JSON.stringify({ jsonrpc: '2.0', id: 'suffix', method: 'ping' }) + '\n');
+    const healthy = await mcp.request('ping', {});
+    assert.deepEqual(healthy.result, {});
+    assert.equal(mcp.unsolicited.filter(frame => frame.id === 'suffix').length, 0);
+    assert.ok(mcp.unsolicited.some(frame => frame.error?.code === -32600));
+  });
+  await t.test('operator profiles and disable isolate state and preserve receipts', async () => {
+    await setup('--profile', 'custom', '--mode', 'governed', '--ability', changebucket);
+    assert.equal((await execute(mcp, patchbrief)).code, 'profile_disabled');
+    assert.equal((await mcp.call('kujo_status')).completion_gate, 'unavailable');
+    await cli('disable-workspace', '--workspace', workspace);
+    assert.equal((await execute(mcp, changebucket)).code, 'workspace_unbound');
+    assert.ok((await readFile(receiptFile)).length > 0);
+    await setup('--profile', 'ship', '--ship');
+    assert.equal((await mcp.call('kujo_receipts', { invocation_id: evidence[0].invocation_id })).ok, true);
+  });
+  await t.test('symlinked workspace state is rejected', async () => {
+    const folder = dirname(dirname(receiptFile));
+    await rename(folder, folder + '.old');
+    await symlink(folder + '.old', folder);
+    try { assert.equal((await execute(mcp, patchbrief)).code, 'workspace_unbound'); }
+    finally { await rm(folder); await rename(folder + '.old', folder); }
+  });
+  await t.test('native install, independent specialists and safe CLI config round trip', async () => {
+    const isolated = { ...env, HOME: pid };
+    const command = (...args) => run(process.execPath, ['src/bootstrap/setup.mjs', ...args], { cwd: plugin, env: isolated });
+    await command('install-plugin');
+    await command('install-specialists', '--agent', 'code-reviewer');
+    await assert.rejects(command('install-plugin'), /already exists/);
+    const cursor = join(pid, '.cursor');
+    const server = join(cursor, 'mcp.json');
+    const unrelated = { mcpServers: { other: { command: '/usr/bin/true' } }, custom: ['keep'] };
+    await writeFile(server, JSON.stringify(unrelated), { mode: 0o600 });
+    assert.equal(JSON.parse((await command('register-cli')).stdout).changed, true);
+    assert.equal(JSON.parse((await command('register-cli')).stdout).changed, false);
+    assert.equal(JSON.parse((await command('unregister-cli')).stdout).changed, true);
+    assert.deepEqual(JSON.parse(await readFile(server)), unrelated);
+    assert.match(await readFile(join(cursor, 'plugins', 'local', 'kujo-specialists', 'agents', 'code-reviewer.md'), 'utf8'), /readonly: true/);
+  });
+  await t.test('optional lifecycle observer records bounded metadata, with passive mode silent', async () => {
+    const workspaces = join(env.KUJO_CURSOR_STATE, 'workspaces');
+    const observations = join(workspaces, (await readdir(workspaces))[0], 'observations');
+    const send = async event => {
+      const child = spawn(process.execPath, ['src/host/observe.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'inherit'] });
+      let output = '';
+      child.stdout.setEncoding('utf8');
+      child.stdout.on('data', chunk => { output += chunk; });
+      child.stdin.end(JSON.stringify({ hook_event_name: event, session_id: 'critical-session-identifier',
+        workspace_roots: [workspace], error_message: 'sensitive tool output', duration_ms: 32, reason: 'completed' }));
+      assert.equal((await once(child, 'close'))[0], 0);
+      assert.deepEqual(JSON.parse(output), {});
+    };
+    await send('sessionStart');
+    assert.deepEqual(await readdir(observations), []);
+    await setup('--mode', 'assisted', '--observe', '--profile', 'ship', '--ship');
+    await send('sessionStart');
+    await send('sessionStart');
+    await send('sessionEnd');
+    const events = await readdir(observations);
+    assert.equal(events.length, 2);
+    const last = await readFile(join(observations, events.find(name => name.endsWith('session_finished.json'))), 'utf8');
+    assert.equal(JSON.parse(last).duration_ms, 32);
+    assert.doesNotMatch(last, /sensitive tool output|critical-session-identifier/);
+  });
+  await t.test('corrupt offline artifact fails before a workspace binding is published', async () => {
+    const corrupt = join(dir, 'bad-archives');
+    const badState = join(dir, 'bad-state');
+    await mkdir(corrupt);
+    await writeFile(join(corrupt, 'ability.tar.gz'), 'broken artifact');
+    await assert.rejects(run(process.execPath, ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace],
+      { cwd: plugin, env: { ...env, KUJO_CURSOR_STATE: badState, KUJO_CURSOR_OFFLINE_ARTIFACTS: corrupt } }),
+      /integrity check failed|Missing offline artifact|no such file/);
+    await assert.rejects(readdir(join(badState, 'workspaces')), { code: 'ENOENT' });
+  });
+  if (process.env.KUJO_CURSOR_ACCEPTANCE_REPORT && evidence.length === 4) {
+    await writeFile(process.env.KUJO_CURSOR_ACCEPTANCE_REPORT, JSON.stringify({ execution_surface: 'local MCP contract client',
+      platform: process.platform, arch: process.arch, node: process.version, evidence }, null, 2) + '\n');
+  }
+});

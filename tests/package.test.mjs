@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { access, readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const plugin = fileURLToPath(new URL('../', import.meta.url));
+const read = name => readFile(join(plugin, name), 'utf8');
+const json = async path => JSON.parse(await read(path));
+
+test('native plugin format, executable launcher and documented components', async () => {
+  const manifest = await json('.cursor-plugin/plugin.json');
+  assert.equal(manifest.name, 'kujo-cursor');
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+  await access(join(plugin, manifest.logo));
+  const mcp = await json('mcp.json');
+  const target = mcp.mcpServers.kujo.command.replace('${CURSOR_PLUGIN_ROOT}/', '');
+  await access(join(plugin, target), 1);
+  const commands = await readdir(join(plugin, 'commands'));
+  assert.equal(commands.length, 17);
+  for (const name of commands) assert.match(await read('commands/' + name), /^---\ndescription: .+\n---/);
+  const agents = await readdir(join(plugin, 'specialists', 'agents'));
+  assert.equal(agents.length, 10);
+  for (const name of agents) {
+    const body = await read('specialists/agents/' + name);
+    assert.match(body, /^---\nname: [a-z-]+\ndescription: .+\nmodel: inherit\nreadonly: (true|false)\n---/);
+    assert.match(body, /github\.com\/kujolang\/kujo-agents\/blob\/[a-f0-9]{40}\//);
+  }
+});
+test('parity inventory covers every Hermes entry and preserves source schema variants', async () => {
+  const parity = await json('manifests/parity.json');
+  const catalog = await json('manifests/catalog.json');
+  assert.equal(parity.hermes_reference, 51);
+  assert.equal(parity.abilities.length, 82);
+  assert.equal(parity.abilities.filter(item => item.hermes_baseline).length, 51);
+  assert.equal(parity.abilities.filter(item => item.execution === 'repository_review').length, 3);
+  assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
+  for (const id of ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan']) {
+    const row = parity.abilities.find(item => item.id === id);
+    assert.equal(row.hermes_baseline, true);
+    assert.ok(row.source_variants.length >= 3);
+  }
+  assert.equal(catalog.filter(item => item.kind === 'workflow').length, 44);
+  assert.equal(catalog.filter(item => item.kind === 'factory').length, 5);
+});
+test('dependency manifest pins four runtime targets and committed source integrity', async () => {
+  const lock = await json('manifests/dependencies.json');
+  assert.equal(Object.keys(lock.runtimes).length, 4);
+  for (const pin of Object.values(lock.runtimes)) {
+    assert.match(pin.url, /^https:\/\/github\.com\/kujolang\/kujo\/releases\/download\/v1\.10\.0\//);
+    assert.match(pin.sha256, /^[0-9a-f]{64}$/);
+    assert.match(pin.binary_sha256, /^[0-9a-f]{64}$/);
+  }
+  for (const pin of Object.values(lock.sources)) {
+    assert.ok(pin.url.endsWith(pin.revision));
+    assert.match(pin.sha256, /^[0-9a-f]{64}$/);
+  }
+});
+test('static source checks succeed', async () => {
+  for (const name of await readdir(join(plugin, 'src', 'kujo'))) {
+    execFileSync('kujo', ['check', join(plugin, 'src', 'kujo', name)]);
+  }
+  for (const dir of ['host', 'bootstrap']) {
+    for (const name of await readdir(join(plugin, 'src', dir))) {
+      execFileSync(process.execPath, ['--check', join(plugin, 'src', dir, name)]);
+    }
+  }
+});

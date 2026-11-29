@@ -9,8 +9,8 @@ export const plugin = fileURLToPath(new URL('../../', import.meta.url)).replace(
 export const lock = JSON.parse(await readFile(join(plugin, 'manifests/dependencies.json'), 'utf8'));
 export const target = `${process.platform === 'darwin' ? 'macos' : process.platform}-${process.arch}`;
 export const base = process.env.KUJO_CURSOR_STATE || join(homedir(), '.local', 'share', 'kujo-cursor');
-export const profiles = ['essentials', 'review', 'build', 'ship', 'full', 'custom'];
-export const modes = ['passive', 'assisted', 'governed'];
+import { modes, profiles } from './profiles.mjs';
+export { modes, profiles };
 export const localIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
 export const sha = data => createHash('sha256').update(data).digest('hex');
@@ -68,12 +68,12 @@ export async function workspaceConfig(root) {
     const data = JSON.parse(bytes.subarray(0, bytesRead));
     if (data.schema !== 'kujo.cursor.workspace/v1' || data.repository !== root ||
         !profiles.includes(data.profile) || !modes.includes(data.mode) ||
-        typeof data.ship !== 'boolean' || !Array.isArray(data.custom) ||
+        typeof data.ship !== 'boolean' || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
         !data.custom.every(id => localIds.includes(id))) {
       throw new Error('Review the workspace configuration or rerun setup.');
     }
-    for (const name of ['home', 'receipts', 'audit']) await privateDirectory(join(paths.state, name));
-    return { ...paths, repository: root, profile: data.profile, mode: data.mode, ship: data.ship, custom: data.custom };
+    for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
+    return { ...paths, repository: root, profile: data.profile, mode: data.mode, ship: data.ship, observe: data.observe, custom: data.custom };
   } finally {
     await handle.close();
   }

@@ -1,0 +1,11 @@
+{
+  "platform": "darwin",
+  "architecture": "x64",
+  "version": "2026.11.22-e9042b2",
+  "credential_free": true,
+  "installed_native_plugin_probe": "No MCP servers configured (expected in .cursor/mcp.json or ~/.cursor/mcp.json)",
+  "explicit_cli_registration_probe": "kujo-local: ready",
+  "tool_inventory": "Tools for kujo-local (6):\n- kujo_discover (query, kind, category, profile, offset, limit)\n- kujo_doctor ()\n- kujo_execute (id, input)\n- kujo_inspect (id)\n- kujo_receipts (invocation_id, ability, after, limit)\n- kujo_status ()",
+  "after_unregister": "No MCP servers configured (expected in .cursor/mcp.json or ~/.cursor/mcp.json)",
+  "verified_scope": "CLI management commands in an isolated user profile"
+}

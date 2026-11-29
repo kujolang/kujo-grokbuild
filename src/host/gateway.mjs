@@ -30,10 +30,11 @@ async function workspace(roots) {
   }
 }
 
-function worker(binary, entry, request, moduleRoot) {
+export function worker(binary, entry, request, { moduleRoot, write = false, timeout = 40000 } = {}) {
   const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
     '--untrusted', '--allow-fs-read'];
-  if (moduleRoot) argv.push('--allow-fs-write', '--allow-process-exec', '--allow-env-read', '--allow-clock');
+  if (write || moduleRoot) argv.push('--allow-fs-write', '--allow-clock');
+  if (moduleRoot) argv.push('--allow-process-exec', '--allow-env-read');
   return new Promise(resolve => {
     const child = spawn(binary, argv, {
       cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}) },
@@ -45,7 +46,7 @@ function worker(binary, entry, request, moduleRoot) {
     const stop = () => {
       try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
     };
-    const deadline = setTimeout(() => { error = 'worker_deadline'; stop(); }, 40000);
+    const deadline = setTimeout(() => { error = 'worker_deadline'; stop(); }, timeout);
     child.stdout.on('data', chunk => {
       bytes += chunk.length;
       if (bytes > 524288) {
@@ -103,7 +104,7 @@ export function createGateway() {
       pack.revisions.ability = lock.sources.ability.revision;
       request.pack = pack;
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
-      return worker(binary, 'review.kujo', request, artifactDirectory(lock.sources.ability));
+      return worker(binary, 'review.kujo', request, { moduleRoot: artifactDirectory(lock.sources.ability) });
     }
     if (tool === 'kujo_execute' && config.repository && localIds.includes(input.id)) {
       return fail('dependency_missing', 'Run setup with the optional product enabled, or inspect dependency readiness with kujo_doctor.');

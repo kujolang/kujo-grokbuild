@@ -1,0 +1,41 @@
+name: Offline contract and package verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned Kujo assets for a disposable repo
+        shell: bash
+        run: |
+          probe="$RUNNER_TEMP/kujo-cursor-probe"
+          git init -q "$probe"
+          bin/kujo-cursor setup --workspace "$probe" --ship --profile ship
+          runtime=$(find "$HOME/.local/share/kujo-cursor/artifacts" -name kujo -type f | head -1)
+          dirname "$runtime" >> "$GITHUB_PATH"
+      - name: Check Kujo formatting
+        run: npm run format:check
+      - name: Verify native components and local MCP
+        run: node --test tests/package.test.mjs tests/integration.test.mjs
+      - name: Build and verify artifacts
+        run: |
+          node scripts/package.mjs
+          cd dist
+          if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
+          tar -tzf kujo-cursor-*.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kujo-cursor-${{ matrix.os }}
+          path: dist/

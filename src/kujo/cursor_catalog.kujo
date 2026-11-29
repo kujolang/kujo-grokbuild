@@ -1,5 +1,5 @@
 export func value(record, name, fallback) {
-    if has_key(record, name) { return record[name] }
+    if has_key(record, name) {return record[name]}
     return fallback
 }
 
@@ -16,7 +16,7 @@ export func request() {
 }
 
 export func configured(config) {
-    return type(config) == "dict" && len(config) > 0
+    return type(config) == "dict"&&len(config) > 0
 }
 
 export func permitted(row, config, profile) {
@@ -26,11 +26,11 @@ export func permitted(row, config, profile) {
     return contains(row["profiles"], profile)
 }
 
-export func public_ability(entry, profile, config, ship_ready) {
+export func public_ability(entry, profile, config, runtime) {
     selected := permitted(entry, config, profile)
     local := entry["execution"] == "repository_review"
-    installed := configured(config) && local
-    if entry["id"] == "kujo.shipcheck.repository.scan" && ship_ready == false {
+    installed := configured(config)&&local&&runtime["installed"]
+    if entry["id"] == "kujo.shipcheck.repository.scan"&&runtime["ship_ready"] == false {
         installed = false
     }
     return {
@@ -39,11 +39,11 @@ export func public_ability(entry, profile, config, ship_ready) {
         "execution": entry["execution"], "status": entry["status"],
         "profiles": entry["profiles"], "selected_by_profile": selected,
         "workspace_bound": configured(config), "installed_for_execution": installed,
-        "ready": (installed && selected)
+        "ready": (installed&&selected)
     }
 }
 
-export func discover(data, input, config, ship_ready) {
+export func discover(data, input, config, runtime) {
     profile := value(input, "profile", "")
     active := value(config, "profile", "essentials")
     query := to_lower(value(input, "query", ""))
@@ -54,23 +54,23 @@ export func discover(data, input, config, ship_ready) {
     output := []
     total := 0
     for row in data {
-        if (kind == "" || row["kind"] == kind) && (category == "" || row["category"] == category) {
-            if (profile == "" || permitted(row, config, profile)) && (query == "" || contains(to_lower(row["id"] + " " + row["title"] + " " + row["owner"]), query) == 1) {
-                if total >= offset && len(output) < limit {
-                    output = push(output, public_ability(row, active, config, ship_ready))
+        if (kind == ""||row["kind"] == kind)&&(category == ""||row["category"] == category) {
+            if (profile == ""||permitted(row, config, profile))&&(query == ""||contains(to_lower(row["id"] + " " + row["title"] + " " + row["owner"]), query) == 1) {
+                if total >= offset&&len(output) < limit {
+                    output = push(output, public_ability(row, active, config, runtime))
                 }
                 total = total + 1
             }
         }
     }
     next_offset := null
-    if offset + limit < total { next_offset = offset + limit }
+    if offset + limit < total {next_offset = offset + limit}
     return {"ok": true, "profile": active, "total": total, "items": output, "next_offset": next_offset}
 }
 
 export func find(data, id) {
     for row in data {
-        if row["id"] == id { return row }
+        if row["id"] == id {return row}
     }
     return {}
 }

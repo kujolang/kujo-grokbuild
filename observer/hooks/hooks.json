@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [{ "command": "./bin/kujo-cursor observe", "timeout": 5 }],
+    "sessionEnd": [{ "command": "./bin/kujo-cursor observe", "timeout": 5 }]
+  }
+}

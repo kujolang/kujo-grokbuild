@@ -1,8 +1,7 @@
 import { once } from 'node:events';
-import { createGateway } from './gateway.mjs';
-import { profiles } from './platform.mjs';
+import { profiles } from './profiles.mjs';
 
-const gateway = createGateway();
+let gateway;
 const MAX_FRAME = 65536;
 const MAX_RESULT = 49152;
 const versions = new Set(['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']);
@@ -81,7 +80,10 @@ async function call(id, params) {
   const job = { cancelled: false };
   active.set(id, job);
   try {
-    const result = await gateway(params.name, args, await requestRoots(), () => job.cancelled);
+    const roots = await requestRoots();
+    if (job.cancelled) return;
+    const invoke = await (gateway ||= import('./gateway.mjs').then(module => module.createGateway()));
+    const result = await invoke(params.name, args, roots, () => job.cancelled);
     if (!job.cancelled) toolResult(id, result);
   } catch {
     if (!job.cancelled) toolResult(id, { ok: false, code: 'gateway_unavailable', message: 'Unable to access the configured Kujo installation. Use kujo_doctor.' });

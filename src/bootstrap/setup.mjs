@@ -1,7 +1,9 @@
+import { configureCli } from './cli-config.mjs';
 import { execFile } from 'node:child_process';
 import { cp, lstat, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
   artifactDirectory, base, fileDigest, localIds, lock, modes, plugin, privateDirectory,
@@ -17,7 +19,7 @@ const sourceEntry = {
   shipcheck: 'shipcheck.kujo',
 };
 const payload = ['.cursor-plugin', 'assets', 'bin', 'commands', 'rules', 'skills', 'manifests',
-  'src', 'mcp.json', 'LICENSE', 'README.md'];
+  'src', 'specialists', 'observer', 'mcp.json', 'LICENSE', 'README.md'];
 
 async function download(stage, pin) {
   const archive = join(stage, pin.asset);
@@ -82,11 +84,11 @@ async function configure(root, values, custom) {
   await privateDirectory(join(base, 'workspaces'), true);
   const paths = workspacePaths(root);
   await privateDirectory(paths.state, true);
-  for (const sub of ['receipts', 'home', 'audit']) await privateDirectory(join(paths.state, sub), true);
+  for (const sub of ['receipts', 'home', 'audit', 'observations']) await privateDirectory(join(paths.state, sub), true);
   const staged = await mkdtemp(join(paths.state, '.config-'));
   try {
     const config = { schema: 'kujo.cursor.workspace/v1', repository: root,
-      profile: values.profile, mode: values.mode, ship: values.ship, custom };
+      profile: values.profile, mode: values.mode, ship: values.ship, observe: values.observe, custom };
     const file = join(staged, 'config.json');
     await writeFile(file, JSON.stringify(config, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
     await rename(file, paths.config);
@@ -95,9 +97,9 @@ async function configure(root, values, custom) {
   }
 }
 
-async function installPlugin() {
+async function installPlugin(selection, agents) {
   const parent = join(homedir(), '.cursor', 'plugins', 'local');
-  const destination = join(parent, 'kujo-cursor');
+  const destination = join(parent, 'kujo-' + selection);
   await lstat(destination).then(
     () => { throw new Error('Kujo Cursor already exists in local plugins. Move the previous folder aside before updating.'); },
     error => { if (error.code !== 'ENOENT') throw error; },
@@ -105,12 +107,31 @@ async function installPlugin() {
   await privateDirectory(parent, true);
   const stage = await mkdtemp(join(dirname(parent), '.kujo-cursor-'));
   try {
-    for (const name of payload) await cp(join(plugin, name), join(stage, name), { recursive: true, force: false });
+    if (selection === 'specialists') {
+      const source = join(plugin, 'specialists');
+      for (const name of ['.cursor-plugin', 'LICENSE']) await cp(join(source, name), join(stage, name), { recursive: true });
+      if (agents.length) {
+        await privateDirectory(join(stage, 'agents'), true);
+        for (const agent of new Set(agents)) {
+          if (!/^[a-z][a-z-]{1,48}$/.test(agent)) throw new Error('Expected a bundled specialist name.');
+          await cp(join(source, 'agents', agent + '.md'), join(stage, 'agents', agent + '.md'));
+        }
+      } else await cp(join(source, 'agents'), join(stage, 'agents'), { recursive: true });
+    } else if (selection === 'observer') {
+      const source = join(plugin, 'observer');
+      for (const name of ['.cursor-plugin', 'hooks']) await cp(join(source, name), join(stage, name), { recursive: true });
+      await cp(join(plugin, 'LICENSE'), join(stage, 'LICENSE'));
+      for (const name of ['bin', 'src']) await cp(join(plugin, name), join(stage, name), { recursive: true });
+      await privateDirectory(join(stage, 'manifests'), true);
+      await cp(join(plugin, 'manifests', 'dependencies.json'), join(stage, 'manifests', 'dependencies.json'));
+    } else {
+      for (const name of payload) await cp(join(plugin, name), join(stage, name), { recursive: true, force: false });
+    }
     await rename(stage, destination);
   } finally {
     await rm(stage, { recursive: true, force: true });
   }
-  return { installed: destination, next: 'Reload Cursor and enable the Kujo MCP server in Customize.' };
+  return { installed: destination, next: 'Reload Cursor and inspect the components in Customize.' };
 }
 
 async function main() {
@@ -118,14 +139,30 @@ async function main() {
   const { values } = parseArgs({ args, options: {
     workspace: { type: 'string' }, profile: { type: 'string', default: 'essentials' },
     mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
-    ship: { type: 'boolean', default: false },
+    ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
   } });
   if (!command || command === 'help') {
     return { commands: ['plan [--ship]', 'setup --workspace /absolute/trusted/repo [--ship] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin',
-      'disable-workspace --workspace /absolute/trusted/repo'] };
+      'demo --workspace /absolute/trusted/repo', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
   }
-  if (command === 'install-plugin') return installPlugin();
+  if (['install-plugin', 'install-specialists', 'install-observer'].includes(command)) {
+    return installPlugin(command === 'install-plugin' ? 'cursor' : command.slice(8), values.agent);
+  }
+  if (command === 'register-cli' || command === 'unregister-cli') {
+    return configureCli(plugin, command === 'unregister-cli');
+  }
+  if (command === 'demo') {
+    if (!values.workspace) throw new Error('Specify --workspace.');
+    const root = await trustedGitDirectory(resolve(values.workspace));
+    const { createGateway } = await import('../host/gateway.mjs');
+    const invoke = createGateway();
+    const roots = [{ uri: pathToFileURL(root).href }];
+    const status = await invoke('kujo_status', {}, roots, () => false);
+    const result = await invoke('kujo_execute', { id: localIds[0], input: {} }, roots, () => false);
+    if (!result.ok) process.exitCode = 1;
+    return { driver: 'local operator CLI', status, result };
+  }
   if (command === 'disable-workspace') {
     if (!values.workspace) throw new Error('Specify --workspace.');
     await privateDirectory(base);
@@ -139,7 +176,7 @@ async function main() {
   if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-cursor help.');
   if (!profiles.includes(values.profile) || !modes.includes(values.mode) ||
       values.ability.some(id => !localIds.includes(id)) ||
-      (values.ability.length && values.profile !== 'custom')) throw new Error('Invalid profile, mode or custom Ability.');
+      (values.ability.length && values.profile !== 'custom') || (values.observe && values.mode === 'passive')) throw new Error('Invalid profile, mode or custom Ability.');
   let repository;
   if (command === 'setup') {
     if (!values.workspace) throw new Error('Setup requires an operator-selected --workspace.');

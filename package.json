@@ -1,0 +1,14 @@
+{
+  "name": "@kujolang/kujo-cursor",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/package.test.mjs tests/integration.test.mjs",
+    "lint": "node --test tests/package.test.mjs",
+    "format": "node scripts/format.mjs --write",
+    "format:check": "node scripts/format.mjs --check",
+    "package": "node scripts/package.mjs"
+  }
+}

@@ -1,0 +1,30 @@
+from cursor_catalog import request
+
+func record(data) {
+    state := data["state"]
+    event := data["event"]
+    session := sha256(data["session"])
+    page := list_dir_beneath(state, "observations", "", ".json", 1, 10000)
+    if page["scanned"] >= 10000 {return {}}
+    item := {
+        "schema": "kujo.cursor.lifecycle/v1",
+        "event": event,
+        "session_digest": session,
+        "observed_at_ms": current_timestamp(),
+        "duration_ms": data["duration_ms"],
+        "status": data["status"]
+    }
+    name := "observations/" + session + "-" + event + ".json"
+    try {
+        write_file_atomic_beneath(state, name, to_json(item), false)
+    } except error {
+        return {}
+    }
+    return {}
+}
+
+try {
+    print(to_json(record(request())))
+} except error {
+    print("{}")
+}

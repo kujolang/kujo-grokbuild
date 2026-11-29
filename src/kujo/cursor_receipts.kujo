@@ -1,7 +1,7 @@
 from cursor_catalog import failure, value
 
 func receipt_key(key) {
-    return len(key) == 50 && regex_match(key, "^[0-9]{13}-[0-9a-f-]{36}$")
+    return len(key) == 50&&regex_match(key, "^[0-9]{13}-[0-9a-f-]{36}$")
 }
 
 func summary_fields(receipt) {
@@ -9,9 +9,9 @@ func summary_fields(receipt) {
     result := value(receipt, "result", null)
     if type(result) == "dict" {
         details := value(result, "summary", {})
-        for key in ["files_changed", "insertions", "deletions", "total_checks", "failed_errors", "failed_warnings", "gate_passed", "passed", "failed", "skipped"] {
+        for key in ["files_changed", "insertions", "deletions", "lines_added", "lines_removed", "total_checks", "failed_errors", "failed_warnings", "gate_passed", "passed", "failed", "skipped"] {
             count := value(details, key, null)
-            if type(count) == "int" || type(count) == "bool" { counts[key] = count }
+            if type(count) == "int"||type(count) == "bool" {counts[key] = count}
         }
     }
     return counts
@@ -19,7 +19,7 @@ func summary_fields(receipt) {
 
 export func receipt_summary(receipt, digest, details) {
     error_code := ""
-    if type(receipt["error"]) == "dict" { error_code = receipt["error"]["code"] }
+    if type(receipt["error"]) == "dict" {error_code = receipt["error"]["code"]}
     out := {
         "receipt_id": receipt["receipt_id"],
         "invocation_id": receipt["invocation_id"],
@@ -37,8 +37,8 @@ export func receipt_summary(receipt, digest, details) {
     if receipt["ability_id"] == "kujo.shipcheck.repository.scan" {
         gate := value(out["product_summary"], "gate_passed", null)
         out["scan_gate"] = "unavailable"
-        if gate == true || gate == 1 { out["scan_gate"] = "passed" }
-        if gate == false || gate == 0 { out["scan_gate"] = "failed" }
+        if gate == true||gate == 1 {out["scan_gate"] = "passed"}
+        if gate == false||gate == 0 {out["scan_gate"] = "failed"}
         out["scope"] = "ShipCheck metadata scan"
     }
     return out
@@ -47,15 +47,15 @@ export func receipt_summary(receipt, digest, details) {
 export func receipt_envelope(config, receipt, revisions, input) {
     raw := to_json(receipt)
     digest := sha256(raw)
+    metadata := {
+        "workspace_digest": sha256(config["repository"]),
+        "input_digest": sha256(to_json(input)),
+        "dependency_revisions": revisions
+    }
     data := {
         "schema": "kujo.cursor.receipt-envelope/v1",
-        "sha256": digest,
-        "receipt_bytes": raw,
-        "metadata": {
-            "workspace_digest": sha256(config["repository"]),
-            "input_digest": sha256(to_json(input)),
-            "dependency_revisions": revisions
-        }
+        "sha256": digest, "receipt_bytes": raw, "metadata": metadata,
+        "envelope_sha256": sha256(digest + ":" + to_json(metadata))
     }
     name := "receipts/" + receipt["invocation_id"] + ".json"
     if write_file_atomic_beneath(config["state"], name, to_json(data), false) != true {
@@ -64,11 +64,11 @@ export func receipt_envelope(config, receipt, revisions, input) {
     return {"ok": true, "evidence": receipt_summary(receipt, digest, data)}
 }
 
-func read_receipt(state, key) {
-    if receipt_key(key) == false { return failure("invalid_receipt_id", "Expected the invocation ID shown in the tool result.") }
+func read_receipt(config, key) {
+    if receipt_key(key) == false {return failure("invalid_receipt_id", "Expected the invocation ID shown in the tool result.")}
     envelope := {}
     try {
-        envelope = parse_json(read_file_beneath(state, "receipts/" + key + ".json", 2097152))
+        envelope = parse_json(read_file_beneath(config["state"], "receipts/" + key + ".json", 2097152))
     } except error {
         return failure("receipt_not_found", "No readable receipt exists for that invocation.")
     }
@@ -77,31 +77,36 @@ func read_receipt(state, key) {
     }
     raw := value(envelope, "receipt_bytes", "")
     digest := sha256(raw)
-    if digest != value(envelope, "sha256", "") { return failure("receipt_integrity", "Receipt byte digest verification failed.") }
+    if digest != value(envelope, "sha256", "") {return failure("receipt_integrity", "Receipt byte digest verification failed.")}
+    metadata := value(envelope, "metadata", {})
+    if sha256(digest + ":" + to_json(metadata)) != value(envelope, "envelope_sha256", "")||
+    value(metadata, "workspace_digest", "") != sha256(config["repository"]) {
+        return failure("receipt_integrity", "Receipt metadata or workspace digest verification failed.")
+    }
     receipt := parse_json(raw)
-    if receipt["invocation_id"] != key { return failure("receipt_identity", "Receipt identity verification failed.") }
+    if receipt["invocation_id"] != key {return failure("receipt_identity", "Receipt identity verification failed.")}
     return {"ok": true, "evidence": receipt_summary(receipt, digest, envelope)}
 }
 
 export func receipts(config, input) {
     state := config["state"]
     id := value(input, "invocation_id", "")
-    if id != "" { return read_receipt(state, id) }
+    if id != "" {return read_receipt(config, id)}
     after := value(input, "after", "")
-    if after != "" && receipt_key(after) == false { return failure("invalid_cursor", "Use the next_after value from the previous page.") }
+    if after != ""&&receipt_key(after) == false {return failure("invalid_cursor", "Use the next_after value from the previous page.")}
     cursor := ""
-    if after != "" { cursor = after }
+    if after != "" {cursor = after}
     limit := value(input, "limit", 10)
     page := list_dir_beneath(state, "receipts", cursor, ".json", limit, 100000)
     items := []
     next_after := null
     for name in page["names"] {
         key := replace(name, ".json", "")
-        item := read_receipt(state, key)
-        if item["ok"] == false || value(input, "ability", "") == "" || item["evidence"]["ability_id"] == input["ability"] {
+        item := read_receipt(config, key)
+        if item["ok"] == false||value(input, "ability", "") == ""||item["evidence"]["ability_id"] == input["ability"] {
             items = push(items, item)
         }
-        if page["truncated"] { next_after = key }
+        if page["truncated"] {next_after = key}
     }
     return {"ok": true, "items": items, "next_after": next_after}
 }
