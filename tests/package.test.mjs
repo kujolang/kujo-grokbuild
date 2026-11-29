@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { sha, verifiedFile } from '../src/host/platform.mjs';
 
 const plugin = fileURLToPath(new URL('../', import.meta.url));
 const read = name => readFile(join(plugin, name), 'utf8');
@@ -119,6 +120,56 @@ test('release gate rejects an incomplete manifest even when every remaining entr
       '--untrusted', '--allow-fs-read'], { cwd: dir, encoding: 'utf8' });
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Missing required release gate native-desktop-execution/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('packaging refuses a linked dist and an active build lock', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-package-boundary-'));
+  try {
+    const fixture = join(dir, 'repo');
+    const untouched = join(dir, 'untouched');
+    await mkdir(fixture);
+    await mkdir(untouched);
+    for (const folder of ['scripts', '.cursor-plugin', 'manifests']) await mkdir(join(fixture, folder));
+    for (const name of ['scripts/package.mjs', '.cursor-plugin/plugin.json', 'manifests/dependencies.json']) {
+      await copyFile(join(plugin, name), join(fixture, name));
+    }
+    const git = (...args) => execFileSync('git', args, { cwd: fixture, stdio: 'ignore' });
+    git('init', '-q');
+    git('add', '.');
+    git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'Fixture');
+    const packageResult = () => spawnSync(process.execPath, ['scripts/package.mjs'], { cwd: fixture, encoding: 'utf8' });
+    const dist = join(fixture, 'dist');
+    await symlink(untouched, dist);
+    const linked = packageResult();
+    assert.notEqual(linked.status, 0);
+    assert.match(linked.stderr, /dist must be a real directory/);
+    assert.deepEqual(await readdir(untouched), []);
+    await rm(dist);
+    await mkdir(dist);
+    await mkdir(join(dist, '.package-lock'));
+    const busy = packageResult();
+    assert.notEqual(busy.status, 0);
+    assert.match(busy.stderr, /holds dist\/\.package-lock/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('pinned file verification requires exact regular bytes', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-verified-file-'));
+  try {
+    const file = join(dir, 'asset');
+    const payload = Buffer.from('pinned fixture');
+    await writeFile(file, payload);
+    assert.ok(await verifiedFile(file, payload.length, sha(payload)));
+    assert.equal(await verifiedFile(file, payload.length + 1, sha(payload)), null);
+    assert.equal(await verifiedFile(file, payload.length, sha('different')), null);
+    const linked = join(dir, 'linked');
+    await symlink(file, linked);
+    await assert.rejects(verifiedFile(linked, payload.length, sha(payload)), { code: 'ELOOP' });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

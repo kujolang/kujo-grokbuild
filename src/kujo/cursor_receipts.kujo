@@ -103,6 +103,10 @@ export func read_receipt(config, key, include_bytes) {
     value(metadata, "workspace_digest", "") != sha256(config["repository"]) {
         return failure("receipt_integrity", "Receipt metadata or workspace digest verification failed.")
     }
+    checkout := value(metadata, "checkout_identity_digest", "")
+    if include_bytes == false&&checkout != ""&&checkout != sha256(config["workspace_identity"]) {
+        return failure("receipt_checkout_mismatch", "This invocation belongs to a previous checkout. The operator can export its receipt locally.")
+    }
     try {
         receipt := parse_json(raw)
         if type(receipt) != "dict"||value(receipt, "schema", "") != "kujo.ability.receipt/v1" {
@@ -131,7 +135,8 @@ export func receipts(config, input) {
     for name in page["names"] {
         key := substring(name, 0, len(name) - 5)
         item := read_receipt(config, key, false)
-        if item["ok"] == false||value(input, "ability", "") == ""||item["evidence"]["ability_id"] == input["ability"] {
+        if value(item, "code", "") != "receipt_checkout_mismatch"&&
+        (item["ok"] == false||value(input, "ability", "") == ""||item["evidence"]["ability_id"] == input["ability"]) {
             items = push(items, item)
         }
     }

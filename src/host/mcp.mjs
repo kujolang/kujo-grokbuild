@@ -59,6 +59,15 @@ function disconnect() {
   pendingRoots?.resolve(null);
 }
 
+process.stdout.on('error', err => {
+  disconnect();
+  process.stdin.destroy();
+  if (err.code !== 'EPIPE') {
+    process.exitCode = 1;
+    process.stderr.write('Kujo Cursor MCP output stream failed.\n');
+  }
+});
+
 function toolResult(id, result) {
   let encoded = JSON.stringify(result);
   if (Buffer.byteLength(JSON.stringify(encoded)) > MAX_RESULT) {
@@ -145,28 +154,32 @@ function accept(frame) {
 const frame = Buffer.alloc(MAX_FRAME);
 let used = 0;
 let discarding = false;
-for await (const chunk of process.stdin) {
-  let start = 0;
-  while (start < chunk.length) {
-    const newline = chunk.indexOf(10, start);
-    const stop = newline === -1 ? chunk.length : newline;
-    const length = stop - start;
-    if (!discarding && used + length > MAX_FRAME) {
-      error(null, -32600, 'MCP request exceeded 64 KiB');
-      discarding = true;
+try {
+  for await (const chunk of process.stdin) {
+    let start = 0;
+    while (start < chunk.length) {
+      const newline = chunk.indexOf(10, start);
+      const stop = newline === -1 ? chunk.length : newline;
+      const length = stop - start;
+      if (!discarding && used + length > MAX_FRAME) {
+        error(null, -32600, 'MCP request exceeded 64 KiB');
+        discarding = true;
+      }
+      if (!discarding) {
+        chunk.copy(frame, used, start, stop);
+        used += length;
+      }
+      if (newline === -1) break;
+      if (!discarding && used) accept(frame.subarray(0, used));
+      if (process.stdout.writableNeedDrain) await once(process.stdout, 'drain');
+      used = 0;
+      discarding = false;
+      start = stop + 1;
     }
-    if (!discarding) {
-      chunk.copy(frame, used, start, stop);
-      used += length;
-    }
-    if (newline === -1) break;
-    if (!discarding && used) accept(frame.subarray(0, used));
     if (process.stdout.writableNeedDrain) await once(process.stdout, 'drain');
-    used = 0;
-    discarding = false;
-    start = stop + 1;
   }
-  if (process.stdout.writableNeedDrain) await once(process.stdout, 'drain');
+} catch (err) {
+  if (!disconnected || !['EPIPE', 'ERR_STREAM_PREMATURE_CLOSE'].includes(err.code)) throw err;
+} finally {
+  disconnect();
 }
-
-disconnect();

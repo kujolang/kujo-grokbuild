@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
-import { constants } from 'node:fs';
 import { execFile, spawn } from 'node:child_process';
-import { chmod, copyFile, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { once } from 'node:events';
@@ -11,7 +10,7 @@ import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
 import test from 'node:test';
 import { mcpClient } from './client.mjs';
-import { lock, readRuntime, sha } from '../src/host/platform.mjs';
+import { lock, readRuntime, sha, target } from '../src/host/platform.mjs';
 
 const run = promisify(execFile);
 const plugin = fileURLToPath(new URL('../', import.meta.url));
@@ -225,6 +224,28 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     }
     assert.equal((await mcp.call('kujo_status')).workspace_state, 'operator_bound');
   });
+  await t.test('MCP evidence stays scoped to the bound checkout after reusing a path', async () => {
+    const metadata = join(workspace, '.git');
+    const original = join(dir, 'receipt-original-git');
+    const id = evidence[0].invocation_id;
+    await rename(metadata, original);
+    await git(workspace, 'init', '-q');
+    try {
+      await setup('--profile', 'ship', '--ship');
+      const lookup = await mcp.call('kujo_receipts', { invocation_id: id });
+      assert.equal(lookup.code, 'receipt_checkout_mismatch');
+      const page = await mcp.call('kujo_receipts', { limit: 25 });
+      assert.equal(page.items.some(item => item.evidence?.invocation_id === id), false);
+      assert.equal(page.items.some(item => item.code === 'receipt_checkout_mismatch'), false);
+      const exported = await cli('receipt', '--workspace', workspace, '--invocation-id', id);
+      assert.equal(sha(exported.stdout), evidence[0].sha256);
+    } finally {
+      await rename(metadata, join(dir, 'receipt-replacement-git'));
+      await rename(original, metadata);
+      await setup('--profile', 'ship', '--ship');
+    }
+    assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).ok, true);
+  });
   await t.test('native install, independent specialists and safe CLI config round trip', async () => {
     const isolated = { ...env, HOME: pid };
     const command = (...args) => run(process.execPath, ['src/bootstrap/setup.mjs', ...args], { cwd: plugin, env: isolated });
@@ -299,16 +320,25 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const bin = join(home, '.local', 'bin');
     await mkdir(bin, { recursive: true });
     const copy = join(bin, 'kujo');
-    await copyFile(binary, copy, constants.COPYFILE_FICLONE);
+    const shellPath = "'" + binary.replaceAll("'", "'\\''") + "'";
+    const forwarder = '#!/bin/sh\nexec ' + shellPath + ' "$@"\n';
+    await writeFile(copy, forwarder, { mode: 0o700 });
+    const fixture = join(dir, 'runtime-plugin');
+    await mkdir(fixture);
+    for (const name of ['src', 'manifests']) await cp(join(plugin, name), join(fixture, name), { recursive: true });
+    const fixturePins = { ...lock, runtimes: { [target]: {
+      ...lock.runtimes[target], binary_sha256: sha(forwarder), binary_bytes: Buffer.byteLength(forwarder),
+    } } };
+    await writeFile(join(fixture, 'manifests', 'dependencies.json'), JSON.stringify(fixturePins));
     const isolated = { ...env, HOME: home, KUJO_CURSOR_STATE: join(dir, 'isolated-runtime-state') };
-    const client = await mcpClient(plugin, isolated);
+    const client = await mcpClient(fixture, isolated);
     try {
       assert.equal((await client.call('kujo_doctor')).ok, true);
       const marker = join(dir, 'changed-runtime-executed');
       await writeFile(copy, '#!/bin/sh\n/usr/bin/touch "' + marker + '"\nprintf "{}\\n"\n');
       await chmod(copy, 0o700);
       const status = await client.call('kujo_doctor');
-      assert.ok(status.ok === true || status.code === 'runtime_missing');
+      assert.equal(status.code, 'runtime_missing');
       await assert.rejects(readFile(marker), { code: 'ENOENT' });
     } finally {
       await client.close();
@@ -349,6 +379,20 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal((await closed)[0], 0);
     assert.ok(lines.some(frame => frame.method === 'roots/list'));
     assert.equal(lines.some(frame => frame.id === 2), false);
+  });
+  await t.test('a disconnected MCP output consumer shuts down the session cleanly', { timeout: 8000 }, async () => {
+    const child = spawn(process.execPath, ['src/host/mcp.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'pipe'] });
+    const closed = once(child, 'close');
+    let stderr = '';
+    child.stderr.setEncoding('utf8').on('data', data => { stderr += data; });
+    try {
+      child.stdout.destroy();
+      child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize',
+        params: { protocolVersion: '2025-11-25', capabilities: {} } }) + '\n');
+      assert.deepEqual(await closed, [0, null], stderr);
+    } finally {
+      if (child.exitCode === null && child.signalCode === null) child.kill();
+    }
   });
   await t.test('workspace revalidation rejects revoked and changed operator bindings', async () => {
     const { stdout } = await run(process.execPath, ['--input-type=module', '-e', `

@@ -132,6 +132,10 @@ export function createGateway() {
       if (modified.length) return { ...fail('source_integrity', 'Cached sources failed integrity checks. Run the operator setup plan for recovery instructions.'), products: modified };
       return fail('dependency_missing', 'Run setup with the optional product enabled, or inspect dependency readiness with kujo_doctor.');
     }
+    if (tool === 'kujo_receipts' && config.repository && !await workspaceUnchanged(config)) {
+      return fail('workspace_changed', 'The workspace binding changed before receipt lookup. Check Status before retrying.');
+    }
+    if (cancelled()) return fail('request_cancelled', 'The request ended before dispatch.');
     return worker(binary, 'gateway.kujo', request);
   };
 }
