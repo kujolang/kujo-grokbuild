@@ -65,7 +65,7 @@ export func discover(data, input, config, runtime) {
     }
     next_offset := null
     if offset + limit < total {next_offset = offset + limit}
-    return {"ok": true, "profile": active, "total": total, "items": output, "next_offset": next_offset}
+    return {"ok": true, "profile": active, "readiness_check": "entry_presence", "total": total, "items": output, "next_offset": next_offset}
 }
 
 export func find(data, id) {

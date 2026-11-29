@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { chmod, cp, mkdtemp, mkdir, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -10,7 +11,8 @@ import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
 import test from 'node:test';
 import { mcpClient } from './client.mjs';
-import { lock, readRuntime, sha, target } from '../src/host/platform.mjs';
+import { worker } from '../src/host/gateway.mjs';
+import { lock, readRuntime, safePath, sha, target } from '../src/host/platform.mjs';
 
 const run = promisify(execFile);
 const plugin = fileURLToPath(new URL('../', import.meta.url));
@@ -91,6 +93,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const second = await mcp.call('kujo_discover', { kind: 'ability', offset: first.next_offset, limit: 1 });
     assert.notEqual(first.items[0].id, second.items[0].id);
     assert.equal(first.total, 82);
+    assert.equal(first.readiness_check, 'entry_presence');
   });
   await t.test('trusted status and canonical inspect reflect installed pack', async () => {
     const status = await mcp.call('kujo_status');
@@ -99,6 +102,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const inspection = await mcp.call('kujo_inspect', { id: patchbrief });
     assert.deepEqual(inspection.definition.input_schema, { type: 'object', properties: {}, additionalProperties: false });
     assert.match(inspection.definition_digest, /^[0-9a-f]{64}$/);
+    assert.equal(inspection.availability.ready, true);
   });
   await t.test('real concurrent PatchBrief and ChangeBucket results have canonical evidence', async () => {
     const results = await Promise.all([execute(mcp, patchbrief), execute(mcp, changebucket)]);
@@ -153,6 +157,26 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(validPage.items[0].ok, true);
     assert.equal((await mcp.call('kujo_receipts', { limit: 25 })).next_after, null);
   });
+  await t.test('canonical preflight rejection without a receipt preserves the invocation ID', async () => {
+    const state = dirname(dirname(receiptFile));
+    const config = JSON.parse(await readFile(join(state, 'config.json')));
+    const binary = await readRuntime();
+    const artifact = name => join(env.KUJO_CURSOR_STATE, 'artifacts', lock.sources[name].sha256);
+    const invocation_id = `${Date.now()}-${randomUUID()}`;
+    const audit = join(state, 'audit', invocation_id + '-preflight.json');
+    await writeFile(audit, 'Existing preflight record.', { flag: 'wx' });
+    const result = await worker(binary, 'review.kujo', {
+      tool: 'kujo_execute', input: { id: patchbrief, input: {} }, plugin,
+      invocation_id, session_id: randomUUID(), config: { ...config, state },
+      pack: { repository: config.repository, kujo: binary, git: '/usr/bin/git', path: safePath,
+        home: join(state, 'home'), patchbrief: artifact('patchbrief'), changebucket: artifact('changebucket'),
+        revisions: { 'patchbrief.kujo': lock.sources.patchbrief.revision, 'changebucket.kujo': lock.sources.changebucket.revision } },
+    }, { moduleRoot: artifact('ability') });
+    assert.equal(result.code, 'ability_audit_failed');
+    assert.equal(result.invocation_id, invocation_id);
+    assert.equal(await readFile(audit, 'utf8'), 'Existing preflight record.');
+    await assert.rejects(readFile(join(state, 'receipts', invocation_id + '.json')), { code: 'ENOENT' });
+  });
   await t.test('scope, effect and approval injection attempts fail closed', async () => {
     assert.equal((await mcp.call('kujo_execute', { id: patchbrief, input: {}, approved: true })).code, -32602);
     const injected = await execute(mcp, patchbrief, { path: '/etc', approval: true });
@@ -203,6 +227,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   await t.test('operator profiles and disable isolate state and preserve receipts', async () => {
     await setup('--profile', 'custom', '--mode', 'governed', '--ability', changebucket);
     assert.equal((await execute(mcp, patchbrief)).code, 'profile_disabled');
+    assert.equal((await mcp.call('kujo_inspect', { id: patchbrief })).availability.ready, false);
     assert.equal((await mcp.call('kujo_status')).completion_gate, 'unavailable');
     const demo = JSON.parse((await cli('demo', '--workspace', workspace)).stdout);
     assert.deepEqual(demo.status.ready_ability_ids, [changebucket]);
@@ -221,6 +246,26 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(sha(historical.stdout), evidence[0].sha256);
     await setup('--profile', 'ship', '--ship');
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: evidence[0].invocation_id })).ok, true);
+  });
+  await t.test('the operator can export evidence and revoke a removed checkout binding', async () => {
+    const moved = join(dir, 'moved-repository');
+    const id = evidence[0].invocation_id;
+    const canonical = await realpath(workspace);
+    await rename(workspace, moved);
+    try {
+      const historical = await cli('receipt', '--workspace', workspace, '--invocation-id', id);
+      assert.equal(sha(historical.stdout), evidence[0].sha256);
+      await symlink(moved, workspace);
+      const disable = repo => cli('disable-workspace', '--workspace', repo);
+      assert.equal(JSON.parse((await disable(canonical)).stdout).changed, true);
+      assert.equal(JSON.parse((await disable(canonical)).stdout).changed, false);
+      assert.equal(JSON.parse((await disable(join(dir, 'never-configured'))).stdout).changed, false);
+    } finally {
+      await rm(workspace, { force: true });
+      await rename(moved, workspace);
+    }
+    assert.equal((await execute(mcp, patchbrief)).code, 'workspace_unbound');
+    await setup('--profile', 'ship', '--ship');
   });
   await t.test('symlinked workspace state is rejected', async () => {
     const folder = dirname(dirname(receiptFile));
@@ -318,12 +363,12 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   await t.test('optional lifecycle observer records bounded metadata, with passive mode silent', async () => {
     const workspaces = join(env.KUJO_CURSOR_STATE, 'workspaces');
     const observations = join(workspaces, (await readdir(workspaces))[0], 'observations');
-    const send = async event => {
+    const send = async (event, session = 'critical-session-identifier') => {
       const child = spawn(process.execPath, ['src/host/observe.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'inherit'] });
       let output = '';
       child.stdout.setEncoding('utf8');
       child.stdout.on('data', chunk => { output += chunk; });
-      child.stdin.end(JSON.stringify({ hook_event_name: event, session_id: 'critical-session-identifier',
+      child.stdin.end(JSON.stringify({ hook_event_name: event, session_id: session,
         workspace_roots: [workspace], error_message: 'sensitive tool output', duration_ms: 32, reason: 'completed' }));
       assert.equal((await once(child, 'close'))[0], 0);
       assert.deepEqual(JSON.parse(output), {});
@@ -339,6 +384,16 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const last = await readFile(join(observations, events.find(name => name.endsWith('session_finished.json'))), 'utf8');
     assert.equal(JSON.parse(last).duration_ms, 32);
     assert.doesNotMatch(last, /sensitive tool output|critical-session-identifier/);
+
+    // Leave a single slot and exercise the real check-and-publish path from several hook processes.
+    for (let index = events.length; index < 9999; index += 128) {
+      const count = Math.min(128, 9999 - index);
+      await Promise.all(Array.from({ length: count }, (_, item) => writeFile(join(observations, `fixture-${index + item}.json`), '')));
+    }
+    await Promise.all(Array.from({ length: 4 }, (_, index) => send('sessionStart', `parallel-${index}`)));
+    assert.equal((await readdir(observations)).length, 10000);
+    await send('sessionEnd', 'at-capacity');
+    assert.equal((await readdir(observations)).length, 10000);
   });
   await t.test('a running gateway rejects a replaced runtime executable', async () => {
     const binary = await readRuntime();
@@ -380,6 +435,8 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       const doctor = await mcp.call('kujo_doctor');
       assert.equal(doctor.source_states.ability, 'modified');
       assert.equal(doctor.ready_local_abilities, 0);
+      const inspection = await mcp.call('kujo_inspect', { id: patchbrief });
+      assert.equal(inspection.availability.ready, false);
       const result = await execute(mcp, patchbrief);
       assert.equal(result.code, 'source_integrity');
       assert.deepEqual(result.products, ['ability']);

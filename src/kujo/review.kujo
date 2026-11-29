@@ -1,4 +1,4 @@
-from cursor_catalog import failure, find, load_json, permitted, request, value
+from cursor_catalog import failure, find, load_json, permitted, public_ability, request, value
 from cursor_receipts import receipt_envelope
 from packs.repository_review.runtime import create_repository_review_registry, repository_review_policy
 from src.registry import list_ability_definitions
@@ -36,8 +36,9 @@ func invoke(req) {
     if len(selected) == 0 {return failure("dependency_missing", "Run setup with the optional product enabled for this workspace.")}
     definition := selected["definition"]
     if req["tool"] == "kujo_inspect" {
+        availability := public_ability(row, config["profile"], config, req["runtime"])
         return {"ok": true, "capability": row, "definition": definition, "definition_digest": selected["digest"],
-            "selected_by_profile": permitted(row, config, config["profile"]),
+            "selected_by_profile": availability["selected_by_profile"], "availability": availability,
             "operator_workspace_required": true}
     }
     if permitted(row, config, config["profile"]) == false {return failure("profile_disabled", "Enable this Ability in the operator's workspace profile.")}
@@ -53,8 +54,10 @@ func invoke(req) {
         "policy": repository_review_policy,
         "audit": audit_writer(config)
     })
-    if has_key(result, "receipt") == false {
-        return failure(value(result, "code", "ability_failed"), "Canonical Ability returned no receipt.")
+    if has_key(result, "receipt") == 0 {
+        return {"ok": false, "code": value(result, "code", "ability_failed"),
+            "message": "Canonical Ability returned no receipt. Check local evidence before retrying.",
+            "invocation_id": req["invocation_id"]}
     }
     retained := receipt_envelope(config, result["receipt"], req["pack"]["revisions"], input)
     if retained["ok"] == false {return retained}

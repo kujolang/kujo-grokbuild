@@ -1,6 +1,6 @@
 # User guide
 
-The local gateway sends six schemas at initialize time. Use `kujo_discover({ "kind": "ability", "query": "patchbrief" })` to search, `kujo_inspect({ "id": "kujo.patchbrief.changes.summarize" })` to inspect the active contract, and `kujo_execute({ "id": "kujo.patchbrief.changes.summarize", "input": {} })` to run the ready canonical binding. Setup and Cursor tool permissions apply.
+The local gateway advertises six schemas through MCP `tools/list`. Use `kujo_discover({ "kind": "ability", "query": "patchbrief" })` to search, `kujo_inspect({ "id": "kujo.patchbrief.changes.summarize" })` to verify availability and inspect the active contract, and `kujo_execute({ "id": "kujo.patchbrief.changes.summarize", "input": {} })` to run the ready canonical binding. Setup and Cursor tool permissions apply.
 
 | Native command | Purpose |
 | --- | --- |
@@ -15,4 +15,4 @@ The local gateway sends six schemas at initialize time. Use `kujo_discover({ "ki
 
 Visibility is catalog metadata. The active profile, operator workspace binding, dependency readiness and local policy together determine whether a binding is ready. Successful execution and successful verification are separate outcomes.
 
-Discovery uses a quick dependency presence check. Status, Doctor, and local execution verify the installed sources against their pins. If a cache changes between discovery and execution, the gateway reports an integrity error before dispatch.
+Discovery reports `readiness_check: "entry_presence"`. Status, Doctor, and local Ability inspection and execution verify installed sources against their pins. Check `availability.ready` on the inspected local Ability before calling Execute. If a cache changes between inspection and execution, the gateway reports an integrity error before dispatch.

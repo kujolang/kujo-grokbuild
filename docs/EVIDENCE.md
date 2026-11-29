@@ -19,8 +19,10 @@ Use the terminal command to inspect or retain the original canonical receipt:
 ./bin/kujo-cursor receipt --workspace /absolute/repo --invocation-id INVOCATION_ID >receipt.json
 ```
 
-Successful export emits the original JSON bytes without adding a newline. The command checks the digest and invocation/workspace identity before emitting evidence. It can retrieve valid historical receipts after a workspace rebind or disable. It runs as a local operator command.
+Successful export emits the original JSON bytes without adding a newline. The command checks the digest and invocation/workspace identity before emitting evidence. The local operator can retrieve valid historical receipts after a workspace rebind, disable, move, or deletion by supplying the original canonical path printed by Setup.
 
 New receipts record the bound checkout identity digest alongside the workspace path digest. Historical receipts keep their original envelope and remain readable. A malformed receipt produces a per-item diagnostic in listings. The page cursor advances even when an entry cannot be decoded. An execution whose receipt exceeds the retained-file limit reports `receipt_size_limit` and retains its invocation ID for audit lookup.
+
+When the canonical runtime returns a failure without a receipt, Kujo reports the failure code and invocation ID for audit lookup.
 
 MCP receipt lookup and listing are scoped to the currently bound checkout when an envelope carries a checkout identity digest. An explicit lookup for a previous checkout returns `receipt_checkout_mismatch`. The operator can still use the terminal receipt export for that invocation. Older envelopes with only a workspace path digest remain readable for compatibility.

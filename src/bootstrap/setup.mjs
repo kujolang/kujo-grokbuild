@@ -2,9 +2,9 @@ import { verifySourceTree } from '../host/source-integrity.mjs';
 import { configureCli } from './cli-config.mjs';
 import { constants } from 'node:fs';
 import { execFile } from 'node:child_process';
-import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
@@ -105,6 +105,37 @@ async function configure({ root, identity }, values, custom) {
   } finally {
     await rm(staged, { recursive: true, force: true });
   }
+}
+
+// Operator commands can address stored state after the checkout has moved or been deleted.
+async function historicalPath(path) {
+  try { return await realpath(path); }
+  catch (error) {
+    const parent = dirname(path);
+    if (error.code !== 'ENOENT' || parent === path) throw error;
+    return join(await historicalPath(parent), basename(path));
+  }
+}
+
+async function historicalWorkspace(workspace) {
+  const requested = resolve(workspace);
+  async function lookup(root) {
+    const paths = { root, ...workspacePaths(root), hasState: false };
+    try {
+      await privateDirectory(base);
+      await privateDirectory(join(base, 'workspaces'));
+      await privateDirectory(paths.state);
+      paths.hasState = true;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    return paths;
+  }
+  // An old canonical path may now point elsewhere. Prefer its recorded state.
+  const exact = await lookup(requested);
+  if (exact.hasState) return exact;
+  const canonical = await historicalPath(requested);
+  return canonical === requested ? exact : lookup(canonical);
 }
 
 async function copyPlugin(stage, selection, agents) {
@@ -248,11 +279,8 @@ async function main() {
   }
   if (command === 'receipt') {
     if (!values.workspace || !values['invocation-id']) throw new Error('Specify --workspace and --invocation-id.');
-    const { root } = await trustedGitDirectory(resolve(values.workspace));
-    await privateDirectory(base);
-    await privateDirectory(join(base, 'workspaces'));
-    const { state } = workspacePaths(root);
-    await privateDirectory(state);
+    const { root, state, hasState } = await historicalWorkspace(values.workspace);
+    if (!hasState) throw new Error('No retained state exists for that workspace path.');
     const binary = await readRuntime();
     if (!binary) throw new Error('The pinned Kujo runtime is required to verify a receipt.');
     const { worker } = await import('../host/gateway.mjs');
@@ -263,18 +291,16 @@ async function main() {
   }
   if (command === 'disable-workspace') {
     if (!values.workspace) throw new Error('Specify --workspace.');
-    await privateDirectory(base);
-    await privateDirectory(join(base, 'workspaces'));
-    const { root } = await trustedGitDirectory(resolve(values.workspace));
-    const { config, state } = workspacePaths(root);
-    await privateDirectory(state);
+    const { config, state, hasState } = await historicalWorkspace(values.workspace);
+    const unchanged = { workspace: 'disabled', receipts: join(state, 'receipts'), changed: false };
+    if (!hasState) return unchanged;
     const disabled = await mkdtemp(join(state, '.disabled-'));
     try {
       await rename(config, join(disabled, 'config.json'));
       return { workspace: 'disabled', receipts: join(state, 'receipts'), changed: true };
     } catch (error) {
       await rmdir(disabled);
-      if (error.code === 'ENOENT') return { workspace: 'disabled', receipts: join(state, 'receipts'), changed: false };
+      if (error.code === 'ENOENT') return unchanged;
       throw error;
     }
   }

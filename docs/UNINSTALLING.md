@@ -1,3 +1,5 @@
 # Uninstalling
 
 If you enabled fallback registration, run `./bin/kujo-cursor unregister-cli` from the same plugin path. Move the local kujo-cursor and optional kujo-specialists folders and the optional kujo-observer folder out of Cursor's local plugin directory, or uninstall each from Customize. Reload Cursor. Disable each workspace binding using `disable-workspace --workspace /absolute/repo`. This preserves the existing receipts and package cache. Other Kujo integrations' config and caches are independent.
+
+If a checkout has moved or been deleted, use its original canonical path printed by Setup. The disable command is safe to repeat and also returns `changed: false` for a path that was never bound.

@@ -9,6 +9,6 @@ Passive installation includes no hooks. To opt into native Cursor session notifi
 
 Reload Cursor where local hooks are allowed. Setup with `--ship` as well when you use the optional release scan. Kujo Observer can receive sessionStart and sessionEnd. It requires one operator-bound workspace and records only event kind, the one-way session identifier digest, timestamp, bounded duration, and allowlisted end reason in the workspace's local state.
 
-Hooks are observational and fail open. There is no remote telemetry. Background-agent events, prompt and tool contents, paths from transcripts, credential fields and unrecognized reasons are omitted. Records are deduplicated by session and event, with a bounded local store. Remove the Kujo Observer overlay or rerun setup without `--observe` to stop recording.
+Hooks are observational and fail open. There is no remote telemetry. Background-agent events, prompt and tool contents, paths from transcripts, credential fields and unrecognized reasons are omitted. Records are deduplicated by session and event. Concurrent hooks serialize counting and publication in the workspace so the observation directory stays within 10,000 entries. Hooks skip recording at capacity or when the lock is unavailable within 250 ms. Remove the Kujo Observer overlay or rerun setup without `--observe` to stop recording.
 
 The hook protocol fixture verifies metadata filtering and passive silence. Native host invocation is pending. [Cursor hook reference](https://cursor.com/docs/hooks).
