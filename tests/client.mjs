@@ -11,7 +11,10 @@ export async function mcpClient(plugin, env, roots = [], advertise = true) {
   const send = value => server.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...value }) + '\n');
   events.on('line', line => {
     const frame = JSON.parse(line);
-    if (frame.method === 'roots/list') return send({ id: frame.id, result: { roots } });
+    if (frame.method === 'roots/list') {
+      if (typeof roots === 'function') return roots(frame.id, send);
+      return send({ id: frame.id, result: { roots } });
+    }
     const waiter = pending.get(frame.id);
     if (!waiter) { unsolicited.push(frame); return; }
     pending.delete(frame.id);

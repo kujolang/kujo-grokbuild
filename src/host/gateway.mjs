@@ -65,7 +65,9 @@ export function worker(binary, entry, request, { moduleRoot, write = false, time
 export function createGateway() {
   const session_id = randomUUID();
   let runtime;
-  return async (tool, input, roots, cancelled) => {
+  const rootsChanged = () => fail('workspace_roots_changed', 'Cursor changed the workspace roots. Confirm the active checkout before retrying.');
+  return async (tool, input, roots, cancelled, staleRoots = () => false) => {
+    if (staleRoots()) return rootsChanged();
     let pending = (runtime ||= verifyRuntime());
     let verified;
     try {
@@ -101,6 +103,7 @@ export function createGateway() {
     const request = { tool, input, plugin, config, session_id, invocation_id,
       runtime: { installed, ship_ready, dependency_probes, source_states, workspace_state: context.workspace_state } };
 
+    if (staleRoots()) return rootsChanged();
     if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
     const live = localRequest && installed &&
       (input.id !== localIds[2] || ship_ready);
@@ -123,6 +126,7 @@ export function createGateway() {
           return fail('runtime_changed', 'The Kujo executable changed before execution. Check Doctor before retrying.');
         }
       }
+      if (staleRoots()) return rootsChanged();
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
       return worker(binary, 'review.kujo', request, { moduleRoot: artifactDirectory(lock.sources.ability) });
     }
@@ -135,6 +139,7 @@ export function createGateway() {
     if (tool === 'kujo_receipts' && config.repository && !await workspaceUnchanged(config)) {
       return fail('workspace_changed', 'The workspace binding changed before receipt lookup. Check Status before retrying.');
     }
+    if (staleRoots()) return rootsChanged();
     if (cancelled()) return fail('request_cancelled', 'The request ended before dispatch.');
     return worker(binary, 'gateway.kujo', request);
   };

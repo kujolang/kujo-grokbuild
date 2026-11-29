@@ -49,6 +49,7 @@ let disconnected = false;
 let supportsRoots = false;
 let pendingRoots;
 let sequence = 0;
+let rootsGeneration = 0;
 const write = payload => !disconnected && process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...payload }) + '\n');
 const reply = (id, result) => write({ id, result });
 const error = (id, code, message) => write({ id, error: { code, message } });
@@ -95,12 +96,13 @@ async function call(id, params) {
   if (!schema || !valid(schema, args)) return error(id, -32602, 'Invalid tool name or arguments');
   if (active.size >= 4) return error(id, -32000, 'Gateway busy');
   const job = { cancelled: false };
+  const generation = rootsGeneration;
   active.set(id, job);
   try {
     const roots = await requestRoots();
     if (job.cancelled) return;
     const invoke = await (gateway ||= import('./gateway.mjs').then(module => module.createGateway()));
-    const result = await invoke(params.name, args, roots, () => job.cancelled);
+    const result = await invoke(params.name, args, roots, () => job.cancelled, () => generation !== rootsGeneration);
     if (!job.cancelled) toolResult(id, result);
   } catch {
     if (!job.cancelled) toolResult(id, { ok: false, code: 'gateway_unavailable', message: 'Unable to access the configured Kujo installation. Use kujo_doctor.' });
@@ -125,6 +127,11 @@ function accept(frame) {
   const hasId = Object.hasOwn(msg, 'id');
   if (hasId && !isId(id)) return error(null, -32600, 'Invalid request id');
   if (!object(params)) return hasId && error(id, -32602, 'Expected object params');
+  if (method === 'notifications/roots/list_changed' && !hasId && supportsRoots) {
+    rootsGeneration++;
+    pendingRoots?.resolve(null);
+    return;
+  }
   if (method === 'notifications/cancelled' && !hasId) {
     const job = active.get(params.requestId);
     if (job) job.cancelled = true;

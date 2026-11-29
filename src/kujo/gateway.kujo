@@ -2,17 +2,17 @@ from cursor_catalog import configured, discover, failure, find, load_json, publi
 from cursor_receipts import receipts
 
 func status(data, config, runtime) {
-    ready := 0
+    ready := []
     profile := value(config, "profile", "essentials")
     for row in data {
         item := public_ability(row, profile, config, runtime)
-        if item["ready"] {ready = ready + 1}
+        if item["ready"] {ready = push(ready, row["id"])}
     }
     return {
         "ok": true, "profile": profile, "mode": value(config, "mode", "passive"),
         "execution": "local", "provider": "Cursor-managed", "catalog_entries": len(data),
         "runtime_installed": true, "review_dependencies_installed": runtime["installed"], "workspace_bound": configured(config),
-        "ready_local_abilities": ready, "workspace": value(config, "repository", null),
+        "ready_local_abilities": len(ready), "ready_ability_ids": ready, "workspace": value(config, "repository", null),
         "workspace_state": runtime["workspace_state"]
     }
 }

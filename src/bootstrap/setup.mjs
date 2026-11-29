@@ -235,7 +235,14 @@ async function main() {
     const invoke = createGateway();
     const roots = [{ uri: pathToFileURL(root).href }];
     const status = await invoke('kujo_status', {}, roots, () => false);
-    const result = await invoke('kujo_execute', { id: localIds[0], input: {} }, roots, () => false);
+    if (!status.ok) {
+      process.exitCode = 1;
+      return { driver: 'local operator CLI', status, result: status };
+    }
+    const id = localIds.find(candidate => status.ready_ability_ids.includes(candidate));
+    const result = id
+      ? await invoke('kujo_execute', { id, input: {} }, roots, () => false)
+      : { ok: false, code: 'demo_ability_unavailable', message: 'Enable at least one ready local Ability in the workspace profile.' };
     if (!result.ok) process.exitCode = 1;
     return { driver: 'local operator CLI', status, result };
   }

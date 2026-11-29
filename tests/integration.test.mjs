@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { chmod, cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, cp, mkdtemp, mkdir, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { once } from 'node:events';
@@ -60,6 +60,27 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const { result } = await mcp.request('tools/list', {});
     assert.equal(result.tools.length, 6);
     assert.ok(Buffer.byteLength(JSON.stringify(result)) < 5000);
+  });
+  await t.test('a roots change invalidates pending requests and ignores stale replies', async () => {
+    const requests = [];
+    const changing = await mcpClient(plugin, env, (id, send) => {
+      requests.push(id);
+      if (requests.length === 1) {
+        send({ method: 'notifications/roots/list_changed' });
+        send({ id, result: { roots: [root] } });
+      } else {
+        send({ id: requests[0], result: { roots: [] } });
+        send({ id, result: { roots: [root] } });
+      }
+    });
+    try {
+      assert.equal((await execute(changing, patchbrief)).code, 'workspace_roots_changed');
+      assert.equal((await changing.call('kujo_status')).workspace, await realpath(workspace));
+      assert.equal(requests.length, 2);
+      assert.notEqual(...requests);
+    } finally {
+      await changing.close();
+    }
   });
   await t.test('all factories and canonical workflow catalog are discoverable', async () => {
     assert.equal((await mcp.call('kujo_discover', { kind: 'factory' })).total, 5);
@@ -183,6 +204,12 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await setup('--profile', 'custom', '--mode', 'governed', '--ability', changebucket);
     assert.equal((await execute(mcp, patchbrief)).code, 'profile_disabled');
     assert.equal((await mcp.call('kujo_status')).completion_gate, 'unavailable');
+    const demo = JSON.parse((await cli('demo', '--workspace', workspace)).stdout);
+    assert.deepEqual(demo.status.ready_ability_ids, [changebucket]);
+    assert.equal(demo.result.evidence.ability_id, changebucket);
+    await setup('--profile', 'custom');
+    await assert.rejects(cli('demo', '--workspace', workspace), error =>
+      error.code === 1 && JSON.parse(error.stdout).result.code === 'demo_ability_unavailable');
     assert.equal(JSON.parse((await cli('disable-workspace', '--workspace', workspace)).stdout).changed, true);
     const configDir = dirname(dirname(receiptFile));
     const beforeRepeat = (await readdir(configDir)).sort();

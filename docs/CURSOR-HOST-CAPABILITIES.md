@@ -13,6 +13,8 @@
 
 [Plugins reference](https://cursor.com/docs/reference/plugins), [installation](https://cursor.com/docs/plugins), [MCP](https://cursor.com/docs/mcp), [hooks](https://cursor.com/docs/hooks), [security](https://cursor.com/docs/agent/security), [CLI MCP](https://cursor.com/docs/cli/mcp), [extension API](https://cursor.com/docs/extension-api), [host customization](https://cursor.com/docs/customize-cursor).
 
+When an MCP client reports a roots change, new calls request fresh roots. Calls awaiting dispatch return `workspace_roots_changed` so the operator can confirm the checkout before retrying. Already dispatched work can finish and retain evidence. A stdio regression test verifies this gateway behavior. [MCP roots](https://modelcontextprotocol.io/specification/2025-11-25/client/roots).
+
 An earlier isolated, signed-out Cursor desktop 3.32.10 session on macOS x64 opened the test workspace with the local plugin present. Its MCP process log showed no Kujo registration. This smoke test does not establish what the signed-in Customize view or native agent session will load. See [verification](VERIFICATION.md) for the tested boundary.
 
 A desktop installation in the macOS user profile found the plugin and registered `plugin-kujo-cursor-kujo`. Cursor's MCP client creation timed out twice at its 10-second IPC deadline. An independent client connected through the installed plugin launcher and called all three local Abilities. Native desktop connection and in-agent execution still require verification. [Local installation evidence](../demos/cursor-desktop-local-install.json).
