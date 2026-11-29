@@ -1,5 +1,5 @@
 import { constants } from 'node:fs';
-import { lstat, mkdir, mkdtemp, open, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { link, lstat, mkdir, mkdtemp, open, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -67,7 +67,8 @@ export async function configureCli(plugin, remove = false) {
     if ((current === null) !== (initial === null) || current && !current.equals(initial)) {
       throw new Error('Cursor MCP settings changed during setup. Rerun the command.');
     }
-    await rename(temporary, file);
+    if (initial === null) await link(temporary, file);
+    else await rename(temporary, file);
     return { path: file, changed: true, entry: name };
   } finally {
     if (stage) await rm(stage, { recursive: true, force: true });

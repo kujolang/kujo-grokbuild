@@ -1,6 +1,6 @@
 import { configureCli } from './cli-config.mjs';
 import { execFile } from 'node:child_process';
-import { cp, lstat, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -104,7 +104,13 @@ async function installPlugin(selection, agents) {
     () => { throw new Error('Kujo Cursor already exists in local plugins. Move the previous folder aside before updating.'); },
     error => { if (error.code !== 'ENOENT') throw error; },
   );
-  await privateDirectory(parent, true);
+  await mkdir(parent, { recursive: true, mode: 0o700 });
+  for (const folder of [dirname(parent), parent]) {
+    const dir = await lstat(folder);
+    if (!dir.isDirectory() || dir.uid !== process.getuid?.() || (dir.mode & 0o022)) {
+      throw new Error('Cursor local plugin folders must be owner-controlled directories.');
+    }
+  }
   const stage = await mkdtemp(join(dirname(parent), '.kujo-cursor-'));
   try {
     if (selection === 'specialists') {

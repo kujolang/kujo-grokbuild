@@ -21,7 +21,7 @@ Runtime and bootstrap implementation only. Counts are physical source lines. Doc
 | --- | ---: | ---: | --- |
 | Execution, discovery, profile policy, evidence and lifecycle storage | 5 | 347 | Kujo |
 | Persistent transport, host environment, process bridge and observer input | 5 | 420 | JavaScript |
-| Pre-runtime setup and opt-in Cursor CLI configuration | 2 | 277 | JavaScript |
+| Pre-runtime setup and opt-in Cursor CLI configuration | 2 | 284 | JavaScript |
 | POSIX host launcher | 1 | 16 | POSIX shell |
 
 Canonical source capsules are pinned independently. Kujo lacks a bounded incremental stdin API for persistent framed transport. The host and first-install layers use platform tools during dependency detection or before Kujo exists. A bounded, cancellable stdio primitive and a reusable verified installer API would reduce those layers. [Language ledger](LANGUAGE-DECISIONS.md).

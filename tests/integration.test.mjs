@@ -179,6 +179,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   await t.test('native install, independent specialists and safe CLI config round trip', async () => {
     const isolated = { ...env, HOME: pid };
     const command = (...args) => run(process.execPath, ['src/bootstrap/setup.mjs', ...args], { cwd: plugin, env: isolated });
+    await mkdir(join(pid, '.cursor', 'plugins', 'local'), { recursive: true, mode: 0o755 });
     await command('install-plugin');
     await command('install-specialists', '--agent', 'code-reviewer');
     await assert.rejects(command('install-plugin'), /already exists/);
