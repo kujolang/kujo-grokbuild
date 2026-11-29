@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir, release, arch, cpus, platform } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -14,6 +14,7 @@ const workspace = join(dir, 'repo');
 const state = join(dir, 'state');
 const home = join(dir, 'home');
 const env = { ...process.env, HOME: home, KUJO_CURSOR_STATE: state };
+const reuseRuntime = process.env.KUJO_CURSOR_BENCH_RUNTIME;
 const clock = () => performance.now();
 const precise = value => Math.round(value * 100) / 100;
 const measure = async action => {
@@ -33,6 +34,14 @@ let mcp;
 try {
   await mkdir(workspace);
   await mkdir(home);
+  if (reuseRuntime) {
+    if (!isAbsolute(reuseRuntime)) throw new Error('KUJO_CURSOR_BENCH_RUNTIME requires an absolute path.');
+    const bin = join(home, '.local', 'bin');
+    await mkdir(bin, { recursive: true });
+    await symlink(reuseRuntime, join(bin, 'kujo'));
+    const { stdout } = await run(process.execPath, ['src/bootstrap/setup.mjs', 'plan'], { env, cwd: root });
+    if (!JSON.parse(stdout).pinned_runtime_reused) throw new Error('The selected benchmark runtime does not match the release pin.');
+  }
   await git('init', '-q');
   await writeFile(join(workspace, 'pricing.txt'), 'price=20\n');
   await git('add', '.');
@@ -82,6 +91,7 @@ try {
     environment: { platform: platform(), arch: arch(), release: release(), node: process.version, cpu: cpus()[0].model },
     sample_units: 'milliseconds unless named otherwise',
     installation: { source: process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS ? 'preloaded archives' : 'pinned HTTPS',
+      runtime_reused: Boolean(reuseRuntime),
       cold_ms: cold.ms, cold_bytes: JSON.parse(cold.result.stdout).download_bytes, warm_ms: warm, warm_download_bytes: 0,
       installed_allocated_bytes: await footprint(state) },
     startup_handshake_ms: handshake,

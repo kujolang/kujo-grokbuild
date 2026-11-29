@@ -20,3 +20,10 @@
 - Preserve receipt pagination around malformed entries and record checkout identity in new envelopes.
 - Close pending MCP admissions when the transport disconnects.
 - Reconcile existing CLI registrations after Node upgrades and reject incomplete release-gate manifests.
+
+### Third hardening pass
+
+- Stage core plugin updates and retain the previous installed copy.
+- Recheck the workspace binding and runtime immediately before dispatch.
+- Make workspace disable repeatable and test the extracted archive in CI.
+- Reduce redundant reads and bound parallel file checks during source verification.

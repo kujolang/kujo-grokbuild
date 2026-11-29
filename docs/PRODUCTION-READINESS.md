@@ -24,3 +24,5 @@ An authorized operator with an interactive Cursor desktop profile must run the n
 The machine-readable [release gate manifest](../manifests/release-gates.json) drives `npm run release:check`. A failing result blocks promotion of the candidate. Package building and normal CI remain available for testing.
 
 The [second hardening pass](audits/release-hardening-pass-2.md) records the source-cache integrity, receipt, transport and release-gate regression checks.
+
+The [third hardening pass](audits/release-hardening-pass-3.md) records local update, dispatch revalidation and packaged CI evidence.

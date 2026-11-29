@@ -16,3 +16,5 @@ After an interrupted fallback config edit, review the .kujo-cursor-config-lock d
 If Status reports `workspace_rebind_required`, confirm the checkout you intend to use and rerun setup for that path. This can follow an update from a path-only binding, a new checkout at a reused path, or a replacement Git metadata directory.
 
 If Doctor marks a source bundle `modified`, run the operator setup plan. It names the affected cache directory. Move that private directory aside and rerun setup to fetch the pinned copy. Existing workspace configuration and receipts are stored separately.
+
+If execution returns `workspace_changed` or `runtime_changed`, the local binding or runtime changed while Kujo was checking dependencies. Recheck Status or Doctor before requesting another run. The gateway returns this error before admitting the worker.

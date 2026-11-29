@@ -1,5 +1,13 @@
 # Updating
 
-Review the new commit and pinned dependencies. For a local install, move the existing plugin directory aside, install the new package from a stable path, run plan and setup, and reload Cursor. Keep the prior plugin folder outside Cursor's local plugin directory for rollback. Use unregister-cli before moving an explicitly registered plugin. Dependency pins are content-addressed and older immutable artifacts remain available; cleanup is deliberate and operator-owned.
+From the extracted newer candidate, close Cursor and run:
 
-If Node has moved, run `register-cli` again from the stable plugin folder. Kujo updates its matching entry to the current Node executable. It preserves unrelated MCP entries and refuses configurations with a different command shape.
+```sh
+./bin/kujo-cursor update-plugin
+```
+
+The command stages the replacement, checks the installed plugin identity, and retains the previous plugin outside the directory Cursor scans. It reports both paths. Workspace bindings, receipts and the dependency cache remain in their existing locations. Run the setup plan from the newer package, follow its dependency instructions and reopen Cursor.
+
+The core plugin update uses two directory renames protected by an installer lock. If the second rename fails, the installer attempts to put the previous plugin back. To recover an interrupted update, close Cursor and confirm that an installer is inactive. Inspect the installed path, the backup folders and the lock under `~/.cursor/plugins`. Restore the saved `kujo-cursor` folder to `local/kujo-cursor` if the installed path is missing. Move any existing candidate folder aside before restoring an earlier backup. Clear the stale lock after recovering the intended layout.
+
+To update the optional specialists or observer, move that overlay aside before rerunning its install command. Keep backups outside the local plugin directory. If Node has moved, run `register-cli` again from the stable plugin folder. Kujo updates its matching entry to the current Node executable and preserves unrelated MCP entries.

@@ -1,0 +1,89 @@
+{
+  "environment": {
+    "platform": "darwin",
+    "arch": "x64",
+    "release": "25.6.0",
+    "node": "v26.12.1",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz"
+  },
+  "sample_units": "milliseconds unless named otherwise",
+  "installation": {
+    "source": "preloaded archives",
+    "runtime_reused": true,
+    "cold_ms": 927.51,
+    "cold_bytes": 310977,
+    "warm_ms": [
+      816,
+      511.59,
+      505.06,
+      524.13,
+      600.66
+    ],
+    "warm_download_bytes": 0,
+    "installed_allocated_bytes": 2146304
+  },
+  "startup_handshake_ms": [
+    180.92,
+    184.77,
+    173.53,
+    175.12,
+    180.82,
+    183,
+    182.49,
+    153.21
+  ],
+  "idle": {
+    "interval_ms": 3000,
+    "before": {
+      "cpu_time": "0:00.15",
+      "rss_kib": 41676
+    },
+    "after": {
+      "cpu_time": "0:00.15",
+      "rss_kib": 41676
+    }
+  },
+  "tool_list_json_bytes": 2341,
+  "discovery_ms": [
+    309.7,
+    60.49,
+    57.09,
+    52.93,
+    51.75,
+    57.3,
+    52.35,
+    59.57
+  ],
+  "invocation_ms": [
+    1065.16,
+    1097.01,
+    972.34,
+    991.5,
+    934.27,
+    964.52,
+    1048.79,
+    989.13
+  ],
+  "canonical_runtime_reported_ms": [
+    766,
+    801,
+    694,
+    657,
+    663,
+    705,
+    749,
+    705
+  ],
+  "receipt_lookup_ms": [
+    48.95,
+    42.14,
+    41.4,
+    42.04,
+    42.32,
+    45.08,
+    52.59,
+    45.48
+  ],
+  "concurrent_three_ms": 1295.73,
+  "ping_after_cancel_ms": 1.14
+}
