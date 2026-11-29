@@ -40,3 +40,9 @@
 - Invalidate pending workspace admission when Cursor reports changed roots.
 - Choose a ready local Ability for the first-run demo under custom profiles.
 - Validate dependency revisions in local execution evidence and check the CLI registration, tool inventory and removal transcript.
+
+### Sixth hardening pass
+
+- Revoke retired workspace bindings and export retained receipts by their original canonical paths.
+- Enforce the lifecycle observation cap across concurrent hooks.
+- Return consistent inspection readiness and preserve the canonical failure code and invocation ID when no receipt is generated.
