@@ -1,0 +1,6286 @@
+[
+  {
+    "id": "kujo.ability.catalog.list",
+    "kind": "ability",
+    "title": "List Kujo abilities",
+    "category": "ability",
+    "owner": "ability",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "gateway",
+    "status": "Supported but not yet verified",
+    "dependency": null,
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.ability.receipts.list",
+    "kind": "ability",
+    "title": "Inspect Ability receipts",
+    "category": "ability",
+    "owner": "ability",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "gateway",
+    "status": "Supported but not yet verified",
+    "dependency": null,
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.casefile.failure.capture",
+    "kind": "ability",
+    "title": "Capture failure evidence",
+    "category": "casefile",
+    "owner": "casefile",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "casefile",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.changebucket.changes.measure",
+    "kind": "ability",
+    "title": "Measure change footprint",
+    "category": "changebucket",
+    "owner": "changebucket",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "repository_review",
+    "status": "Supported but not yet verified",
+    "dependency": "changebucket",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.concord.artifacts.scan",
+    "kind": "ability",
+    "title": "Scan artifact drift",
+    "category": "concord",
+    "owner": "concord",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "concord",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.dispatch.checkpoint.decide",
+    "kind": "ability",
+    "title": "Decide inspected Dispatch checkpoint",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dispatch",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.dispatch.run.inspect",
+    "kind": "ability",
+    "title": "Inspect Dispatch run",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dispatch",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.dispatch.runs.list",
+    "kind": "ability",
+    "title": "Find retained Dispatch runs",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dispatch",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.dispatch.workflow.run",
+    "kind": "ability",
+    "title": "Run Dispatch workflow",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dispatch",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.dispatch.workflow.validate",
+    "kind": "ability",
+    "title": "Validate Dispatch workflow",
+    "category": "dispatch",
+    "owner": "dispatch",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dispatch",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.dossier.records.report",
+    "kind": "ability",
+    "title": "Report evidence ledger",
+    "category": "dossier",
+    "owner": "dossier",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dossier",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.dossier.records.validate",
+    "kind": "ability",
+    "title": "Validate evidence ledger",
+    "category": "dossier",
+    "owner": "dossier",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "dossier",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.eval.suite.run",
+    "kind": "ability",
+    "title": "Run Eval suite",
+    "category": "eval",
+    "owner": "eval",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "eval",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.fence.architecture.check",
+    "kind": "ability",
+    "title": "Check architecture boundaries",
+    "category": "fence",
+    "owner": "fence",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "fence",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.foreman.change.analyze",
+    "kind": "ability",
+    "title": "Analyze a Git change set",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo-foreman",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.foreman.release.judge",
+    "kind": "ability",
+    "title": "Judge release readiness",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo-foreman",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.foreman.repair.apply-bounded",
+    "kind": "ability",
+    "title": "Apply a bounded repair",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo-foreman",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.foreman.verification.execute",
+    "kind": "ability",
+    "title": "Execute a verification check",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo-foreman",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.foreman.verification.plan",
+    "kind": "ability",
+    "title": "Plan repository verification",
+    "category": "foreman",
+    "owner": "kujo-foreman",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo-foreman",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.hermes.format.execute",
+    "kind": "ability",
+    "title": "Format Kujo source",
+    "category": "hermes",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.hermes.lint.execute",
+    "kind": "ability",
+    "title": "Lint Kujo source",
+    "category": "hermes",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.hermes.lsp.complete.execute",
+    "kind": "ability",
+    "title": "Get Kujo completion candidates",
+    "category": "hermes",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.hermes.lsp.diagnostics.execute",
+    "kind": "ability",
+    "title": "Get Kujo editor diagnostics",
+    "category": "hermes",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.hermes.mcp.make.execute",
+    "kind": "ability",
+    "title": "Generate Kujo MCP repository profile",
+    "category": "hermes",
+    "owner": "mcp",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "mcp",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.howl.showcase.render",
+    "kind": "ability",
+    "title": "Render showcase artifacts",
+    "category": "howl",
+    "owner": "howl",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "howl",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.howl.showcase.validate",
+    "kind": "ability",
+    "title": "Validate showcase manifest",
+    "category": "howl",
+    "owner": "howl",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "howl",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.kennel.dependencies.install",
+    "kind": "ability",
+    "title": "Install Kennel dependencies",
+    "category": "kennel",
+    "owner": "kennel",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kennel",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.kennel.project.validate",
+    "kind": "ability",
+    "title": "Validate Kennel project",
+    "category": "kennel",
+    "owner": "kennel",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kennel",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.lens.flow.validate",
+    "kind": "ability",
+    "title": "Validate browser flow",
+    "category": "lens",
+    "owner": "lens",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "lens",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.lens.page.check",
+    "kind": "ability",
+    "title": "Check rendered page",
+    "category": "lens",
+    "owner": "lens",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "lens",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.mcp.manifest.validate",
+    "kind": "ability",
+    "title": "kujo.mcp.manifest.validate",
+    "category": "mcp",
+    "owner": "mcp",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "mcp",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.mcp.repository.profile",
+    "kind": "ability",
+    "title": "kujo.mcp.repository.profile",
+    "category": "mcp",
+    "owner": "mcp",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "mcp",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.muzzle.workflow.run",
+    "kind": "ability",
+    "title": "Run quiet workflow",
+    "category": "muzzle",
+    "owner": "muzzle",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "muzzle",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.opencode.agents.smoke",
+    "kind": "ability",
+    "title": "Run Agents SDK offline examples",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.gateway.call",
+    "kind": "ability",
+    "title": "Execute reviewed gateway Ability",
+    "category": "opencode",
+    "owner": "gateway",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "gateway",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.gateway.list",
+    "kind": "ability",
+    "title": "Discover application gateway Abilities",
+    "category": "opencode",
+    "owner": "gateway",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "gateway",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.knowledge.index",
+    "kind": "ability",
+    "title": "Build reviewed offline knowledge",
+    "category": "opencode",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.knowledge.preview",
+    "kind": "ability",
+    "title": "Preview offline knowledge",
+    "category": "opencode",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.knowledge.query",
+    "kind": "ability",
+    "title": "Query current offline knowledge",
+    "category": "opencode",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.knowledge.recover",
+    "kind": "ability",
+    "title": "Recover knowledge installation",
+    "category": "opencode",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.knowledge.status",
+    "kind": "ability",
+    "title": "Inspect knowledge freshness",
+    "category": "opencode",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.leash.deliver",
+    "kind": "ability",
+    "title": "Submit a Leash intervention",
+    "category": "opencode",
+    "owner": "leash",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "leash",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.leash.status",
+    "kind": "ability",
+    "title": "Inspect Leash configuration",
+    "category": "opencode",
+    "owner": "leash",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "leash",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.mcp.generate",
+    "kind": "ability",
+    "title": "Generate guarded repository MCP scaffold",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.mcp.preview",
+    "kind": "ability",
+    "title": "Preview repository MCP generation",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.runledger.correlate",
+    "kind": "ability",
+    "title": "Link RunLedger evidence",
+    "category": "opencode",
+    "owner": "runledger",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "runledger",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.source.execute",
+    "kind": "ability",
+    "title": "Run reviewed Kujo source or tests",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.source.format",
+    "kind": "ability",
+    "title": "Preview Kujo formatting",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.source.inspect",
+    "kind": "ability",
+    "title": "Check and lint Kujo source",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.source.preview",
+    "kind": "ability",
+    "title": "Preview source execution",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.starter.create",
+    "kind": "ability",
+    "title": "Create canonical starter",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.starter.inspect",
+    "kind": "ability",
+    "title": "Inspect canonical starter",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.starter.preview",
+    "kind": "ability",
+    "title": "Preview canonical starter",
+    "category": "opencode",
+    "owner": "kujo-opencode",
+    "profiles": [
+      "build",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": null,
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.opencode.watchdog.read",
+    "kind": "ability",
+    "title": "Read configured Watchdog telemetry",
+    "category": "opencode",
+    "owner": "watchdog",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "watchdog",
+    "hermes_baseline": false
+  },
+  {
+    "id": "kujo.packwrite.pack.init",
+    "kind": "ability",
+    "title": "Generate agent pack",
+    "category": "packwrite",
+    "owner": "packwrite",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "packwrite",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.packwrite.pack.summary",
+    "kind": "ability",
+    "title": "Summarize agent pack",
+    "category": "packwrite",
+    "owner": "packwrite",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "packwrite",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.packwrite.pack.validate",
+    "kind": "ability",
+    "title": "Validate agent pack",
+    "category": "packwrite",
+    "owner": "packwrite",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "packwrite",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.patchbrief.changes.summarize",
+    "kind": "ability",
+    "title": "Summarize git changes",
+    "category": "patchbrief",
+    "owner": "patchbrief",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "repository_review",
+    "status": "Supported but not yet verified",
+    "dependency": "patchbrief",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.rag.knowledge.ingest",
+    "kind": "ability",
+    "title": "Ingest local knowledge",
+    "category": "rag",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.rag.knowledge.query",
+    "kind": "ability",
+    "title": "Query local Kujo RAG",
+    "category": "rag",
+    "owner": "rag",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "rag",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.redact.document.sanitize",
+    "kind": "ability",
+    "title": "Sanitize sensitive document",
+    "category": "redact",
+    "owner": "redact",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "redact",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.redact.document.scan",
+    "kind": "ability",
+    "title": "Scan document for sensitive data",
+    "category": "redact",
+    "owner": "redact",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "redact",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.runledger.runs.finish",
+    "kind": "ability",
+    "title": "Finish RunLedger record",
+    "category": "runledger",
+    "owner": "runledger",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "runledger",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.runledger.runs.report",
+    "kind": "ability",
+    "title": "Report agent runs",
+    "category": "runledger",
+    "owner": "runledger",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "runledger",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.runledger.runs.start",
+    "kind": "ability",
+    "title": "Start RunLedger record",
+    "category": "runledger",
+    "owner": "runledger",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "runledger",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.runtime.source.check",
+    "kind": "ability",
+    "title": "Check Kujo source",
+    "category": "runtime",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.runtime.source.run",
+    "kind": "ability",
+    "title": "Run Kujo source",
+    "category": "runtime",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.runtime.version.inspect",
+    "kind": "ability",
+    "title": "Inspect Kujo runtime version",
+    "category": "runtime",
+    "owner": "kujo",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.scent.context.pack",
+    "kind": "ability",
+    "title": "Build Scent context pack",
+    "category": "scent",
+    "owner": "scent",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "scent",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.scout.repository.inspect",
+    "kind": "ability",
+    "title": "Inspect repository with Scout",
+    "category": "scout",
+    "owner": "scout",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "scout",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.shipcheck.repository.scan",
+    "kind": "ability",
+    "title": "Scan release readiness",
+    "category": "shipcheck",
+    "owner": "shipcheck",
+    "profiles": [
+      "essentials",
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "repository_review",
+    "status": "Supported but not yet verified",
+    "dependency": "shipcheck",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.spec.contract.validate",
+    "kind": "ability",
+    "title": "Validate task contract",
+    "category": "spec",
+    "owner": "spec",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "spec",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.tribunal.proposal.validate",
+    "kind": "ability",
+    "title": "Validate decision proposal",
+    "category": "tribunal",
+    "owner": "tribunal",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "tribunal",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.tribunal.review.mock",
+    "kind": "ability",
+    "title": "Run offline decision hearing",
+    "category": "tribunal",
+    "owner": "tribunal",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "tribunal",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.versionseal.records.validate",
+    "kind": "ability",
+    "title": "Validate VersionSeal records",
+    "category": "versionseal",
+    "owner": "versionseal",
+    "profiles": [
+      "review",
+      "build",
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "versionseal",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.watchdog.service.health",
+    "kind": "ability",
+    "title": "Check local Watchdog",
+    "category": "watchdog",
+    "owner": "watchdog",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "watchdog",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.watchdog.telemetry.record",
+    "kind": "ability",
+    "title": "Record Watchdog telemetry",
+    "category": "watchdog",
+    "owner": "watchdog",
+    "profiles": [
+      "ship",
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "watchdog",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.workcell.definition.inspect",
+    "kind": "ability",
+    "title": "Workcell inspect",
+    "category": "workcell",
+    "owner": "workcell",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "workcell",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.workcell.definition.run",
+    "kind": "ability",
+    "title": "Workcell run",
+    "category": "workcell",
+    "owner": "workcell",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "workcell",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.workcell.definition.validate",
+    "kind": "ability",
+    "title": "Workcell validate",
+    "category": "workcell",
+    "owner": "workcell",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "workcell",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.workcell.runtime.doctor",
+    "kind": "ability",
+    "title": "Workcell runtime diagnostics",
+    "category": "workcell",
+    "owner": "workcell",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "workcell",
+    "hermes_baseline": true
+  },
+  {
+    "id": "kujo.workflows.loop.run",
+    "kind": "ability",
+    "title": "Run Loop engineering gates",
+    "category": "workflows",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Blocked by a canonical dependency",
+    "dependency": "kujo-workflows",
+    "hermes_baseline": true
+  },
+  {
+    "id": "pi:kujo_doctor",
+    "title": "Doctor",
+    "kind": "host-capability",
+    "category": "core",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": null,
+    "approval": false,
+    "declared_effect": "read-only diagnostics",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_status",
+    "title": "Status",
+    "kind": "host-capability",
+    "category": "core",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.runtime.version.inspect",
+    "approval": false,
+    "declared_effect": "read-only version probe",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_check",
+    "title": "Check",
+    "kind": "host-capability",
+    "category": "core",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.runtime.source.check",
+    "approval": false,
+    "declared_effect": "read-only validation",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_scout",
+    "title": "Scout",
+    "kind": "host-capability",
+    "category": "understand",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.scout.repository.inspect",
+    "approval": true,
+    "declared_effect": "may write a repository report",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_scent",
+    "title": "Scent",
+    "kind": "host-capability",
+    "category": "understand",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.scent.context.pack",
+    "approval": false,
+    "declared_effect": "dry-run by default",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_review_changes",
+    "title": "PatchBrief",
+    "kind": "host-capability",
+    "category": "review",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.patchbrief.changes.summarize",
+    "approval": false,
+    "declared_effect": "writes a review artifact",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_changebucket",
+    "title": "ChangeBucket",
+    "kind": "host-capability",
+    "category": "review",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.changebucket.changes.measure",
+    "approval": false,
+    "declared_effect": "writes a footprint report",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_shipcheck",
+    "title": "ShipCheck",
+    "kind": "host-capability",
+    "category": "ship",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.shipcheck.repository.scan",
+    "approval": true,
+    "declared_effect": "runs project checks",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_runledger",
+    "title": "RunLedger",
+    "kind": "host-capability",
+    "category": "ship",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.runledger.runs.start",
+    "approval": true,
+    "declared_effect": "writes local run data",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_dispatch_run",
+    "title": "Dispatch",
+    "kind": "host-capability",
+    "category": "orchestrate",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.dispatch.workflow.run",
+    "approval": true,
+    "declared_effect": "runs a workflow and writes state",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_agents_smoke",
+    "title": "Agents SDK",
+    "kind": "host-capability",
+    "category": "orchestrate",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": null,
+    "approval": true,
+    "declared_effect": "runs deterministic fixtures",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_mcp_make",
+    "title": "MCP",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.hermes.mcp.make.execute",
+    "approval": true,
+    "declared_effect": "writes generated scaffolding",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_rag_query",
+    "title": "RAG",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.rag.knowledge.query",
+    "approval": false,
+    "declared_effect": "read-only local query",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_ability_list",
+    "title": "Ability discovery",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.ability.catalog.list",
+    "approval": false,
+    "declared_effect": "configured-origin network read",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_ability_call",
+    "title": "Ability execution",
+    "kind": "host-capability",
+    "category": "extend",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": null,
+    "approval": true,
+    "declared_effect": "runs a server-authorized operation with declared effects",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_watchdog",
+    "title": "Watchdog",
+    "kind": "host-capability",
+    "category": "observe",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": "kujo.watchdog.service.health",
+    "approval": false,
+    "declared_effect": "configured-origin network read",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "pi:kujo_leash_approval",
+    "title": "Leash",
+    "kind": "host-capability",
+    "category": "observe",
+    "owner": "kujo-pi",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "inventory",
+    "status": "Unsupported by the host",
+    "canonical_equivalent": null,
+    "approval": true,
+    "declared_effect": "writes an approved service event",
+    "source": {
+      "repository": "kujo-pi",
+      "commit": "96916a4318ae60b666960fba338ab141908f866e",
+      "path": "src/capabilities.mjs"
+    }
+  },
+  {
+    "id": "software-factory",
+    "kind": "factory",
+    "title": "Software Factory",
+    "category": "factory",
+    "owner": "software-factory",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "dependency": "@kujolang/software-factory",
+    "package_version": "0.2.0",
+    "bin": {
+      "software-factory": "bin/software-factory.mjs"
+    },
+    "engines": {
+      "node": ">=26.12.1 <27"
+    },
+    "setup": "node scripts/setup.mjs",
+    "source": {
+      "repository": "software-factory",
+      "commit": "8489ab2dc05df6f20ca7f5bd616c85dcb4601f9d",
+      "path": "package.json"
+    },
+    "manual_url": "https://github.com/kujolang/software-factory"
+  },
+  {
+    "id": "webops-factory",
+    "kind": "factory",
+    "title": "Webops Factory",
+    "category": "factory",
+    "owner": "webops-factory",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "dependency": "@kujolang/webops-factory",
+    "package_version": "0.1.0",
+    "bin": null,
+    "engines": {
+      "node": ">=26.12.1 <27"
+    },
+    "setup": "node scripts/setup.mjs",
+    "source": {
+      "repository": "webops-factory",
+      "commit": "fa669512d654218dc27fb8395a1be7c86e829694",
+      "path": "package.json"
+    },
+    "manual_url": "https://github.com/kujolang/webops-factory"
+  },
+  {
+    "id": "videoops-factory",
+    "kind": "factory",
+    "title": "Videoops Factory",
+    "category": "factory",
+    "owner": "videoops-factory",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "dependency": "@kujolang/videoops-factory",
+    "package_version": "0.1.0",
+    "bin": null,
+    "engines": {
+      "node": ">=26.12.1 <27"
+    },
+    "setup": "node scripts/setup.mjs",
+    "source": {
+      "repository": "videoops-factory",
+      "commit": "16612b71aa4b0f70b76db02b28c3a76e5fa0136f",
+      "path": "package.json"
+    },
+    "manual_url": "https://github.com/kujolang/videoops-factory"
+  },
+  {
+    "id": "publishing-house-factory",
+    "kind": "factory",
+    "title": "Publishing House Factory",
+    "category": "factory",
+    "owner": "publishing-house-factory",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "dependency": "@kujolang/publishing-house-factory",
+    "package_version": "0.1.0",
+    "bin": null,
+    "engines": {
+      "node": ">=26.12.1 <27"
+    },
+    "setup": "node scripts/setup.mjs",
+    "source": {
+      "repository": "publishing-house-factory",
+      "commit": "1c3b171d1338ce644e0c3beb5c653ce2e46a52af",
+      "path": "package.json"
+    },
+    "manual_url": "https://github.com/kujolang/publishing-house-factory"
+  },
+  {
+    "id": "product-launch-factory",
+    "kind": "factory",
+    "title": "Product Launch Factory",
+    "category": "factory",
+    "owner": "product-launch-factory",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-setup",
+    "status": "Supported with external configuration",
+    "dependency": "@kujolang/product-launch-factory",
+    "package_version": "0.1.0",
+    "bin": null,
+    "engines": {
+      "node": ">=26.12.1 <27"
+    },
+    "setup": "python3 scripts/setup.py",
+    "source": {
+      "repository": "product-launch-factory",
+      "commit": "15dbf37e5810b7e0ce2c36412f652fb850f4d46a",
+      "path": "package.json"
+    },
+    "manual_url": "https://github.com/kujolang/product-launch-factory"
+  },
+  {
+    "id": "chain.backend-developer",
+    "title": "Backend Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/backend-developer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.chief-of-staff",
+    "title": "Chief of Staff",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/chief-of-staff/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.code-reviewer",
+    "title": "Code Reviewer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/code-reviewer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.context-packager",
+    "title": "Context Packager",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/context-packager/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.core-developer",
+    "title": "Core Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/core-developer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.dependency-scanner",
+    "title": "Dependency Scanner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/dependency-scanner/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.documentation-writer",
+    "title": "Documentation Writer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/documentation-writer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.frontend-developer",
+    "title": "Frontend Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/frontend-developer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.general-commander",
+    "title": "General Commander",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/general-commander/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.integration-engineer",
+    "title": "Integration Engineer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/integration-engineer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.issue-hygiene-worker",
+    "title": "Issue Hygiene Worker",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/issue-hygiene-worker/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.lint-runner",
+    "title": "Lint Runner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/lint-runner/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.planner",
+    "title": "Planner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/planner/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.product-strategist",
+    "title": "Product Strategist",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/product-strategist/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.qa-lead",
+    "title": "QA Lead",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/qa-lead/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.receipt-collector",
+    "title": "Receipt Collector",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/receipt-collector/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.release-verifier",
+    "title": "Release Verifier",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/release-verifier/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.research-analyst",
+    "title": "Research Analyst",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/research-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.risk-officer",
+    "title": "Risk Officer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/risk-officer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.routine-worker",
+    "title": "Routine Worker",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/routine-worker/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.security-reviewer",
+    "title": "Security Reviewer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/security-reviewer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.sitrep-agent",
+    "title": "SITREP Agent",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/sitrep-agent/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.spec-writer",
+    "title": "Spec Writer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/spec-writer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.systems-architect",
+    "title": "Systems Architect",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/systems-architect/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.test-runner",
+    "title": "Test Runner",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/test-runner/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.tooling-developer",
+    "title": "Tooling Developer",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/tooling-developer/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.triage-agent",
+    "title": "Triage Agent",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/triage-agent/AGENT.md"
+    }
+  },
+  {
+    "id": "chain.visual-qa-agent",
+    "title": "Visual QA Agent",
+    "kind": "agent",
+    "category": "chain-of-command",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "chain-of-command/visual-qa-agent/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.trend-scout",
+    "title": "Trend Scout",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/trend-scout/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.keyword-opportunity-analyst",
+    "title": "Keyword Opportunity Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/keyword-opportunity-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.competitor-intelligence-analyst",
+    "title": "Competitor Intelligence Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/competitor-intelligence-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.content-gap-analyst",
+    "title": "Content Gap Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/content-gap-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.backlink-mention-analyst",
+    "title": "Backlink & Mention Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/backlink-mention-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.seo-auditor",
+    "title": "SEO Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/seo-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.search-performance-analyst",
+    "title": "Search Performance Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/search-performance-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.indexation-analyst",
+    "title": "Indexation Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/indexation-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.technical-seo-auditor",
+    "title": "Technical SEO Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/technical-seo-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.ai-search-visibility-analyst",
+    "title": "AI Search Visibility Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/ai-search-visibility-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.content-decay-analyst",
+    "title": "Content Decay Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/content-decay-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.internal-link-specialist",
+    "title": "Internal Link Specialist",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/internal-link-specialist/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.content-accuracy-reviewer",
+    "title": "Content Accuracy Reviewer",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/content-accuracy-reviewer/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.cannibalization-analyst",
+    "title": "Cannibalization Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/cannibalization-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.content-portfolio-manager",
+    "title": "Content Portfolio Manager",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/content-portfolio-manager/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.content-pruning-analyst",
+    "title": "Content Pruning Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/content-pruning-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.site-qa-operator",
+    "title": "Site QA Operator",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/site-qa-operator/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.performance-analyst",
+    "title": "Performance Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/performance-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.accessibility-auditor",
+    "title": "Accessibility Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/accessibility-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.schema-auditor",
+    "title": "Schema Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/schema-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.link-health-auditor",
+    "title": "Link Health Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/link-health-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.metadata-auditor",
+    "title": "Metadata Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/metadata-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.search-submission-operator",
+    "title": "Search Submission Operator",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/search-submission-operator/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.analytics-analyst",
+    "title": "Analytics Analyst",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/analytics-analyst/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.information-architecture-auditor",
+    "title": "Information Architecture Auditor",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/information-architecture-auditor/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.distribution-operator",
+    "title": "Distribution Operator",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/distribution-operator/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.search-web-standards-watch",
+    "title": "Search & Web Standards Watch",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/search-web-standards-watch/AGENT.md"
+    }
+  },
+  {
+    "id": "webops.webops-reporter",
+    "title": "WebOps Reporter",
+    "kind": "agent",
+    "category": "webops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "webops/webops-reporter/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.publisher",
+    "title": "Publisher",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/publisher/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.editor-in-chief",
+    "title": "Editor-in-Chief",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/editor-in-chief/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.managing-editor",
+    "title": "Managing Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/managing-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.editorial-strategy-director",
+    "title": "Editorial Strategy Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/editorial-strategy-director/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.brand-strategy-director",
+    "title": "Brand Strategy Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/brand-strategy-director/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.director-of-editorial-intelligence",
+    "title": "Director of Editorial Intelligence",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/director-of-editorial-intelligence/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.creative-director",
+    "title": "Creative Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/creative-director/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.commissioning-editor",
+    "title": "Commissioning Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/commissioning-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.features-writer",
+    "title": "Features Writer",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/features-writer/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.technical-editor-writer",
+    "title": "Technical Editor & Writer",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/technical-editor-writer/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.campaign-copywriter",
+    "title": "Campaign Copywriter",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/campaign-copywriter/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.art-director",
+    "title": "Art Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/art-director/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.developmental-editor",
+    "title": "Developmental Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/developmental-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.copy-chief",
+    "title": "Copy Chief",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/copy-chief/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.standards-evidence-editor",
+    "title": "Standards & Evidence Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/standards-evidence-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.franchise-adaptation-editor",
+    "title": "Franchise & Adaptation Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/franchise-adaptation-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.audience-development-director",
+    "title": "Audience Development Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/audience-development-director/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.production-editor",
+    "title": "Production Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/production-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.publishing-operations-director",
+    "title": "Publishing Operations Director",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/publishing-operations-director/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.newsletter-editor",
+    "title": "Newsletter Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/newsletter-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.social-community-editor",
+    "title": "Social & Community Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/social-community-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.case-study-editor",
+    "title": "Case Study Editor",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/case-study-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "publishing-house.video-audio-producer",
+    "title": "Video & Audio Producer",
+    "kind": "agent",
+    "category": "publishing-house",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "publishing-house/video-audio-producer/AGENT.md"
+    }
+  },
+  {
+    "id": "videoops.producer",
+    "title": "VideoOps Producer",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "videoops/producer/AGENT.md"
+    }
+  },
+  {
+    "id": "videoops.creative-director",
+    "title": "Video Creative Director",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "videoops/creative-director/AGENT.md"
+    }
+  },
+  {
+    "id": "videoops.asset-scout",
+    "title": "Video Asset Scout",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "videoops/asset-scout/AGENT.md"
+    }
+  },
+  {
+    "id": "videoops.media-generator",
+    "title": "Video Media Generator",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "videoops/media-generator/AGENT.md"
+    }
+  },
+  {
+    "id": "videoops.hyperframes-editor",
+    "title": "Video HyperFrames Editor",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "videoops/hyperframes-editor/AGENT.md"
+    }
+  },
+  {
+    "id": "videoops.video-critic",
+    "title": "Video Critic",
+    "kind": "agent",
+    "category": "videoops",
+    "owner": "kujo-agents",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-agents",
+      "commit": "b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4",
+      "path": "videoops/video-critic/AGENT.md"
+    }
+  },
+  {
+    "id": "kujo-agents-sdk-workflows",
+    "title": "kujo-agents-sdk-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-agents-sdk-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-ai-chat-workflows",
+    "title": "kujo-ai-chat-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-ai-chat-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-ai-sdk-workflows",
+    "title": "kujo-ai-sdk-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-ai-sdk-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-assetworks-workflows",
+    "title": "kujo-assetworks-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-assetworks-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-backlog-normalizer",
+    "title": "kujo-backlog-normalizer",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-backlog-normalizer/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-benchmarks-capsule-workflows",
+    "title": "kujo-benchmarks-capsule-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-benchmarks-capsule-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-bluepencil-workflows",
+    "title": "kujo-bluepencil-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-bluepencil-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-casefile-workflows",
+    "title": "kujo-casefile-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-casefile-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-changebucket-workflows",
+    "title": "kujo-changebucket-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-changebucket-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-cli-contracts",
+    "title": "kujo-cli-contracts",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-cli-contracts/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-cms-workflows",
+    "title": "kujo-cms-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-cms-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-concord-workflows",
+    "title": "kujo-concord-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-concord-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-contentgraph-workflows",
+    "title": "kujo-contentgraph-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-contentgraph-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-core-language",
+    "title": "kujo-core-language",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-core-language/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-cross-repo-dogfood-runner",
+    "title": "kujo-cross-repo-dogfood-runner",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-cross-repo-dogfood-runner/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-crud-api-workflows",
+    "title": "kujo-crud-api-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-crud-api-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-dependabot-alert-triage",
+    "title": "kujo-dependabot-alert-triage",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-dependabot-alert-triage/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-dispatch-workflows",
+    "title": "kujo-dispatch-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-dispatch-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-docgen-agent-readable",
+    "title": "kujo-docgen-agent-readable",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-docgen-agent-readable/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-docgen-public-docs-refresh",
+    "title": "kujo-docgen-public-docs-refresh",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-docgen-public-docs-refresh/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-docs-drift-auditor",
+    "title": "kujo-docs-drift-auditor",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-docs-drift-auditor/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-dossier-workflows",
+    "title": "kujo-dossier-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-dossier-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-ecosystem-launch",
+    "title": "kujo-ecosystem-launch",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-ecosystem-launch/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-enterprise-automation",
+    "title": "kujo-enterprise-automation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-enterprise-automation/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-eval-workflows",
+    "title": "kujo-eval-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-eval-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-fence-workflows",
+    "title": "kujo-fence-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-fence-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-galleypack-workflows",
+    "title": "kujo-galleypack-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-galleypack-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-hardening",
+    "title": "kujo-hardening",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-hardening/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-howl-workflows",
+    "title": "kujo-howl-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-howl-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-kennel-workflows",
+    "title": "kujo-kennel-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-kennel-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-language-implementation",
+    "title": "kujo-language-implementation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-language-implementation/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-lens-workflows",
+    "title": "kujo-lens-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-lens-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-loop-engineering-workflows",
+    "title": "kujo-loop-engineering-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-loop-engineering-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-maintainer-review",
+    "title": "kujo-maintainer-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-maintainer-review/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-mcp-workflows",
+    "title": "kujo-mcp-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-mcp-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-muzzle-workflows",
+    "title": "kujo-muzzle-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-muzzle-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-packwrite-workflows",
+    "title": "kujo-packwrite-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-packwrite-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-patchbrief-workflows",
+    "title": "kujo-patchbrief-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-patchbrief-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-presswire-workflows",
+    "title": "kujo-presswire-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-presswire-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-publishing-house-workflows",
+    "title": "kujo-publishing-house-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-publishing-house-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-rag-workflows",
+    "title": "kujo-rag-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-rag-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-readersignal-workflows",
+    "title": "kujo-readersignal-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-readersignal-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-readiness-auditor",
+    "title": "kujo-readiness-auditor",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-readiness-auditor/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-redact-workflows",
+    "title": "kujo-redact-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-redact-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-relay-workflows",
+    "title": "kujo-relay-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-relay-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-release-gate-runner",
+    "title": "kujo-release-gate-runner",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-release-gate-runner/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-release-video",
+    "title": "kujo-release-video",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-release-video/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-runledger-workflows",
+    "title": "kujo-runledger-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-runledger-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-runtime-parity",
+    "title": "kujo-runtime-parity",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-runtime-parity/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-scent-workflows",
+    "title": "kujo-scent-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-scent-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-scout-workflows",
+    "title": "kujo-scout-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-scout-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-searchbridge-workflows",
+    "title": "kujo-searchbridge-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-searchbridge-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-security-hardening",
+    "title": "kujo-security-hardening",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-security-hardening/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-shipcheck-workflows",
+    "title": "kujo-shipcheck-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-shipcheck-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-site-kit-workflows",
+    "title": "kujo-site-kit-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-site-kit-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-sitekit-workflows",
+    "title": "kujo-sitekit-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-sitekit-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-siteprobe-workflows",
+    "title": "kujo-siteprobe-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-siteprobe-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-skill-auditor",
+    "title": "kujo-skill-auditor",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-skill-auditor/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-spec-workflows",
+    "title": "kujo-spec-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-spec-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-ssg-workflows",
+    "title": "kujo-ssg-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-ssg-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-standard-library",
+    "title": "kujo-standard-library",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-standard-library/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-storydesk-workflows",
+    "title": "kujo-storydesk-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-storydesk-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-testing-release-gates",
+    "title": "kujo-testing-release-gates",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-testing-release-gates/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-tool-building",
+    "title": "kujo-tool-building",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-tool-building/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-tribunal-workflows",
+    "title": "kujo-tribunal-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-tribunal-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-versionseal-workflows",
+    "title": "kujo-versionseal-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-versionseal-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-video-styles",
+    "title": "kujo-video-styles",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-video-styles/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-videoops-workflows",
+    "title": "kujo-videoops-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-videoops-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-watchdog-workflows",
+    "title": "kujo-watchdog-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-watchdog-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-way-development",
+    "title": "kujo-way-development",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-way-development/SKILL.md"
+    }
+  },
+  {
+    "id": "kujo-workcell-workflows",
+    "title": "kujo-workcell-workflows",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/kujo-workcell-workflows/SKILL.md"
+    }
+  },
+  {
+    "id": "publishing-house-profile-setup",
+    "title": "publishing-house-profile-setup",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/publishing-house-profile-setup/SKILL.md"
+    }
+  },
+  {
+    "id": "publishing-house-quality-calibration",
+    "title": "publishing-house-quality-calibration",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/publishing-house-quality-calibration/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-actionable-fix-writing",
+    "title": "videoops-actionable-fix-writing",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-actionable-fix-writing/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-approval-decision",
+    "title": "videoops-approval-decision",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-approval-decision/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-asset-manifest-maintenance",
+    "title": "videoops-asset-manifest-maintenance",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-asset-manifest-maintenance/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-asset-requirement-specification",
+    "title": "videoops-asset-requirement-specification",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-asset-requirement-specification/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-asset-rights-triage",
+    "title": "videoops-asset-rights-triage",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-asset-rights-triage/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-audio-sync",
+    "title": "videoops-audio-sync",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-audio-sync/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-audio-visual-review",
+    "title": "videoops-audio-visual-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-audio-visual-review/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-brand-style-translation",
+    "title": "videoops-brand-style-translation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-brand-style-translation/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-first-party-asset-discovery",
+    "title": "videoops-first-party-asset-discovery",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-first-party-asset-discovery/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-fix-list-application",
+    "title": "videoops-fix-list-application",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-fix-list-application/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-generated-asset-manifesting",
+    "title": "videoops-generated-asset-manifesting",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-generated-asset-manifesting/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-generated-motion-production",
+    "title": "videoops-generated-motion-production",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-generated-motion-production/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-generated-still-production",
+    "title": "videoops-generated-still-production",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-generated-still-production/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-generation-handoff",
+    "title": "videoops-generation-handoff",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-generation-handoff/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-generation-variant-selection",
+    "title": "videoops-generation-variant-selection",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-generation-variant-selection/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-hyperframes-project-bootstrap",
+    "title": "videoops-hyperframes-project-bootstrap",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-hyperframes-project-bootstrap/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-kinetic-typography",
+    "title": "videoops-kinetic-typography",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-kinetic-typography/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-lens-product-capture",
+    "title": "videoops-lens-product-capture",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-lens-product-capture/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-licensed-media-research",
+    "title": "videoops-licensed-media-research",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-licensed-media-research/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-media-compositing",
+    "title": "videoops-media-compositing",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-media-compositing/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-media-normalization",
+    "title": "videoops-media-normalization",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-media-normalization/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-media-provider-execution",
+    "title": "videoops-media-provider-execution",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-media-provider-execution/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-motion-quality-review",
+    "title": "videoops-motion-quality-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-motion-quality-review/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-pacing-analysis",
+    "title": "videoops-pacing-analysis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-pacing-analysis/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-platform-duration-planning",
+    "title": "videoops-platform-duration-planning",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-platform-duration-planning/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-render-validation",
+    "title": "videoops-render-validation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-render-validation/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-shader-and-transition-selection",
+    "title": "videoops-shader-and-transition-selection",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-shader-and-transition-selection/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-shot-context-generation",
+    "title": "videoops-shot-context-generation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-shot-context-generation/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-shot-list-to-timeline",
+    "title": "videoops-shot-list-to-timeline",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-shot-list-to-timeline/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-shot-planning",
+    "title": "videoops-shot-planning",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-shot-planning/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-technical-render-review",
+    "title": "videoops-technical-render-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-technical-render-review/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-transcript-and-onscreen-copy",
+    "title": "videoops-transcript-and-onscreen-copy",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-transcript-and-onscreen-copy/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-video-brief-synthesis",
+    "title": "videoops-video-brief-synthesis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-video-brief-synthesis/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-video-spec-comparison",
+    "title": "videoops-video-spec-comparison",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-video-spec-comparison/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-visual-hierarchy-review",
+    "title": "videoops-visual-hierarchy-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-visual-hierarchy-review/SKILL.md"
+    }
+  },
+  {
+    "id": "videoops-visual-reference-decomposition",
+    "title": "videoops-visual-reference-decomposition",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/videoops-visual-reference-decomposition/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-accessibility-review",
+    "title": "webops-accessibility-review",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-accessibility-review/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-ai-search-visibility",
+    "title": "webops-ai-search-visibility",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-ai-search-visibility/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-analytics-analysis",
+    "title": "webops-analytics-analysis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-analytics-analysis/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-backlink-and-mention-analysis",
+    "title": "webops-backlink-and-mention-analysis",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-backlink-and-mention-analysis/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-cannibalization",
+    "title": "webops-cannibalization",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-cannibalization/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-capability-preflight",
+    "title": "webops-capability-preflight",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-capability-preflight/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-competitor-intelligence",
+    "title": "webops-competitor-intelligence",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-competitor-intelligence/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-content-accuracy",
+    "title": "webops-content-accuracy",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-content-accuracy/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-content-decay",
+    "title": "webops-content-decay",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-content-decay/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-content-gap",
+    "title": "webops-content-gap",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-content-gap/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-content-portfolio",
+    "title": "webops-content-portfolio",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-content-portfolio/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-content-pruning",
+    "title": "webops-content-pruning",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-content-pruning/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-distribution",
+    "title": "webops-distribution",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-distribution/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-indexation",
+    "title": "webops-indexation",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-indexation/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-information-architecture",
+    "title": "webops-information-architecture",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-information-architecture/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-internal-linking",
+    "title": "webops-internal-linking",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-internal-linking/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-keyword-opportunity",
+    "title": "webops-keyword-opportunity",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-keyword-opportunity/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-link-health",
+    "title": "webops-link-health",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-link-health/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-longitudinal-findings",
+    "title": "webops-longitudinal-findings",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-longitudinal-findings/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-reporting",
+    "title": "webops-reporting",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-reporting/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-schema-and-metadata",
+    "title": "webops-schema-and-metadata",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-schema-and-metadata/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-search-performance",
+    "title": "webops-search-performance",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-search-performance/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-search-standards-watch",
+    "title": "webops-search-standards-watch",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-search-standards-watch/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-search-submission",
+    "title": "webops-search-submission",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-search-submission/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-site-profile",
+    "title": "webops-site-profile",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-site-profile/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-technical-seo",
+    "title": "webops-technical-seo",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-technical-seo/SKILL.md"
+    }
+  },
+  {
+    "id": "webops-web-performance",
+    "title": "webops-web-performance",
+    "kind": "skill",
+    "category": "skill",
+    "owner": "kujo-skills",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-projection",
+    "status": "Supported but not yet verified",
+    "source": {
+      "repository": "kujo-skills",
+      "commit": "15f7f17a326f11d77cfa4dbb4da617c3bbb20d63",
+      "path": "skills/webops-web-performance/SKILL.md"
+    }
+  },
+  {
+    "id": "loop-engineering",
+    "title": "loop-engineering",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "loop-engineering/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-adaptation",
+    "title": "publishing-house-adaptation",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-adaptation/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-approval-publication",
+    "title": "publishing-house-approval-publication",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-approval-publication/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-asset-production",
+    "title": "publishing-house-asset-production",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-asset-production/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-commissioning",
+    "title": "publishing-house-commissioning",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-commissioning/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-daily-desk",
+    "title": "publishing-house-daily-desk",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-daily-desk/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-editorial-review",
+    "title": "publishing-house-editorial-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-editorial-review/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-evidence-dossier",
+    "title": "publishing-house-evidence-dossier",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-evidence-dossier/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-format-production",
+    "title": "publishing-house-format-production",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-format-production/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-governance",
+    "title": "publishing-house-governance",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-governance/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-post-publication",
+    "title": "publishing-house-post-publication",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-post-publication/README.md"
+    }
+  },
+  {
+    "id": "publishing-house-primary-piece",
+    "title": "publishing-house-primary-piece",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "publishing-house-primary-piece/README.md"
+    }
+  },
+  {
+    "id": "videoops-asset-resolution",
+    "title": "videoops-asset-resolution",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "videoops-asset-resolution/README.md"
+    }
+  },
+  {
+    "id": "videoops-creative-planning",
+    "title": "videoops-creative-planning",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "videoops-creative-planning/README.md"
+    }
+  },
+  {
+    "id": "videoops-hyperframes-edit",
+    "title": "videoops-hyperframes-edit",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "videoops-hyperframes-edit/README.md"
+    }
+  },
+  {
+    "id": "videoops-media-generation",
+    "title": "videoops-media-generation",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "videoops-media-generation/README.md"
+    }
+  },
+  {
+    "id": "videoops-production",
+    "title": "videoops-production",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "videoops-production/README.md"
+    }
+  },
+  {
+    "id": "videoops-quality-review",
+    "title": "videoops-quality-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "videoops-quality-review/README.md"
+    }
+  },
+  {
+    "id": "webops-ai-visibility-benchmark",
+    "title": "webops-ai-visibility-benchmark",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-ai-visibility-benchmark/README.md"
+    }
+  },
+  {
+    "id": "webops-content-refresh",
+    "title": "webops-content-refresh",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-content-refresh/README.md"
+    }
+  },
+  {
+    "id": "webops-finding-to-fix",
+    "title": "webops-finding-to-fix",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-finding-to-fix/README.md"
+    }
+  },
+  {
+    "id": "webops-monthly-seo-review",
+    "title": "webops-monthly-seo-review",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-monthly-seo-review/README.md"
+    }
+  },
+  {
+    "id": "webops-post-publish",
+    "title": "webops-post-publish",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-post-publish/README.md"
+    }
+  },
+  {
+    "id": "webops-quarterly-content-portfolio",
+    "title": "webops-quarterly-content-portfolio",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-quarterly-content-portfolio/README.md"
+    }
+  },
+  {
+    "id": "webops-site-bootstrap",
+    "title": "webops-site-bootstrap",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-site-bootstrap/README.md"
+    }
+  },
+  {
+    "id": "webops-weekly-content-intelligence",
+    "title": "webops-weekly-content-intelligence",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-weekly-content-intelligence/README.md"
+    }
+  },
+  {
+    "id": "webops-weekly-search-intelligence",
+    "title": "webops-weekly-search-intelligence",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-weekly-search-intelligence/README.md"
+    }
+  },
+  {
+    "id": "webops-weekly-site-health",
+    "title": "webops-weekly-site-health",
+    "kind": "workflow",
+    "category": "workflow",
+    "owner": "kujo-workflows",
+    "profiles": [
+      "full",
+      "custom"
+    ],
+    "execution": "canonical-workflow",
+    "status": "Supported with external configuration",
+    "source": {
+      "repository": "kujo-workflows",
+      "commit": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "path": "webops-weekly-site-health/README.md"
+    }
+  }
+]

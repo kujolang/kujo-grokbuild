@@ -1,0 +1,262 @@
+"""Snapshot committed upstream contracts. Read Git objects, never checkout contents."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+REPOS = """
+kujo-hermes kujo-cmd kujo-command command-code-pr-1053 kujo-opencode kujo-pi paperclip
+slack-agent-templates-release kujo ability ability-gateway mcp kujolang-mcp kennel
+kennel-registry kujo-skills kujo-agents agents.kujolang.ai agents-sdk ai-sdk kujo-workflows
+scout scent patchbrief changebucket fence spec eval shipcheck runledger watchdog workcell
+dispatch muzzle casefile concord redact versionseal packwrite tribunal dossier howl lens
+rag leash agent-black-box software-factory webops-factory videoops-factory
+publishing-house-factory product-launch-factory hardening kujo-foreman relay site-kit
+""".split()
+
+FACTORIES = [
+    "software-factory", "webops-factory", "videoops-factory",
+    "publishing-house-factory", "product-launch-factory",
+]
+
+LOCAL_PACK = {
+    "kujo.patchbrief.changes.summarize": "patchbrief",
+    "kujo.changebucket.changes.measure": "changebucket",
+    "kujo.shipcheck.repository.scan": "shipcheck",
+}
+
+MODES = ["essentials", "review", "build", "ship", "full", "custom"]
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.PIPE)
+
+
+def data(repo, pin, path):
+    return json.loads(git(repo, "show", f"{pin}:{path}"))
+
+
+def write(path, value):
+    (HERE / path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+
+
+def file_index(repo, pin):
+    return git(repo, "ls-tree", "-r", "--name-only", "-z", pin).decode().rstrip("\0").split("\0")
+
+
+def refs(repo, path, pin):
+    return {"repository": repo, "commit": pin, "path": path}
+
+
+def discover_definitions(obj):
+    if isinstance(obj, dict):
+        if obj.get("schema") == "kujo.ability/v1" and isinstance(obj.get("id"), str) and "input_schema" in obj:
+            yield obj
+        else:
+            for value in obj.values():
+                yield from discover_definitions(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            yield from discover_definitions(value)
+
+
+def profiles_for(catalog):
+    by_id = {entry["id"].split(".")[-1]: entry for entry in catalog}
+    result = {}
+
+    def collect(pid):
+        entry = by_id[pid]
+        return set(entry.get("ability_ids", [])) | set().union(
+            *(collect(parent.split(".")[-1]) for parent in entry.get("extends", []))
+        )
+
+    for pid in by_id:
+        result[pid] = collect(pid)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ecosystem", type=Path)
+    parser.add_argument("--refresh", action="store_true", help="Adopt current committed source revisions")
+    args = parser.parse_args()
+    previous = {} if args.refresh else {r["repository"]: r for r in json.loads((HERE / "manifests/ecosystem.json").read_text())}
+    snapshots, inventories = {}, {}
+    for name in REPOS:
+        repo = args.ecosystem / name
+        try:
+            top = Path(git(repo, "rev-parse", "--show-toplevel").decode().strip())
+            if top.resolve() != repo.resolve():
+                raise ValueError("Inherited repository")
+            locked = previous.get(name)
+            pin = git(repo, "rev-parse", "HEAD").decode().strip() if args.refresh else locked["commit"]
+            if not pin:
+                snapshots[name] = locked
+                continue
+            paths = file_index(repo, pin)
+            inventories[name] = paths
+            status = git(repo, "status", "--porcelain=v1", "--untracked-files=normal").decode().splitlines()
+            snapshots[name] = locked or {
+                "repository": name, "commit": pin,
+                "branch": git(repo, "rev-parse", "--abbrev-ref", "HEAD").decode().strip(),
+                "nearest_tag": git(repo, "describe", "--tags", "--always", pin).decode().strip(),
+                "dirty_entries": len(status),
+                "tracked_paths": len(paths),
+                "source_paths": sum(p.endswith((".kujo", ".mjs", ".ts", ".py", ".rs")) for p in paths),
+                "test_paths": sum(p.startswith(("tests/", "test/")) for p in paths),
+                "contract_paths": sum(bool(re.search(r"manifest|schema|ability|kennel|install|registry|SECURITY", p, re.I)) for p in paths),
+            }
+        except (subprocess.CalledProcessError, ValueError):
+            if not args.refresh and previous[name]["commit"]:
+                raise
+            snapshots[name] = {"repository": name, "commit": None}
+
+    def read(repo, path):
+        return data(args.ecosystem / repo, snapshots[repo]["commit"], path)
+
+    abilities, variants, profile_sets = {}, {}, {}
+    for catalog in ("kujo-hermes", "kujo-cmd", "kujo-opencode"):
+        profile_sets[catalog] = profiles_for(read(catalog, "catalog/profiles.json"))
+        for path in inventories[catalog]:
+            if not re.fullmatch(r"catalog/(?:[a-z]+-)?abilities\.json", path):
+                continue
+            for row in read(catalog, path):
+                definition = row["definition"]
+                ability = definition["id"]
+                if ability not in abilities:
+                    abilities[ability] = (definition, row.get("source"), catalog)
+                variants.setdefault(ability, []).append({
+                    **refs(catalog, path, snapshots[catalog]["commit"]),
+                    "definition": definition,
+                    "binding": row.get("operation", row.get("adapter")),
+                    "dependency": row.get("source"),
+                })
+
+    for repo, files in inventories.items():
+        if repo in profile_sets:
+            continue
+        for path in files:
+            if not path.endswith(".json") or not path.startswith(("packs/", "catalog/", "abilities/")):
+                continue
+            if re.search(r"/(tests?|fixtures?|examples?)/", path):
+                continue
+            try:
+                definitions = list(discover_definitions(read(repo, path)))
+            except (UnicodeError, ValueError):
+                continue
+            for definition in definitions:
+                ability = definition["id"]
+                abilities.setdefault(ability, (definition, repo, repo))
+                variants.setdefault(ability, []).append({
+                    **refs(repo, path, snapshots[repo]["commit"]), "definition": definition,
+                })
+
+    pi_source = git(args.ecosystem / "kujo-pi", "show", f'{snapshots["kujo-pi"]["commit"]}:src/capabilities.mjs').decode()
+    pi = re.findall(r'tool: "(kujo_[a-z_]+)", label: "([^"]+)", pack: "([^"]+)", defaultActive: (?:true|false), approval: (true|false), sideEffect: "([^"]+)"', pi_source)
+    special = {"kujo_ability_list": "kujo.ability.catalog.list", "kujo_ability_call": None,
+               "kujo_status": "kujo.runtime.version.inspect", "kujo_check": "kujo.runtime.source.check",
+               "kujo_doctor": None, "kujo_scout": "kujo.scout.repository.inspect",
+               "kujo_scent": "kujo.scent.context.pack", "kujo_review_changes": "kujo.patchbrief.changes.summarize",
+               "kujo_changebucket": "kujo.changebucket.changes.measure", "kujo_shipcheck": "kujo.shipcheck.repository.scan",
+               "kujo_runledger": "kujo.runledger.runs.start", "kujo_dispatch_run": "kujo.dispatch.workflow.run",
+               "kujo_mcp_make": "kujo.hermes.mcp.make.execute", "kujo_rag_query": "kujo.rag.knowledge.query",
+               "kujo_watchdog": "kujo.watchdog.service.health"}
+    entries, index = [], []
+    for identifier, (definition, dependency, source) in sorted(abilities.items()):
+        catalog_surface = identifier in {"kujo.ability.catalog.list", "kujo.ability.receipts.list"}
+        surface = "gateway" if catalog_surface else "repository_review" if identifier in LOCAL_PACK else "inventory"
+        profiles = set()
+        for catalog, selections in profile_sets.items():
+            if any(v["repository"] == catalog for v in variants[identifier]):
+                profiles.update(pid for pid, ids in selections.items() if identifier in ids)
+        profiles.update(["full", "custom"])
+        if surface == "gateway" or identifier in LOCAL_PACK and definition["id"] != "kujo.shipcheck.repository.scan":
+            profiles.update(["essentials", "review", "build", "ship"])
+        if identifier == "kujo.shipcheck.repository.scan":
+            profiles.update(["ship"])
+        if "review" in profiles:
+            profiles.add("build")
+        row = {
+            "id": identifier, "kind": "ability", "title": definition.get("title", identifier),
+            "category": identifier.split(".")[1], "owner": dependency or (source if not catalog_surface else "ability"),
+            "profiles": [mode for mode in MODES if mode in profiles],
+            "execution": surface,
+            "status": "Supported but not yet verified" if surface != "inventory" else "Blocked by a canonical dependency",
+            "dependency": dependency, "hermes_baseline": any(v["repository"] == "kujo-hermes" for v in variants[identifier]),
+        }
+        index.append(row)
+        entries.append({
+            **row, "version": definition["version"],
+            "input_schema": definition["input_schema"], "output_schema": definition["output_schema"],
+            "effects": definition["effects"],
+            "permissions": ["operator-selected local repository", "Cursor MCP approval"] if surface == "repository_review" else [],
+            "approval": "canonical effectful execution unavailable" if any(e["kind"] != "read" for e in definition["effects"]) else "Cursor host permission and local policy apply to executable calls",
+            "platforms": ["macOS", "Linux"] if surface != "inventory" else [],
+            "cursor_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface == "repository_review" else "catalog",
+            "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface == "repository_review" else
+                "Host source contracts differ in binding and schema. No local dispatch binding admitted." if surface == "inventory" else
+                "Gateway operation, standalone canonical Ability invocation unavailable.",
+            "dependencies": [dependency] if dependency else [],
+            "test_evidence": [],
+            "receipt_references": [],
+            "source_variants": variants[identifier],
+        })
+
+    for tool, title, pack, approval, effect in pi:
+        index.append({"id": "pi:" + tool, "title": title, "kind": "host-capability", "category": pack,
+                      "owner": "kujo-pi", "profiles": ["full", "custom"], "execution": "inventory",
+                      "status": "Unsupported by the host", "canonical_equivalent": special.get(tool),
+                      "approval": approval == "true", "declared_effect": effect,
+                      "source": refs("kujo-pi", "src/capabilities.mjs", snapshots["kujo-pi"]["commit"])})
+
+    for factory in FACTORIES:
+        source = read(factory, "package.json")
+        index.append({
+            "id": factory, "kind": "factory", "title": factory.replace("-", " ").title(), "category": "factory",
+            "owner": factory, "profiles": ["full", "custom"], "execution": "canonical-setup",
+            "status": "Supported with external configuration", "dependency": source["name"],
+            "package_version": source["version"], "bin": source.get("bin"), "engines": source.get("engines"),
+            "setup": source.get("scripts", {}).get("setup"),
+            "source": refs(factory, "package.json", snapshots[factory]["commit"]),
+            "manual_url": "https://github.com/kujolang/" + factory,
+        })
+
+    for agent in read("kujo-agents", "agent-registry.json")["agents"]:
+        index.append({"id": agent["id"], "title": agent["name"], "kind": "agent", "category": agent["package"],
+                      "owner": "kujo-agents", "profiles": ["full", "custom"], "execution": "canonical-projection",
+                      "status": "Supported but not yet verified",
+                      "source": refs("kujo-agents", agent["path"] + "/AGENT.md", snapshots["kujo-agents"]["commit"])})
+
+    for path in inventories["kujo-skills"]:
+        if re.fullmatch(r"skills/[^/]+/SKILL.md", path):
+            skill = path.split("/")[1]
+            index.append({"id": skill, "title": skill, "kind": "skill", "category": "skill", "owner": "kujo-skills",
+                          "profiles": ["full", "custom"], "execution": "canonical-projection",
+                          "status": "Supported but not yet verified",
+                          "source": refs("kujo-skills", path, snapshots["kujo-skills"]["commit"])})
+
+    workflow_dirs = {p.split("/")[0] for p in inventories["kujo-workflows"] if "/" in p and
+                     re.search(r"/(?:workflow\.json|manifest\.json|workflow\.ya?ml|kujo\.toml|workflow\.kujo)$", p)}
+    workflow_dirs.update(["loop-engineering"])
+    for workflow in sorted(workflow_dirs):
+        path = workflow + "/README.md"
+        if path in inventories["kujo-workflows"]:
+            index.append({"id": workflow, "title": workflow, "kind": "workflow", "category": "workflow",
+                          "owner": "kujo-workflows", "profiles": ["full", "custom"], "execution": "canonical-workflow",
+                          "status": "Supported with external configuration",
+                          "source": refs("kujo-workflows", path, snapshots["kujo-workflows"]["commit"])})
+
+    counts = Counter(entry["kind"] for entry in index)
+    write("manifests/ecosystem.json", list(snapshots.values()))
+    write("manifests/catalog.json", index)
+    write("manifests/parity.json", {"schema": "kujo.cursor.parity/v1", "counts": dict(counts),
+                                  "hermes_reference": sum(r["hermes_baseline"] for r in entries), "abilities": entries})
+    print(dict(counts))
+
+
+if __name__ == "__main__":
+    main()
