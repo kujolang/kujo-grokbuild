@@ -14,3 +14,5 @@
 After an interrupted fallback config edit, review the .kujo-cursor-config-lock directory before removing it. Temporary installer stages have unique names and are ignored by future setups.
 
 If Status reports `workspace_rebind_required`, confirm the checkout you intend to use and rerun setup for that path. This can follow an update from a path-only binding, a new checkout at a reused path, or a replacement Git metadata directory.
+
+If Doctor marks a source bundle `modified`, run the operator setup plan. It names the affected cache directory. Move that private directory aside and rerun setup to fetch the pinned copy. Existing workspace configuration and receipts are stored separately.

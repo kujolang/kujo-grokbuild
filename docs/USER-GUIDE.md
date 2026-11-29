@@ -14,3 +14,5 @@ The local gateway sends six schemas at initialize time. Use `kujo_discover({ "ki
 | /kujo-profiles, /kujo-settings | View selection and get operator setup commands |
 
 Visibility is catalog metadata. The active profile, operator workspace binding, dependency readiness and local policy together determine whether a binding is ready. Successful execution and successful verification are separate outcomes.
+
+Discovery uses a quick dependency presence check. Status, Doctor, and local execution verify the installed sources against their pins. If a cache changes between discovery and execution, the gateway reports an integrity error before dispatch.

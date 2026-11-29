@@ -13,3 +13,10 @@
 - Export original canonical receipt bytes with local integrity checks.
 - Bound MCP output on the wire and reject overlapping request IDs.
 - Use a smaller discovery index and provide an executable production status check.
+
+### Second hardening pass
+
+- Verify cached source trees against archive-derived pins before local execution.
+- Preserve receipt pagination around malformed entries and record checkout identity in new envelopes.
+- Close pending MCP admissions when the transport disconnects.
+- Reconcile existing CLI registrations after Node upgrades and reject incomplete release-gate manifests.
