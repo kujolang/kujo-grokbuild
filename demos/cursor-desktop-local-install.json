@@ -1,0 +1,42 @@
+{
+  "schema": "kujo.cursor.desktop-local-install/v1",
+  "date": "2026-11-29",
+  "plugin_commit": "d97fa4941dbd1f3ca516c91d9693139b8d0b36ab",
+  "platform": "macOS",
+  "architecture": "x64",
+  "cursor_version": "3.32.10",
+  "workspace": "disposable local Git fixture",
+  "native_desktop": {
+    "server_identifier": "plugin-kujo-cursor-kujo",
+    "registration_observed": true,
+    "connection_verified": false,
+    "error": "MCP IPC timeout: mcp.runCommand.mcp.createClient exceeded 10000ms",
+    "attempts_observed": 2,
+    "signed_in_execution_verified": false
+  },
+  "independent_stdio_probe": {
+    "launcher": "installed plugin mcp.json command, arguments and working directory",
+    "path": "/usr/bin:/bin",
+    "client": "local contract harness with one fixture MCP root",
+    "tool_schemas": 6,
+    "ready_abilities": 3,
+    "receipts": [
+      {
+        "ability": "kujo.patchbrief.changes.summarize",
+        "receipt": "receipt-cb07015378bc272e370dd798",
+        "invocation": "1795966339938-fc480b52-6cf4-4f8d-b069-64c406338dc8"
+      },
+      {
+        "ability": "kujo.changebucket.changes.measure",
+        "receipt": "receipt-a6d775c7b1488abfd11ff117",
+        "invocation": "1795966340650-63c85797-4a86-4a47-b7c9-8db1bfc728d7"
+      },
+      {
+        "ability": "kujo.shipcheck.repository.scan",
+        "receipt": "receipt-028bd4cfec6c3ab0ec94ce6c",
+        "invocation": "1795966341245-68a3a957-777f-471a-9189-092825dcf2a4"
+      }
+    ],
+    "receipt_digest_lookup_verified": true
+  }
+}
