@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { constants, createReadStream } from 'node:fs';
+import { constants } from 'node:fs';
 import { lstat, mkdir, open, readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
@@ -22,10 +22,24 @@ export const sourceEntries = {
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
 export const sha = data => createHash('sha256').update(data).digest('hex');
 
-export async function fileDigest(file) {
-  const hash = createHash('sha256');
-  for await (const chunk of createReadStream(file)) hash.update(chunk);
-  return hash.digest('hex');
+export async function verifiedFile(file, bytes, digest, accept = () => true) {
+  const fd = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const before = await fd.stat({ bigint: true });
+    if (!before.isFile() || before.size !== BigInt(bytes) || !accept(before)) return null;
+    const hash = createHash('sha256');
+    let read = 0;
+    const stream = fd.createReadStream({ autoClose: false, start: 0, end: bytes - 1, highWaterMark: 262144 });
+    for await (const chunk of stream) {
+      read += chunk.length;
+      hash.update(chunk);
+    }
+    const after = await fd.stat({ bigint: true });
+    return read === bytes && fileIdentity(before) === fileIdentity(after) && hash.digest('hex') === digest
+      ? after : null;
+  } finally {
+    await fd.close();
+  }
 }
 
 export async function privateDirectory(path, create = false) {
@@ -128,12 +142,12 @@ export async function verifyRuntime() {
   for (const candidate of candidates) {
     try {
       const resolved = await realpath(candidate);
-      const stat = await lstat(resolved, { bigint: true });
+      const stat = await verifiedFile(resolved, pin.binary_bytes, pin.binary_sha256, isExecutable);
+      if (!stat) continue;
       const record = { path: resolved, identity: fileIdentity(stat) };
-      if (isExecutable(stat) && await fileDigest(resolved) === pin.binary_sha256 &&
-          await runtimeUnchanged(record)) return record;
+      if (await runtimeUnchanged(record)) return record;
     } catch (error) {
-      if (error.code !== 'ENOENT' && error.code !== 'EACCES') throw error;
+      if (!['ENOENT', 'EACCES', 'ELOOP'].includes(error.code)) throw error;
     }
   }
   return null;

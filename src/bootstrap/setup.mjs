@@ -1,14 +1,15 @@
 import { verifySourceTree } from '../host/source-integrity.mjs';
 import { configureCli } from './cli-config.mjs';
+import { constants } from 'node:fs';
 import { execFile } from 'node:child_process';
-import { cp, lstat, mkdir, mkdtemp, readFile, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
-  artifactDirectory, base, fileDigest, localIds, lock, modes, plugin, privateDirectory,
-  profiles, readRuntime, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifyRuntime, workspacePaths,
+  artifactDirectory, base, localIds, lock, modes, plugin, privateDirectory,
+  profiles, readRuntime, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspacePaths,
 } from '../host/platform.mjs';
 
 const run = promisify(execFile);
@@ -21,14 +22,16 @@ async function download(stage, pin) {
   const offline = process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS;
   if (offline) {
     const source = join(resolve(offline), pin.asset);
-    if (!(await lstat(source)).isFile()) throw new Error(`Missing offline artifact: ${pin.asset}`);
-    await cp(source, archive, { errorOnExist: true, force: false });
+    const stat = await lstat(source);
+    if (!stat.isFile()) throw new Error(`Missing offline artifact: ${pin.asset}`);
+    if (stat.size !== pin.bytes) throw new Error(`Dependency integrity check failed for ${pin.asset}: unexpected size.`);
+    await copyFile(source, archive, constants.COPYFILE_EXCL | constants.COPYFILE_FICLONE);
   } else {
     await run('/usr/bin/curl', ['-q', '--proto', '=https', '--proto-redir', '=https', '--fail',
       '--location', '--silent', '--show-error', '--max-time', '120', '--max-filesize', String(pin.bytes),
       '--output', archive, pin.url], { timeout: 125000, env: upstream });
   }
-  if ((await lstat(archive)).size !== pin.bytes || await fileDigest(archive) !== pin.sha256) {
+  if (!await verifiedFile(archive, pin.bytes, pin.sha256)) {
     throw new Error(`Dependency integrity check failed for ${pin.asset}.`);
   }
   return archive;
@@ -37,7 +40,7 @@ async function download(stage, pin) {
 async function matchesArtifact(root, pin, entry, runtime) {
   const path = join(root, entry);
   if (!(await lstat(path)).isFile()) return false;
-  return runtime ? await fileDigest(path) === pin.binary_sha256 : verifySourceTree(root, pin);
+  return runtime ? Boolean(await verifiedFile(path, pin.binary_bytes, pin.binary_sha256)) : verifySourceTree(root, pin);
 }
 
 async function installArtifact(pin, entry, runtime = false) {

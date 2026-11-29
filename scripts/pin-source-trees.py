@@ -9,10 +9,26 @@ manifest = Path(__file__).resolve().parents[1] / "manifests" / "dependencies.jso
 pins = json.loads(manifest.read_text())
 archives = Path(sys.argv[1])
 
-for pin in pins["sources"].values():
+def checked_archive(pin):
     path = archives / pin["asset"]
     if path.stat().st_size != pin["bytes"] or hashlib.sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
         raise SystemExit(f"Checksum mismatch for {path.name}")
+    return path
+
+
+for pin in pins["runtimes"].values():
+    path = checked_archive(pin)
+    with tarfile.open(path) as archive:
+        member = archive.getmember("kujo")
+        if not member.isfile():
+            raise SystemExit(f"Runtime member is invalid in {path.name}")
+        with archive.extractfile(member) as binary:
+            if hashlib.sha256(binary.read()).hexdigest() != pin["binary_sha256"]:
+                raise SystemExit(f"Binary checksum mismatch for {path.name}")
+        pin["binary_bytes"] = member.size
+
+for pin in pins["sources"].values():
+    path = checked_archive(pin)
     records = {}
     total = 0
     with tarfile.open(path) as archive:
