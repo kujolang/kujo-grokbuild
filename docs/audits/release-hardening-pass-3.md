@@ -47,7 +47,7 @@ Existing workspace and receipt formats, dependency pins, and MCP schemas are unc
 
 ## Verification
 
-- `KUJO_CURSOR_OFFLINE_ARTIFACTS=<pinned archives> npm test` at baseline and from the rebuilt archive.
+- `KUJO_CURSOR_OFFLINE_ARTIFACTS=<pinned archives> npm test` at baseline and from the rebuilt archive. The first extracted run hit the local disk limit when copying a runtime fixture. The fixture now requests a copy-on-write clone where supported and still modifies only its own copy.
 - `npm run format:check`, `kujo format --check scripts/release_gate.kujo`, and `git diff --check`.
 - Deterministic package rebuild, `shasum -a 256 -c SHA256SUMS`, and the official Cursor CLI probe on the extracted candidate.
 - `npm run release:check` remains nonzero as expected. Signed-in desktop execution, approvals, executable parity and remaining qualification requirements stay open.

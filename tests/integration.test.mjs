@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { constants } from 'node:fs';
 import { execFile, spawn } from 'node:child_process';
 import { chmod, copyFile, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -185,9 +186,9 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal((await mcp.call('kujo_status')).completion_gate, 'unavailable');
     assert.equal(JSON.parse((await cli('disable-workspace', '--workspace', workspace)).stdout).changed, true);
     const configDir = dirname(dirname(receiptFile));
-    const beforeRepeat = await readdir(configDir);
+    const beforeRepeat = (await readdir(configDir)).sort();
     assert.equal(JSON.parse((await cli('disable-workspace', '--workspace', workspace)).stdout).changed, false);
-    assert.deepEqual(await readdir(configDir), beforeRepeat);
+    assert.deepEqual((await readdir(configDir)).sort(), beforeRepeat);
     assert.equal((await execute(mcp, changebucket)).code, 'workspace_unbound');
     assert.ok((await readFile(receiptFile)).length > 0);
     const historical = await cli('receipt', '--workspace', workspace, '--invocation-id', evidence[0].invocation_id);
@@ -298,7 +299,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const bin = join(home, '.local', 'bin');
     await mkdir(bin, { recursive: true });
     const copy = join(bin, 'kujo');
-    await copyFile(binary, copy);
+    await copyFile(binary, copy, constants.COPYFILE_FICLONE);
     const isolated = { ...env, HOME: home, KUJO_CURSOR_STATE: join(dir, 'isolated-runtime-state') };
     const client = await mcpClient(plugin, isolated);
     try {
