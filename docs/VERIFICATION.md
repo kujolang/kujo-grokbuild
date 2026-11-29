@@ -4,4 +4,4 @@
 
 [Cursor CLI evidence](../demos/cursor-cli-evidence.json) records the installed native-plugin probe, positive direct registration and tools listing, and fallback removal on an official Cursor build. Native chat commands and approvals require interactive host verification. No model inference or account credential was used.
 
-A credential-free desktop smoke used the signed official Cursor 3.32.10 macOS x64 build and a disposable app profile, home directory, and Git workspace. The workbench opened, but MCP registration and extension-host activation were not observed in the unsigned-in session. The native editor gate remains blocked.
+A credential-free desktop smoke used the signed official Cursor 3.32.10 macOS x64 build and a disposable app profile, home directory, and Git workspace. The workbench opened, but MCP registration and extension-host activation were not observed in the unsigned-in session. The native editor gate remains blocked. [Desktop smoke evidence](../demos/cursor-desktop-smoke.json).

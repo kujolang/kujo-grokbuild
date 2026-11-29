@@ -16,3 +16,5 @@
 | Cancellation boundary | A ping completed in 0.34 ms after cancellation. This measures transport responsiveness, not termination of admitted subprocesses. |
 
 The sample does not isolate receipt generation time, Cursor host overhead or optional browser/factory components. Installation timing is machine and network dependent. Recovery evidence comes from the integration suite's invalid frame, corrupt archive, tamper, and registration removal cases.
+
+The follow-up audit measured a 44.91 ms warm discovery median and a 129.13 ms startup median on this workstation using preloaded archives. See the matched [hardening benchmark](audits/repository-hardening.md#performance) for the baseline and sample ranges.

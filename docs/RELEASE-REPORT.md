@@ -1,4 +1,6 @@
-# Kujo Cursor 0.1.0 release candidate
+# Kujo Cursor 0.1.0 initial candidate
+
+This report records the initial candidate at commit 494bb3a. See the [hardening audit](audits/repository-hardening.md) for the follow-up.
 
 The private `kujolang/kujo-cursor` repository contains a native plugin candidate, a separately verified CLI MCP registration path, and a working Kujo-powered local review gateway. **Production release is blocked.** See the [release gate](PRODUCTION-READINESS.md) for the evidence and responsibilities behind that decision.
 
