@@ -1,0 +1,14 @@
+# Troubleshooting
+
+| Symptom | Resolution |
+| --- | --- |
+| Runtime missing | Run plan and setup, then reload Cursor. Check that Node is visible to the Cursor process or use the explicit CLI fallback. |
+| Host roots unavailable | Use a host client that advertises MCP roots. The operator CLI demo can verify local execution independently. |
+| Workspace unbound | Open one trusted local Git checkout, rerun setup for that exact checkout, and recheck Status. |
+| Missing ShipCheck | Rerun setup with --ship and the intended profile. |
+| Profile disabled | Rerun setup with the desired profile or custom IDs. |
+| Dependency checksum mismatch | Verify the local archive against the pinned manifest, recover an interrupted stage and retry. |
+| Canonical Git configuration rejected | Review the reported filter/diff configuration. Use an isolated review provider for repositories that require executable conversion. |
+| A request was cancelled or disconnected | Use receipts to locate any retained result before retrying. |
+
+After an interrupted fallback config edit, review the .kujo-cursor-config-lock directory before removing it. Temporary installer stages have unique names and are ignored by future setups.

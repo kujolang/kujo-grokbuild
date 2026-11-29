@@ -19,7 +19,7 @@ const sourceEntry = {
   shipcheck: 'shipcheck.kujo',
 };
 const payload = ['.cursor-plugin', 'assets', 'bin', 'commands', 'rules', 'skills', 'manifests',
-  'src', 'specialists', 'observer', 'mcp.json', 'LICENSE', 'README.md'];
+  'src', 'specialists', 'observer', 'mcp.json', 'LICENSE', 'README.md', 'docs', 'demos', 'benchmarks'];
 
 async function download(stage, pin) {
   const archive = join(stage, pin.asset);

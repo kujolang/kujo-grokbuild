@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const fields = ['.cursor-plugin', 'assets', 'bin', 'commands', 'manifests', 'rules', 'skills',
-  'specialists', 'observer', 'src', 'mcp.json', 'LICENSE', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'docs'];
+  'specialists', 'observer', 'src', 'mcp.json', 'LICENSE', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs', 'demos', 'benchmarks', 'scripts', 'tests', 'package.json'];
 const git = (...args) => execFileSync('git', args, { cwd: project, maxBuffer: 32 * 1024 * 1024 });
 const digest = buffer => createHash('sha256').update(buffer).digest('hex');
 const commit = git('rev-parse', 'HEAD').toString().trim();

@@ -1,0 +1,18 @@
+# Performance
+
+[Raw measurements](../benchmarks/macos-x64.json) were collected on an Intel Core i7 macOS x64 development machine running Node 26.12.1 and pinned Kujo 1.10.0. The benchmark launches the actual stdio process, uses a small tracked-change fixture, and exercises pin verification and the operating-system filesystem. Run it with `node benchmarks/run.mjs`.
+
+| Metric | Recorded observations |
+| --- | --- |
+| Local startup handshake | 96–107 ms over eight new Node processes. The median is about 102 ms. This includes process startup and misses the <100 ms target. Cursor's own initialization was outside the measurement. |
+| Idle | 40.3 MiB RSS, no increase in measured CPU time over three seconds. |
+| MCP tool listing | 2,340 bytes of JSON before MCP frame overhead. Six schemas. |
+| Discovery | 193 ms on the first request with runtime hashing, then 40–45 ms across seven warm calls. |
+| PatchBrief invocation | 588–649 ms wall time over eight calls. Canonical receipt durations 462–504 ms. These measurements include process and audit work. |
+| Exact receipt lookup | 32–36 ms over eight calls. |
+| Clean HTTPS setup | 10.19 seconds, 20,479,878 pinned artifact bytes, roughly 44.9 MiB allocated after the full trial. |
+| Warm setup | 430–451 ms, zero additional downloads across five repeats. |
+| Concurrency | Three simultaneous local review operations completed in 678 ms. |
+| Cancellation boundary | A ping completed in 0.34 ms after cancellation. This measures transport responsiveness, not termination of admitted subprocesses. |
+
+The sample does not isolate receipt generation time, Cursor host overhead or optional browser/factory components. Installation timing is machine and network dependent. Recovery evidence comes from the integration suite's invalid frame, corrupt archive, tamper, and registration removal cases.

@@ -11,6 +11,7 @@ const json = async path => JSON.parse(await read(path));
 
 test('native plugin format, executable launcher and documented components', async () => {
   const manifest = await json('.cursor-plugin/plugin.json');
+  assert.equal(manifest.version, (await json('package.json')).version);
   assert.equal(manifest.name, 'kujo-cursor');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   await access(join(plugin, manifest.logo));
@@ -64,6 +65,19 @@ test('static source checks succeed', async () => {
   for (const dir of ['host', 'bootstrap']) {
     for (const name of await readdir(join(plugin, 'src', dir))) {
       execFileSync(process.execPath, ['--check', join(plugin, 'src', dir, name)]);
+    }
+  }
+});
+
+test('local documentation links resolve', async () => {
+  const pages = ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'demos/README.md',
+    ...(await readdir(join(plugin, 'docs'))).filter(name => name.endsWith('.md')).map(name => 'docs/' + name)];
+  for (const page of pages) {
+    for (const match of (await read(page)).matchAll(/\]\(([^)]+)\)/g)) {
+      const target = match[1].split('#')[0];
+      if (!target || /^(https?:|mailto:)/.test(target)) continue;
+      const parent = page.includes('/') ? page.slice(0, page.lastIndexOf('/')) : '';
+      await access(join(plugin, parent, target));
     }
   }
 });

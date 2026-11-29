@@ -1,6 +1,5 @@
 """Snapshot committed upstream contracts. Read Git objects, never checkout contents."""
 import argparse
-import hashlib
 import json
 import re
 import subprocess
@@ -27,6 +26,19 @@ LOCAL_PACK = {
     "kujo.patchbrief.changes.summarize": "patchbrief",
     "kujo.changebucket.changes.measure": "changebucket",
     "kujo.shipcheck.repository.scan": "shipcheck",
+}
+
+CURATED_AGENTS = {
+    "context-packager": ("Prepare scoped repository context and source references.", True),
+    "systems-architect": ("Plan requirements, boundaries, and acceptance criteria.", True),
+    "core-developer": ("Implement scoped changes within the user-granted write boundary.", False),
+    "code-reviewer": ("Review changes independently and report actionable findings.", True),
+    "qa-lead": ("Evaluate acceptance evidence and regression coverage.", True),
+    "visual-qa-agent": ("Inspect the rendered interface and report screenshot-backed findings.", True),
+    "integration-engineer": ("Plan and coordinate scoped canonical workflow integrations.", True),
+    "triage-agent": ("Investigate failures and preserve the evidence needed to reproduce them.", True),
+    "release-verifier": ("Review release gates and evidence for the user's release decision.", True),
+    "general-commander": ("Coordinate authorized specialists and surface approval decisions.", True),
 }
 
 MODES = ["essentials", "review", "build", "ship", "full", "custom"]
@@ -165,6 +177,8 @@ def main():
                "kujo_runledger": "kujo.runledger.runs.start", "kujo_dispatch_run": "kujo.dispatch.workflow.run",
                "kujo_mcp_make": "kujo.hermes.mcp.make.execute", "kujo_rag_query": "kujo.rag.knowledge.query",
                "kujo_watchdog": "kujo.watchdog.service.health"}
+    evidence_path = HERE / "demos/local-evidence.json"
+    recorded = json.loads(evidence_path.read_text())["evidence"] if evidence_path.exists() else []
     entries, index = [], []
     for identifier, (definition, dependency, source) in sorted(abilities.items()):
         catalog_surface = identifier in {"kujo.ability.catalog.list", "kujo.ability.receipts.list"}
@@ -180,12 +194,17 @@ def main():
             profiles.update(["ship"])
         if "review" in profiles:
             profiles.add("build")
+        receipts = [receipt for receipt in recorded if receipt["ability_id"] == identifier]
+        verified = surface == "repository_review" and any(r["status"] == "succeeded" for r in receipts)
+        status = "Supported and verified" if verified else "Supported but not yet verified"
+        if surface == "inventory":
+            status = "Supported with external configuration" if dependency == "watchdog" else "Blocked by a canonical dependency"
         row = {
             "id": identifier, "kind": "ability", "title": definition.get("title", identifier),
             "category": identifier.split(".")[1], "owner": dependency or (source if not catalog_surface else "ability"),
             "profiles": [mode for mode in MODES if mode in profiles],
             "execution": surface,
-            "status": "Supported but not yet verified" if surface != "inventory" else "Blocked by a canonical dependency",
+            "status": status,
             "dependency": dependency, "hermes_baseline": any(v["repository"] == "kujo-hermes" for v in variants[identifier]),
         }
         index.append(row)
@@ -201,8 +220,12 @@ def main():
                 "Host source contracts differ in binding and schema. No local dispatch binding admitted." if surface == "inventory" else
                 "Gateway operation, standalone canonical Ability invocation unavailable.",
             "dependencies": [dependency] if dependency else [],
-            "test_evidence": [],
-            "receipt_references": [],
+            "verification_scope": "Local MCP contract client on macOS x64" if verified else "No canonical execution evidence",
+            "test_evidence": ["tests/integration.test.mjs", "demos/local-evidence.json"] if verified else [],
+            "receipt_references": [
+                {"receipt_id": r["receipt_id"], "invocation_id": r["invocation_id"], "status": r["status"],
+                 "sha256": r["sha256"], "artifact": "demos/local-evidence.json"} for r in receipts
+            ],
             "source_variants": variants[identifier],
         })
 
@@ -225,30 +248,43 @@ def main():
             "manual_url": "https://github.com/kujolang/" + factory,
         })
 
+    projected = HERE / "specialists" / "agents"
+    projected.mkdir(parents=True, exist_ok=True)
     for agent in read("kujo-agents", "agent-registry.json")["agents"]:
+        slug = agent["id"].removeprefix("chain.")
+        native = agent["id"].startswith("chain.") and slug in CURATED_AGENTS
+        if native:
+            description, readonly = CURATED_AGENTS[slug]
+            source = agent["path"] + "/AGENT.md"
+            pin = snapshots["kujo-agents"]["commit"]
+            body = git(args.ecosystem / "kujo-agents", "show", f"{pin}:{source}").decode()
+            (projected / (slug + ".md")).write_text(
+                f"---\nname: {slug}\ndescription: {description}\nmodel: inherit\n"
+                f"readonly: {str(readonly).lower()}\n---\n\n"
+                f"Canonical source [{agent['id']}](https://github.com/kujolang/kujo-agents/blob/{pin}/{source}).\n\n"
+                "Use only tools and effects authorized by the user and by Cursor. Preserve canonical receipt IDs and report unavailable bindings.\n\n"
+                + body
+            )
         index.append({"id": agent["id"], "title": agent["name"], "kind": "agent", "category": agent["package"],
-                      "owner": "kujo-agents", "profiles": ["full", "custom"], "execution": "canonical-projection",
-                      "status": "Supported but not yet verified",
+                      "owner": "kujo-agents", "profiles": ["full", "custom"],
+                      "execution": "cursor-specialist" if native else "canonical-agent-registry",
+                      "status": "Supported but not yet verified" if native else "Supported with external configuration",
                       "source": refs("kujo-agents", agent["path"] + "/AGENT.md", snapshots["kujo-agents"]["commit"])})
 
     for path in inventories["kujo-skills"]:
         if re.fullmatch(r"skills/[^/]+/SKILL.md", path):
             skill = path.split("/")[1]
             index.append({"id": skill, "title": skill, "kind": "skill", "category": "skill", "owner": "kujo-skills",
-                          "profiles": ["full", "custom"], "execution": "canonical-projection",
-                          "status": "Supported but not yet verified",
+                          "profiles": ["full", "custom"], "execution": "canonical-skill-source",
+                          "status": "Supported with external configuration",
                           "source": refs("kujo-skills", path, snapshots["kujo-skills"]["commit"])})
 
-    workflow_dirs = {p.split("/")[0] for p in inventories["kujo-workflows"] if "/" in p and
-                     re.search(r"/(?:workflow\.json|manifest\.json|workflow\.ya?ml|kujo\.toml|workflow\.kujo)$", p)}
-    workflow_dirs.update(["loop-engineering"])
-    for workflow in sorted(workflow_dirs):
-        path = workflow + "/README.md"
-        if path in inventories["kujo-workflows"]:
-            index.append({"id": workflow, "title": workflow, "kind": "workflow", "category": "workflow",
-                          "owner": "kujo-workflows", "profiles": ["full", "custom"], "execution": "canonical-workflow",
-                          "status": "Supported with external configuration",
-                          "source": refs("kujo-workflows", path, snapshots["kujo-workflows"]["commit"])})
+    workflow_catalog = "docs/audit/workflow-catalog.json"
+    for workflow in read("kujo-workflows", workflow_catalog)["active_workflows"]:
+        index.append({"id": workflow["id"], "title": workflow["id"], "kind": "workflow", "category": "workflow",
+                      "owner": "kujo-workflows", "profiles": ["full", "custom"], "execution": "canonical-workflow",
+                      "status": "Supported with external configuration", "details": workflow,
+                      "source": refs("kujo-workflows", workflow_catalog, snapshots["kujo-workflows"]["commit"])})
 
     counts = Counter(entry["kind"] for entry in index)
     write("manifests/ecosystem.json", list(snapshots.values()))

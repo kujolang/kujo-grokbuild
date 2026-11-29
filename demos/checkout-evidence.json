@@ -1,0 +1,88 @@
+{
+  "driver": "credential-free checkout fixture with a deterministic one-line repair",
+  "gateway_host": "local MCP test client",
+  "revision": "d1e6bb9e02414015f2729905749f3be1b3775396",
+  "discover_eval": [
+    "kujo.eval.suite.run"
+  ],
+  "scout": {
+    "completed": true,
+    "artifact_groups": 1
+  },
+  "spec": {
+    "valid": true
+  },
+  "unchanged_test_sha256": "8debe07f6d4a4ccd20026d1c2d37ffc46768e330aaf89eeaac6073082320dfa5",
+  "eval": {
+    "before": {
+      "exit": 1,
+      "passed": 2,
+      "failed": 1
+    },
+    "after": {
+      "exit": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    "artifact_manifests_verified": true
+  },
+  "evidence": [
+    {
+      "ability_id": "kujo.patchbrief.changes.summarize",
+      "ability_version": "1.0.0",
+      "definition_digest": "b0db6e89f67106b1f4dc84df1c634ec6708eddcb7021b1fd44981f7fd14b3de8",
+      "duration_ms": 502,
+      "error_code": "",
+      "invocation_id": "1795962246339-fead94bc-1a92-47a9-9ba0-97d3ad77317a",
+      "metadata": {
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "changebucket.kujo": "030eea63c60449f82c9ba2680227485d318fdb6d",
+          "patchbrief.kujo": "92c5cc833730dc427b54a069e9a275bad5969ddc",
+          "shipcheck.kujo": "7eedd9e02d8730d65e06e16f4984d909d23539bc"
+        },
+        "input_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "workspace_digest": "99a588c576bb3c6d530dd1f1c838b011c81ed3c5b2cd17cc184850cdff559ee2"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "files_changed": 23,
+        "lines_added": 1,
+        "lines_removed": 1
+      },
+      "receipt_id": "receipt-af519c78fcb35a51d9a3f763",
+      "sha256": "7fbd6829be77a20d551471596022818650f3e925c6f250ff34d71f17cf74f672",
+      "status": "succeeded"
+    },
+    {
+      "ability_id": "kujo.shipcheck.repository.scan",
+      "ability_version": "1.0.0",
+      "definition_digest": "343a19e8e574ed07a7a6338631d4e53e3e0b97fda1a0da31b5cf513ddaf1490d",
+      "duration_ms": 157,
+      "error_code": "",
+      "invocation_id": "1795962247021-e2c1c9c8-53bc-4e9e-b8cb-6f45d767bd8d",
+      "metadata": {
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "changebucket.kujo": "030eea63c60449f82c9ba2680227485d318fdb6d",
+          "patchbrief.kujo": "92c5cc833730dc427b54a069e9a275bad5969ddc",
+          "shipcheck.kujo": "7eedd9e02d8730d65e06e16f4984d909d23539bc"
+        },
+        "input_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "workspace_digest": "99a588c576bb3c6d530dd1f1c838b011c81ed3c5b2cd17cc184850cdff559ee2"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "failed_errors": 3,
+        "gate_passed": 0,
+        "passed": 2,
+        "total_checks": 16
+      },
+      "receipt_id": "receipt-7d0e4c499776dfaf88433bc4",
+      "scan_gate": "failed",
+      "scope": "ShipCheck metadata scan",
+      "sha256": "a6ed6fbcbd63fe34faf9a42ed1ae0d2e473c0dd63394b36f91db666f44164577",
+      "status": "succeeded"
+    }
+  ]
+}
