@@ -1,3 +1,43 @@
+func verify_review_pack(evidence) {
+    assert(type(evidence["evidence"]) == "array", "Expected canonical execution summaries")
+    sources := parse_json(read_file_beneath(".", "manifests/dependencies.json", 65536))["sources"]
+    products := {
+        "kujo.patchbrief.changes.summarize": "patchbrief",
+        "kujo.changebucket.changes.measure": "changebucket",
+        "kujo.shipcheck.repository.scan": "shipcheck"
+    }
+    verified := {}
+    for row in evidence["evidence"] {
+        id := row["ability_id"]
+        if row["status"] != "succeeded"||has_key(products, id) == 0 {continue}
+        product := products[id]
+        revisions := row["metadata"]["dependency_revisions"]
+        assert(revisions["ability"] == sources["ability"]["revision"]&&
+        revisions[product + ".kujo"] == sources[product]["revision"], "Canonical evidence does not match dependency pins for " + id)
+        assert(row["policy"] == "allow"&&regex_match(row["sha256"], "^[0-9a-f]{64}$")&&
+        regex_match(row["invocation_id"], "^[0-9]+-[0-9a-f-]{36}$")&&
+        regex_match(row["receipt_id"], "^receipt-[0-9a-f]+$"), "Invalid receipt summary for " + id)
+        if product == "shipcheck" {
+            assert(row["scan_gate"] == "failed"||row["scan_gate"] == "passed", "Missing ShipCheck product verdict")
+        }
+        verified[id] = true
+    }
+    assert(len(verified) == len(products), "Canonical evidence is missing successful local executions")
+}
+
+func verify_cli(evidence) {
+    assert(evidence["credential_free"] == true&&type(evidence["version"]) == "string"&&len(evidence["version"]) > 0,
+    "Expected a versioned credential-free Cursor CLI probe")
+    assert(evidence["explicit_cli_registration_probe"] == "kujo-local: ready"&&type(evidence["after_unregister"]) == "string"&&
+    len(evidence["after_unregister"]) > 0&&contains(evidence["after_unregister"], "kujo-local:") == 0,
+    "Expected registration readiness and removal evidence")
+    lines := split(evidence["tool_inventory"], "\n")
+    assert(len(lines) == 7&&lines[0] == "Tools for kujo-local (6):", "Expected six Kujo tools in the CLI inventory")
+    for name in ["discover", "doctor", "execute", "inspect", "receipts", "status"] {
+        assert(regex_match(evidence["tool_inventory"], "(?m)^- kujo_" + name + " \\("), "Missing Cursor CLI tool " + name)
+    }
+}
+
 manifest := parse_json(read_file_beneath(".", "manifests/release-gates.json", 65536))
 assert(manifest["schema"] == "kujo.cursor.release-gates/v1", "Unrecognized release gate schema")
 gates := manifest["gates"]
@@ -10,7 +50,6 @@ for gate in gates {
     status := gate["status"]
     assert(type(id) == "string"&&len(id) > 0&&has_key(seen, id) == 0, "Invalid or duplicate release gate ID")
     assert(status == "passed"||status == "blocked", "Invalid release gate status")
-    assert(len(read_file_beneath(".", gate["evidence"], 2097152)) > 0, "Missing release gate evidence")
     seen[id] = true
     if status == "blocked" {blocked = push(blocked, id)}
 }
@@ -22,6 +61,13 @@ required := [
 ]
 for id in required {
     assert(has_key(seen, id) == 1, "Missing required release gate " + id)
+}
+for gate in gates {
+    evidence := read_file_beneath(".", gate["evidence"], 2097152)
+    assert(len(evidence) > 0, "Missing release gate evidence")
+    if gate["status"] != "passed" {continue}
+    if gate["id"] == "local-canonical-pack" {verify_review_pack(parse_json(evidence))}
+    if gate["id"] == "cursor-cli-registration" {verify_cli(parse_json(evidence))}
 }
 ready := len(blocked) == 0
 print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked}))

@@ -4,6 +4,6 @@ Once `npm run release:check` reports readiness and the [production evidence](PRO
 
 Distribution materials are prepared under the marketplace brief. A public Git repository and Cursor approval are required for a Marketplace listing. GitHub releases, Kennel enrollment, website publication and Marketplace submission require specific authorization. CI builds artifacts and does not publish them. [Cursor plugin submission reference](https://cursor.com/docs/reference/plugins).
 
-The release check requires each mandatory gate even when a manifest is incomplete. It checks the recorded status and evidence files. An operator still reviews the evidence before recording a gate as passed.
+The release check requires each mandatory gate and checks each recorded status and evidence file. The local execution gate requires successful receipt summaries for all three local Abilities at the pinned revisions, including the recorded ShipCheck verdict. The Cursor CLI gate requires a versioned probe with a ready registration, the six expected tools and evidence of removal. An operator reviews evidence provenance and any remaining gate before marking it passed.
 
 The packager writes a complete release set to a private staging directory and publishes the checksum file last. Verify that checksum file before using the other artifacts. A concurrent packager stops at `dist/.package-lock`. If a build was interrupted, confirm that no packager is running before clearing the stale lock and rebuilding. The output directory must be a real directory in the repository.

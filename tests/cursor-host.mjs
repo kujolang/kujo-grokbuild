@@ -25,13 +25,15 @@ try {
   const installed = join(profile, '.cursor', 'plugins', 'local', 'kujo-cursor');
   await run(process.execPath, ['src/bootstrap/setup.mjs', 'register-cli'], { env, cwd: installed });
   const fallback = await cursor('mcp', 'list');
+  assert.equal(fallback, 'kujo-local: ready');
   const tools = await cursor('mcp', 'list-tools', 'kujo-local');
-  for (const name of ['discover', 'doctor', 'execute', 'inspect', 'receipts', 'status']) {
-    assert.match(tools, new RegExp(`kujo_${name}`));
-  }
+  const [heading, ...rows] = tools.split('\n');
+  assert.equal(heading, 'Tools for kujo-local (6):');
+  assert.deepEqual(rows.map(row => row.match(/^- (kujo_\w+) \(/)?.[1]).sort(),
+    ['kujo_discover', 'kujo_doctor', 'kujo_execute', 'kujo_inspect', 'kujo_receipts', 'kujo_status']);
   await run(process.execPath, ['src/bootstrap/setup.mjs', 'unregister-cli'], { env, cwd: installed });
   const afterRemoval = await cursor('mcp', 'list');
-  assert.doesNotMatch(afterRemoval, /kujo-local: ready/);
+  assert.doesNotMatch(afterRemoval, /kujo-local:/);
   const evidence = { platform: process.platform, architecture: process.arch, version,
     credential_free: true, installed_native_plugin_probe: native, explicit_cli_registration_probe: fallback,
     tool_inventory: tools, after_unregister: afterRemoval,

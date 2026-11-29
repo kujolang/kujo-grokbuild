@@ -125,6 +125,36 @@ test('release gate rejects an incomplete manifest even when every remaining entr
   }
 });
 
+test('release gate rejects stale canonical evidence and incomplete CLI evidence', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-release-evidence-'));
+  try {
+    await mkdir(join(dir, 'manifests'));
+    await writeFile(join(dir, 'evidence.txt'), 'Blocked gate rationale.');
+    const manifest = await json('manifests/release-gates.json');
+    manifest.gates = manifest.gates.map(row => ({ ...row, evidence: row.status === 'passed' ? row.id + '.json' : 'evidence.txt' }));
+    const write = (path, value) => writeFile(join(dir, path), JSON.stringify(value));
+    await write('manifests/release-gates.json', manifest);
+    await write('manifests/dependencies.json', await json('manifests/dependencies.json'));
+    const canonical = await json('demos/local-evidence.json');
+    const cli = await json('demos/cursor-cli-evidence.json');
+    const stale = structuredClone(canonical);
+    stale.evidence[0].metadata.dependency_revisions.ability = 'obsolete';
+    await write('local-canonical-pack.json', stale);
+    await write('cursor-cli-registration.json', cli);
+    const check = () => spawnSync('kujo', ['run', join(plugin, 'scripts', 'release_gate.kujo'),
+      '--untrusted', '--allow-fs-read'], { cwd: dir, encoding: 'utf8' });
+    assert.match(check().stderr, /Canonical evidence does not match dependency pins/);
+    await write('local-canonical-pack.json', { evidence: [] });
+    assert.match(check().stderr, /missing successful local executions/);
+    await write('local-canonical-pack.json', canonical);
+    cli.tool_inventory = cli.tool_inventory.replace('kujo_status', 'unrelated_tool');
+    await write('cursor-cli-registration.json', cli);
+    assert.match(check().stderr, /Missing Cursor CLI tool status/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('packaging refuses a linked dist and an active build lock', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-package-boundary-'));
   try {
