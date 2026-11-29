@@ -4,15 +4,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   artifactDirectory, base, lock, localIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
-  safePath, sourceReady, target, trustedGitDirectory, workspaceConfig,
+  safePath, sourceEntries, sourceState, target, trustedGitDirectory, workspaceConfig,
 } from './platform.mjs';
 
-const dependencies = {
-  ability: 'packs/repository_review/runtime.kujo',
-  patchbrief: 'patchbrief.kujo',
-  changebucket: 'changebucket.kujo',
-  shipcheck: 'shipcheck.kujo',
-};
 const fail = (code, message) => ({ ok: false, code, message });
 
 async function workspace(roots) {
@@ -95,16 +89,20 @@ export function createGateway() {
     }
     const context = await workspace(roots);
     const config = context.config;
-    const dependency_probes = {};
-    for (const [name, path] of Object.entries(dependencies)) dependency_probes[name] = await sourceReady(name, path);
+    const localRequest = Boolean(config.repository) && localIds.includes(input.id);
+    const verifySources = tool === 'kujo_doctor' || tool === 'kujo_status' ||
+      localRequest && (tool === 'kujo_execute' || tool === 'kujo_inspect');
+    const source_states = Object.fromEntries(await Promise.all(Object.entries(sourceEntries).map(async ([name, path]) =>
+      [name, await sourceState(name, path, verifySources && (name !== 'shipcheck' || config.ship === true))])));
+    const dependency_probes = Object.fromEntries(Object.entries(source_states).map(([name, state]) => [name, state === 'present']));
     const installed = dependency_probes.ability && dependency_probes.patchbrief && dependency_probes.changebucket;
     const ship_ready = config.ship === true && dependency_probes.shipcheck;
     const invocation_id = `${Date.now()}-${randomUUID()}`;
     const request = { tool, input, plugin, config, session_id, invocation_id,
-      runtime: { installed, ship_ready, dependency_probes, workspace_state: context.workspace_state } };
+      runtime: { installed, ship_ready, dependency_probes, source_states, workspace_state: context.workspace_state } };
 
     if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
-    const live = config.repository && installed && localIds.includes(input.id) &&
+    const live = localRequest && installed &&
       (input.id !== localIds[2] || ship_ready);
     if ((tool === 'kujo_inspect' || tool === 'kujo_execute') && live) {
       await privateDirectory(base);
@@ -120,7 +118,10 @@ export function createGateway() {
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
       return worker(binary, 'review.kujo', request, { moduleRoot: artifactDirectory(lock.sources.ability) });
     }
-    if (tool === 'kujo_execute' && config.repository && localIds.includes(input.id)) {
+    if (tool === 'kujo_execute' && localRequest) {
+      const required = ['ability', 'patchbrief', 'changebucket', ...(input.id === localIds[2] ? ['shipcheck'] : [])];
+      const modified = required.filter(name => source_states[name] === 'modified');
+      if (modified.length) return { ...fail('source_integrity', 'Cached sources failed integrity checks. Run the operator setup plan for recovery instructions.'), products: modified };
       return fail('dependency_missing', 'Run setup with the optional product enabled, or inspect dependency readiness with kujo_doctor.');
     }
     return worker(binary, 'gateway.kujo', request);

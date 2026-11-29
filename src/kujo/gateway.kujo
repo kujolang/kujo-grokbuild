@@ -50,6 +50,7 @@ func dispatch(req) {
         "Use bin/kujo-cursor setup --workspace /absolute/trusted/repo after reviewing the plan.",
         "Use --ship during setup to include the optional ShipCheck scan."]
         info["dependency_probes"] = runtime["dependency_probes"]
+        info["source_states"] = runtime["source_states"]
         return info
     }
     entry := find(data, input["id"])

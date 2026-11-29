@@ -4,6 +4,7 @@ import { lstat, mkdir, open, readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifySourceTree } from './source-integrity.mjs';
 import { modes, profiles } from './profiles.mjs';
 
 export const plugin = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
@@ -12,6 +13,12 @@ export const target = `${process.platform === 'darwin' ? 'macos' : process.platf
 export const base = process.env.KUJO_CURSOR_STATE || join(homedir(), '.local', 'share', 'kujo-cursor');
 export { modes, profiles };
 export const localIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
+export const sourceEntries = {
+  ability: 'packs/repository_review/runtime.kujo',
+  patchbrief: 'patchbrief.kujo',
+  changebucket: 'changebucket.kujo',
+  shipcheck: 'shipcheck.kujo',
+};
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
 export const sha = data => createHash('sha256').update(data).digest('hex');
 
@@ -79,7 +86,7 @@ export async function workspaceConfig({ root, identity }) {
       throw new Error('Review the workspace configuration or rerun setup.');
     }
     for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
-    return { ...paths, repository: root, profile: data.profile, mode: data.mode, ship: data.ship, observe: data.observe, custom: data.custom };
+    return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, observe: data.observe, custom: data.custom };
   } finally {
     await handle.close();
   }
@@ -126,12 +133,20 @@ export async function readRuntime() {
   return (await verifyRuntime())?.path ?? null;
 }
 
-export async function sourceReady(repo, entry) {
+export async function sourceState(repo, entry, verify = false) {
   try {
     const dir = artifactDirectory(lock.sources[repo]);
     await privateDirectory(dir);
-    return (await lstat(join(dir, entry))).isFile();
-  } catch {
-    return false;
+    try {
+      if (!(await lstat(join(dir, entry))).isFile()) return 'modified';
+    } catch (error) {
+      if (error.code === 'ENOENT') return 'modified';
+      throw error;
+    }
+    if (verify && !await verifySourceTree(dir, lock.sources[repo])) return 'modified';
+    return 'present';
+  } catch (error) {
+    if (error.code === 'ENOENT') return 'missing';
+    return 'modified';
   }
 }

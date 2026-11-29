@@ -1,3 +1,4 @@
+import { verifySourceTree } from '../host/source-integrity.mjs';
 import { configureCli } from './cli-config.mjs';
 import { execFile } from 'node:child_process';
 import { cp, lstat, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
@@ -7,17 +8,11 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
   artifactDirectory, base, fileDigest, localIds, lock, modes, plugin, privateDirectory,
-  profiles, readRuntime, safePath, sourceReady, target, trustedGitDirectory, workspacePaths,
+  profiles, readRuntime, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifyRuntime, workspacePaths,
 } from '../host/platform.mjs';
 
 const run = promisify(execFile);
 const upstream = { PATH: safePath, LANG: 'C' };
-const sourceEntry = {
-  ability: 'packs/repository_review/runtime.kujo',
-  patchbrief: 'patchbrief.kujo',
-  changebucket: 'changebucket.kujo',
-  shipcheck: 'shipcheck.kujo',
-};
 const payload = ['.cursor-plugin', 'assets', 'bin', 'commands', 'rules', 'skills', 'manifests',
   'src', 'specialists', 'observer', 'mcp.json', 'LICENSE', 'README.md', 'docs', 'demos', 'benchmarks'];
 
@@ -39,6 +34,12 @@ async function download(stage, pin) {
   return archive;
 }
 
+async function matchesArtifact(root, pin, entry, runtime) {
+  const path = join(root, entry);
+  if (!(await lstat(path)).isFile()) return false;
+  return runtime ? await fileDigest(path) === pin.binary_sha256 : verifySourceTree(root, pin);
+}
+
 async function installArtifact(pin, entry, runtime = false) {
   const destination = artifactDirectory(pin);
   const parent = dirname(destination);
@@ -49,16 +50,14 @@ async function installArtifact(pin, entry, runtime = false) {
     const content = await privateDirectory(join(stage, 'content'), true);
     await run('/usr/bin/tar', ['-xzf', archive, '-C', content, '--no-same-owner',
       ...(!runtime ? ['--strip-components=1'] : [])], { timeout: 30000, env: upstream });
-    const installed = join(content, entry);
-    if (!(await lstat(installed)).isFile() || (runtime && await fileDigest(installed) !== pin.binary_sha256)) {
+    if (!await matchesArtifact(content, pin, entry, runtime)) {
       throw new Error(`Pinned asset did not contain its expected entry: ${entry}.`);
     }
     try { await rename(content, destination); }
     catch (error) {
       if (!['EEXIST', 'ENOTEMPTY'].includes(error.code)) throw error;
       await privateDirectory(destination);
-      if (!(await lstat(join(destination, entry))).isFile() ||
-          runtime && await fileDigest(join(destination, entry)) !== pin.binary_sha256) {
+      if (!await matchesArtifact(destination, pin, entry, runtime)) {
         throw new Error(`An existing cached asset at ${destination} needs operator review.`);
       }
     }
@@ -70,12 +69,20 @@ async function installArtifact(pin, entry, runtime = false) {
 async function plan(ship) {
   const pin = lock.runtimes[target];
   if (!pin) throw new Error(`Unsupported local execution target: ${target}.`);
-  const reuse = await readRuntime();
+  const sources = Object.entries(sourceEntries).filter(([repo]) => repo !== 'shipcheck' || ship);
+  const [reuse, states] = await Promise.all([
+    verifyRuntime(),
+    Promise.all(sources.map(([repo, entry]) => sourceState(repo, entry, true))),
+  ]);
   const steps = [];
   if (!reuse) steps.push({ pin, entry: 'kujo', runtime: true });
-  for (const [repo, entry] of Object.entries(sourceEntry)) {
-    if (repo === 'shipcheck' && !ship) continue;
-    if (!await sourceReady(repo, entry)) steps.push({ pin: lock.sources[repo], entry });
+  for (const [index, [repo, entry]] of sources.entries()) {
+    const pin = lock.sources[repo];
+    const state = states[index];
+    if (state === 'modified') {
+      throw new Error(`Cached ${repo} source failed integrity checks. Move ${artifactDirectory(pin)} aside and rerun setup.`);
+    }
+    if (state === 'missing') steps.push({ pin, entry });
   }
   return { reuse, steps };
 }
@@ -213,7 +220,9 @@ async function main() {
   await run('/usr/bin/git', ['--version'], { env: upstream, timeout: 5000 });
   await privateDirectory(base, true);
   for (const { pin, entry, runtime } of steps) await installArtifact(pin, entry, runtime);
-  if (!await readRuntime()) throw new Error('Installed Kujo runtime fingerprint could not be verified.');
+  if ((!reuse || !await runtimeUnchanged(reuse)) && !await verifyRuntime()) {
+    throw new Error('Installed Kujo runtime fingerprint could not be verified.');
+  }
   const current = await trustedGitDirectory(repository.root);
   if (current.identity !== repository.identity) throw new Error('The Git checkout changed during setup. Reconfirm it and retry.');
   await configure(repository, values, [...new Set(values.ability)]);
