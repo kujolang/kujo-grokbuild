@@ -20,3 +20,5 @@
 An authorized operator with an interactive Cursor desktop profile must run the native installation, root negotiation, tool permission, slash command, skill, subagent, hook and update/removal matrix. Full model, factory and hosted agent testing needs the corresponding explicitly authorized credentials, model budget and execution environment. The CLI probe alone cannot qualify native execution. Marketplace publication requires permission to change distribution visibility and submit.
 
 [Local acceptance](../demos/local-evidence.json), [real CLI probe](../demos/cursor-cli-evidence.json), [checkout fixture](../demos/checkout-evidence.json), [benchmark](../benchmarks/macos-x64.json).
+
+The machine-readable [release gate manifest](../manifests/release-gates.json) drives `npm run release:check`. A failing result blocks promotion of the candidate. Package building and normal CI remain available for testing.

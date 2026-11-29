@@ -12,3 +12,5 @@
 | A request was cancelled or disconnected | Use receipts to locate any retained result before retrying. |
 
 After an interrupted fallback config edit, review the .kujo-cursor-config-lock directory before removing it. Temporary installer stages have unique names and are ignored by future setups.
+
+If Status reports `workspace_rebind_required`, confirm the checkout you intend to use and rerun setup for that path. This can follow an update from a path-only binding, a new checkout at a reused path, or a replacement Git metadata directory.

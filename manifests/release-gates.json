@@ -1,0 +1,16 @@
+{
+  "schema": "kujo.cursor.release-gates/v1",
+  "gates": [
+    { "id": "local-canonical-pack", "status": "passed", "evidence": "demos/local-evidence.json" },
+    { "id": "cursor-cli-registration", "status": "passed", "evidence": "demos/cursor-cli-evidence.json" },
+    { "id": "native-desktop-execution", "status": "blocked", "evidence": "docs/CURSOR-HOST-CAPABILITIES.md" },
+    { "id": "execution-parity", "status": "blocked", "evidence": "manifests/parity.json" },
+    { "id": "effectful-approvals", "status": "blocked", "evidence": "docs/APPROVALS.md" },
+    { "id": "interactive-host-matrix", "status": "blocked", "evidence": "docs/COMPATIBILITY.md" },
+    { "id": "factory-integration", "status": "blocked", "evidence": "docs/FACTORIES.md" },
+    { "id": "cross-harness-coexistence", "status": "blocked", "evidence": "docs/COMPATIBILITY.md" },
+    { "id": "flagship-demonstrations", "status": "blocked", "evidence": "demos/README.md" },
+    { "id": "startup-budget", "status": "blocked", "evidence": "docs/PERFORMANCE.md" },
+    { "id": "distribution-authorization", "status": "blocked", "evidence": "docs/RELEASING.md" }
+  ]
+}

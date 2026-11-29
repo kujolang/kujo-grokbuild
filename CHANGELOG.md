@@ -6,3 +6,10 @@
 - Six-tool discovery and evidence gateway with three local canonical repository-review bindings.
 - Verified-asset workspace bootstrap for macOS and Linux. Cursor CLI fallback and removal command.
 - Source-pinned parity inventory, local and CLI test artifacts, and a production release gate.
+
+### Candidate hardening
+
+- Bind the operator's authorization to the checkout and Git directory identity.
+- Export original canonical receipt bytes with local integrity checks.
+- Bound MCP output on the wire and reject overlapping request IDs.
+- Use a smaller discovery index and provide an executable production status check.

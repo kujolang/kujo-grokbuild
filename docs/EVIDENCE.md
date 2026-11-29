@@ -10,3 +10,13 @@ kujo_receipts({ "ability": "kujo.patchbrief.changes.summarize", "limit": 10 })
 Follow `next_after` to continue a listing. Filters apply within the scanned page, which may be empty. Exact lookup checks the receipt and envelope digests, invocation ID and workspace fingerprint. SHA-256 detects corruption in operator-controlled local storage. It is unsigned.
 
 For a successful ShipCheck execution, inspect the independent `scan_gate` value. Its scope is the metadata scan. After cancellations or a dropped reply, inspect retained evidence before deciding whether to retry.
+
+## Export the verified canonical receipt
+
+Use the terminal command to inspect or retain the original canonical receipt:
+
+```sh
+./bin/kujo-cursor receipt --workspace /absolute/repo --invocation-id INVOCATION_ID >receipt.json
+```
+
+Successful export emits the original JSON bytes without adding a newline. The command checks the digest and invocation/workspace identity before emitting evidence. It can retrieve valid historical receipts after a workspace rebind or disable. It runs as a local operator command.

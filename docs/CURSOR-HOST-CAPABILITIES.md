@@ -12,3 +12,5 @@
 | OS and CLI | Desktop and CLI platform-specific support | macOS/Linux bootstrap. Native Windows is unsupported. |
 
 [Plugins reference](https://cursor.com/docs/reference/plugins), [installation](https://cursor.com/docs/plugins), [MCP](https://cursor.com/docs/mcp), [hooks](https://cursor.com/docs/hooks), [security](https://cursor.com/docs/agent/security), [CLI MCP](https://cursor.com/docs/cli/mcp), [extension API](https://cursor.com/docs/extension-api), [host customization](https://cursor.com/docs/customize-cursor).
+
+An isolated, signed-out Cursor desktop 3.32.10 session on macOS x64 opened the test workspace with the local plugin present. Its MCP process log showed no Kujo registration. This smoke test does not establish what the signed-in Customize view or native agent session will load. See [verification](VERIFICATION.md) for the tested boundary.

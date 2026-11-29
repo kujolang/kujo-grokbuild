@@ -1,0 +1,19 @@
+manifest := parse_json(read_file_beneath(".", "manifests/release-gates.json", 65536))
+assert(manifest["schema"] == "kujo.cursor.release-gates/v1", "Unrecognized release gate schema")
+gates := manifest["gates"]
+assert(type(gates) == "array"&&len(gates) > 0, "Release gates are required")
+
+blocked := []
+seen := {}
+for gate in gates {
+    id := gate["id"]
+    status := gate["status"]
+    assert(type(id) == "string"&&len(id) > 0&&has_key(seen, id) == 0, "Invalid or duplicate release gate ID")
+    assert(status == "passed"||status == "blocked", "Invalid release gate status")
+    assert(len(read_file_beneath(".", gate["evidence"], 2097152)) > 0, "Missing release gate evidence")
+    seen[id] = true
+    if status == "blocked" {blocked = push(blocked, id)}
+}
+ready := len(blocked) == 0
+print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked}))
+if ready == false {exit(1)}

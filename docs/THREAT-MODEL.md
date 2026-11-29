@@ -7,3 +7,5 @@ Untrusted inputs include model arguments, protocol messages, workspace files, Gi
 - The canonical pack invokes trusted product entry points with an argv array and a restricted environment. It disables ambient Git configs and hooks and rejects executable filters and diff converters. The worker has no configured provider credential or network permission.
 - Checksums pin bootstrap bytes. A private cache protects installed assets from other users. An attacker with control of the same account could replace source or rewrite local evidence and its hashes. There is no sandbox or trust claim for a hostile local operator or racing repository swap.
 - A cancellation suppresses the MCP reply. A previously admitted read-only worker can finish, retain evidence or time out. Check receipts before repeating the call. No exactly-once or process-tree cancellation guarantee is implied.
+
+The binding records the device and inode of the checkout and Git directory. This detects a directory replaced between calls. There is still a race between the last host filesystem check and a product process opening a path. The integration continues to require a trusted local operator and checkout.
