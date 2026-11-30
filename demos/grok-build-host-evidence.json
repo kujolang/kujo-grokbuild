@@ -14,8 +14,67 @@
     "gatekeeper": "accepted, Notarized Developer ID",
     "launched_on_pricing_fixture": true,
     "agents_window": "built-in; new Agents Window beta disabled for the signed-in account at launch",
-    "interactive_prompt_verified": false,
-    "blocker": "macOS lock screen prevented interactive capture"
+    "interactive_prompt_verified": true,
+    "model": "Grok 4.7",
+    "signed_in": true,
+    "native_plugin": {
+      "displayed_label": "Kujo Cursor",
+      "id": "kujo-cursor",
+      "listed_as_local": true,
+      "rules": 1,
+      "skills": 1,
+      "commands": 17,
+      "mcp_servers": 1,
+      "mcp_tools_enabled": 6
+    },
+    "project_server": {
+      "id": "project-0-workspace-kujo-workspace",
+      "connected": true,
+      "enabled_tools": 6
+    },
+    "prompt": "Review the changed pricing file using only kujo-workspace. Check workspace status, inspect and run PatchBrief, then retrieve its receipt. Report the workspace state, changed-file count, invocation ID, receipt ID, SHA-256, and whether lookup matched. Leave files untouched.",
+    "tool_calls_in_first_log_order": [
+      "kujo_status",
+      "kujo_discover",
+      "kujo_inspect",
+      "kujo_execute",
+      "kujo_receipts"
+    ],
+    "workspace_state": "operator_bound",
+    "profile": "ship",
+    "mode": "passive",
+    "ability_id": "kujo.patchbrief.changes.summarize",
+    "status": "succeeded",
+    "policy_decision": {
+      "decision_id": "1796071777333-d6b15268-0f90-4a00-bc9c-2e0d378676ab-policy",
+      "outcome": "allow",
+      "policy_id": "kujo.repository.review",
+      "policy_version": "1.0.0",
+      "reason": "Operator-bound trusted local repository read policy",
+      "requirements": [],
+      "schema": "kujo.ability.policy-decision/v1"
+    },
+    "invocation_id": "1796071777333-d6b15268-0f90-4a00-bc9c-2e0d378676ab",
+    "receipt_id": "receipt-e9537ff5546b644df7422743",
+    "receipt_sha256": "5fed2e1b11e95096fc9a1e4df83b1a0faad15780a10d14cba632b923966c33de",
+    "receipt_lookup_matched": true,
+    "terminal_export_digest_verified": true,
+    "product_summary": {
+      "files_changed": 1,
+      "lines_added": 1,
+      "lines_removed": 1
+    },
+    "unchanged_pricing_diff_sha256": "6e232fc4716364bc2840793106ab6188e7e82540ab5d1bc8745f0f17cf1a500c",
+    "reported_turn_duration_seconds": 29,
+    "global_status_probe": {
+      "server": "plugin-kujo-cursor-kujo",
+      "tool": "kujo_status",
+      "ok": true,
+      "workspace_state": "workspace_unbound",
+      "root_source": "mcp_roots",
+      "error_code": null,
+      "reported_turn_duration_seconds": 16
+    }
   },
   "terminal": {
     "version": "grok 2.0.5 (d7d7ffad0170, public 1.0.96) [unified]",

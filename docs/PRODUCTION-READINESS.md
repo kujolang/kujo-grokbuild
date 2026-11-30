@@ -1,12 +1,12 @@
 # Production readiness
 
-**Release gate: blocked.** Kujo for Grok Build has a verified legacy signed-in Cursor Desktop review flow through project registration and an explicit Cursor CLI MCP fallback. See [Grok Build compatibility](GROK-BUILD.md) for the new host’s independent verification scope. Full parity, global plugin workspace binding, wider host qualification, and public distribution remain open.
+**Release gate: blocked.** Kujo for Grok Build has a verified signed-in Grok Build Desktop review flow through project registration and a credential-free Grok Build TUI discovery check. See [Grok Build compatibility](GROK-BUILD.md) for the new host’s independent verification scope. Full parity, global plugin workspace binding, wider host qualification, and public distribution remain open.
 
 | Gate | Result | Independent evidence or missing input |
 | --- | --- | --- |
 | Canonical runtime and product behavior | Passed within local test scope | PatchBrief, ChangeBucket, ShipCheck and a rejected executable Git filter have retained canonical evidence. A successful scan with a failed product gate is verified. |
 | Install, reuse and removal | Passed on macOS x64 inside the verified scope | Clean private state pinned HTTPS setup, warm reuse, corrupt asset rejection, safe CLI config round-trip and workspace rebind. No concurrent multi-harness update trial. |
-| Native plugin | Blocked | Signed-in Desktop 3.32.10 passed prompt-to-receipt twice using the project MCP registration. Grok 4.7 invoked PatchBrief and retrieved matching receipts. Terminal export independently verified both digests. The global plugin still reports an unbound workspace in the test setup. Wider native feature verification remains open. |
+| Native plugin | Blocked | Signed-in Grok Build Desktop 3.32.24 passed prompt-to-receipt using project MCP registration. Earlier Cursor 3.32.10 runs passed twice on that path. Grok 4.7 invoked PatchBrief and retrieved matching receipts. Terminal export independently verified both digests. The global plugin still reports an unbound workspace in the test setup. Wider native feature verification remains open. |
 | Capability parity | Blocked | Inventory tracks 51/51 Hermes Abilities and 31 additional identifiers. Three local bindings and two gateway-equivalent operations are exercised. The remaining 77 have no admitted local execution binding. |
 | Effectful approval, Jidoka and governance | Blocked | Local read policy and schema boundaries verified. Human authorization, expiry, replay, effectful execution and governed completion remain unqualified. |
 | Ecosystem integration | Partial | 85 agents, 136 skills, 44 registered workflows and five factory setup paths are discoverable. Ten specialist projections are packaged. Live installation/execution across external services and factory teams remains open. |
