@@ -11,6 +11,8 @@ The checkout fixture reuses Hermes's original app and tests. Canonical Scout and
 
 [Checkout results](checkout-evidence.json), [local MCP test evidence](local-evidence.json), [Cursor CLI test evidence](cursor-cli-evidence.json).
 
-The narrated Cursor walkthrough shows project setup, a read-only pricing review, and the matching receipt. The [signed-in desktop evidence](cursor-desktop-e2e.json) records two successful Cursor prompts and their verified receipts. See the [spoken transcript](CURSOR-WALKTHROUGH-TRANSCRIPT.md) and [production provenance](cursor-desktop-walkthrough.json) for the walkthrough.
+The original narrated Cursor walkthrough shows project setup, a read-only pricing review, and the matching receipt. The [signed-in desktop evidence](cursor-desktop-e2e.json) records two successful Cursor prompts and their verified receipts. See the [spoken transcript](CURSOR-WALKTHROUGH-TRANSCRIPT.md) and [production provenance](cursor-desktop-walkthrough.json) for the walkthrough.
 
 The [workspace registration evidence](cursor-desktop-workspace-registration.json) records the earlier global plugin stop and the project registration check.
+
+The Grok Build-branded draft pairs the official Grok Build mark with the Kujo K and includes updated ElevenLabs narration and an install CTA. It identifies the earlier verified Cursor footage it uses. See the [updated transcript](GROK-BUILD-WALKTHROUGH-TRANSCRIPT.md), [media provenance](grok-build-walkthrough.json), and [Grok Build host evidence](grok-build-host-evidence.json).
