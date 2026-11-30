@@ -1,0 +1,44 @@
+{
+  "schema": "kujo.cursor.desktop-verification/v1",
+  "date": "2026-11-30",
+  "host": {
+    "name": "Cursor Desktop",
+    "version": "3.32.10",
+    "platform": "macOS",
+    "architecture": "x64",
+    "profile": "normal desktop profile, sign-in confirmed by operator"
+  },
+  "candidate": {
+    "commit": "8ba5c497b86d21eb91f1aafdb52b6fc87991dddb",
+    "archive_sha256": "47589aea021f511ba22dfe61e3cbadfe58883f01588755ced13d417b1ec64a56",
+    "update_completed": true,
+    "installed_gateway_and_manifests_match_archive": true,
+    "previous_install_retained": true,
+    "preexisting_stdio_process_reused": true
+  },
+  "fixture": {
+    "type": "disposable Git pricing fixture",
+    "profile": "ship",
+    "mode": "passive",
+    "pinned_runtime_reused": true,
+    "planned_download_bytes": 0
+  },
+  "native_desktop": {
+    "server_identifier": "plugin-kujo-cursor-kujo",
+    "connection": {
+      "status": "connected",
+      "observed_at": "2026-11-30T09:15:10.267-05:00",
+      "source": "Cursor workbench MCP service log"
+    },
+    "tool_inventory": {
+      "count": 6,
+      "observed_at": "2026-11-30T09:15:10.396-05:00",
+      "source": "Cursor Agent Host MCP snapshot writer log"
+    },
+    "in_agent_execution": {
+      "status": "awaiting_operator_submission",
+      "roots_verified": false,
+      "receipt_verified": false
+    }
+  }
+}
