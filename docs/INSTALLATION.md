@@ -17,6 +17,17 @@ The plan is read-only. Run setup yourself after reviewing the downloads. Then re
 
 Opt into ShipCheck with `./bin/kujo-cursor setup --workspace /absolute/path/to/repo --ship --profile ship`. Supply already downloaded, exact bytes via the caller-controlled KUJO_CURSOR_OFFLINE_ARTIFACTS directory for a disconnected machine. plan lists the required filenames and hashes.
 
+
+### Desktop workspace registration
+
+If the native plugin connects but Status reports `workspace_unbound` for a checkout you already bound, register a project-scoped server. Run this command from the installed Kujo Cursor directory or another stable installation path.
+
+```sh
+./bin/kujo-cursor register-workspace --workspace /absolute/path/to/repo
+```
+
+The command adds `kujo-workspace` to the project's `.cursor/mcp.json` and retains unrelated entries. Keep this machine-local entry out of shared Git history. Enable the project server in Cursor's MCP settings if prompted, then ask the Agent to use `kujo-workspace`. Status should report `root_source: "project_registration"` and `workspace_state: "operator_bound"`. The project's local registration pins execution to that checkout and still requires its private Kujo binding. [Cursor MCP configuration](https://cursor.com/docs/mcp).
+
 ### Cursor CLI fallback
 
 The tested Cursor CLI management commands did not enumerate the local native plugin. For CLI use, run `./bin/kujo-cursor register-cli` from a stable install path only if the native server is absent. Then run `agent mcp list-tools kujo-local`. The fallback merges a single owned key into Cursor user MCP settings. It refuses symlinks, unsafe file modes, invalid JSON and conflicting entries. Where both servers appear, disable or unregister one.

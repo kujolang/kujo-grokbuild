@@ -1,5 +1,5 @@
 import { verifySourceTree } from '../host/source-integrity.mjs';
-import { configureCli } from './cli-config.mjs';
+import { configureCli, configureWorkspaceMcp } from './cli-config.mjs';
 import { constants } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
   artifactDirectory, base, localIds, lock, modes, plugin, privateDirectory,
-  profiles, readRuntime, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspacePaths,
+  profiles, readRuntime, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspacePaths,
 } from '../host/platform.mjs';
 
 const run = promisify(execFile);
@@ -250,6 +250,7 @@ async function main() {
   if (!command || command === 'help') {
     return { commands: ['plan [--ship]', 'setup --workspace /absolute/trusted/repo [--ship] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin', 'update-plugin',
+      'register-workspace --workspace /absolute/trusted/repo', 'unregister-workspace --workspace /absolute/trusted/repo',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
   }
   if (command === 'update-plugin') return installPlugin('cursor', [], true);
@@ -258,6 +259,13 @@ async function main() {
   }
   if (command === 'register-cli' || command === 'unregister-cli') {
     return configureCli(plugin, command === 'unregister-cli');
+  }
+  if (command === 'register-workspace' || command === 'unregister-workspace') {
+    if (!values.workspace) throw new Error('Specify --workspace.');
+    const checkout = await trustedGitDirectory(resolve(values.workspace));
+    const remove = command === 'unregister-workspace';
+    if (!remove) await workspaceConfig(checkout);
+    return configureWorkspaceMcp(plugin, checkout.root, remove);
   }
   if (command === 'demo') {
     if (!values.workspace) throw new Error('Specify --workspace.');

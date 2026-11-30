@@ -2,8 +2,10 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
 
-export async function mcpClient(plugin, env, roots = [], advertise = true) {
-  const server = spawn(process.execPath, ['src/host/mcp.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'inherit'] });
+export async function mcpClient(plugin, env, roots = [], advertise = true, launch = {}) {
+  const server = spawn(launch.command ?? process.execPath, launch.args ?? ['src/host/mcp.mjs'], {
+    cwd: launch.cwd ?? plugin, env, stdio: ['pipe', 'pipe', 'inherit'],
+  });
   const pending = new Map();
   const unsolicited = [];
   let nextId = 0;

@@ -4,7 +4,6 @@ import { homedir } from 'node:os';
 import { basename, isAbsolute, join } from 'node:path';
 
 const maxConfig = 1048576;
-const name = 'kujo-local';
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 async function snapshot(path) {
@@ -14,7 +13,7 @@ async function snapshot(path) {
   try {
     const stat = await handle.stat();
     if (!stat.isFile() || stat.uid !== process.getuid?.() || (stat.mode & 0o022) || stat.size > maxConfig) {
-      throw new Error('The Cursor user MCP configuration is unsafe to edit.');
+      throw new Error('The Cursor MCP configuration is unsafe to edit.');
     }
     const buffer = Buffer.alloc(maxConfig + 1);
     let size = 0;
@@ -30,19 +29,31 @@ async function snapshot(path) {
 
 function ownsRegistration(entry, expected) {
   return object(entry) && Object.keys(entry).length === 4 && entry.type === expected.type &&
-    entry.cwd === expected.cwd && Array.isArray(entry.args) && entry.args.length === 1 &&
-    entry.args[0] === expected.args[0] && typeof entry.command === 'string' &&
+    entry.cwd === expected.cwd && Array.isArray(entry.args) && entry.args.length === expected.args.length &&
+    entry.args.every((value, index) => value === expected.args[index]) && typeof entry.command === 'string' &&
     isAbsolute(entry.command) && ['node', 'nodejs', basename(expected.command)].includes(basename(entry.command));
 }
 
 export async function configureCli(plugin, remove = false) {
-  const dir = join(homedir(), '.cursor');
-  await mkdir(dir, { recursive: true, mode: 0o700 });
-  const stat = await lstat(dir);
-  if (!stat.isDirectory() || stat.uid !== process.getuid?.() || (stat.mode & 0o022)) {
-    throw new Error('Choose a private Cursor user configuration directory.');
-  }
+  return configureMcp(plugin, homedir(), 'kujo-local', [], remove);
+}
+
+export async function configureWorkspaceMcp(plugin, workspace, remove = false) {
+  return configureMcp(plugin, workspace, 'kujo-workspace', ['--workspace', workspace], remove);
+}
+
+async function configureMcp(plugin, parent, name, args, remove) {
+  const dir = join(parent, '.cursor');
+  if (!remove) await mkdir(dir, { recursive: true, mode: 0o700 });
   const file = join(dir, 'mcp.json');
+  const stat = await lstat(dir).catch(error => {
+    if (remove && error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (!stat) return { path: file, changed: false };
+  if (!stat.isDirectory() || stat.uid !== process.getuid?.() || (stat.mode & 0o022)) {
+    throw new Error('Choose an owner-controlled Cursor configuration directory.');
+  }
   const lock = join(dir, '.kujo-cursor-config-lock');
   try { await mkdir(lock, { mode: 0o700 }); }
   catch (error) {
@@ -58,11 +69,11 @@ export async function configureCli(plugin, remove = false) {
     }
     config.mcpServers ??= {};
     const entry = { type: 'stdio', command: process.execPath,
-      args: [join(plugin, 'src', 'host', 'mcp.mjs')], cwd: plugin };
+      args: [join(plugin, 'src', 'host', 'mcp.mjs'), ...args], cwd: plugin };
     const exists = Object.hasOwn(config.mcpServers, name);
     const existing = config.mcpServers[name];
     if (exists && !ownsRegistration(existing, entry)) {
-      throw new Error('An independently managed kujo-local MCP entry already exists.');
+      throw new Error(`An independently managed ${name} MCP entry already exists.`);
     }
     if (remove ? !exists : exists && existing.command === entry.command) return { path: file, changed: false };
     if (remove) delete config.mcpServers[name];

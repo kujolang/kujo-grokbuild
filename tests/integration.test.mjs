@@ -464,6 +464,45 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.ok(lines.some(frame => frame.method === 'roots/list'));
     assert.equal(lines.some(frame => frame.id === 2), false);
   });
+  await t.test('workspace registration pins operator-approved scope and preserves other MCP entries', async () => {
+    const project = join(dir, 'registered-project');
+    const cursor = join(project, '.cursor');
+    const file = join(cursor, 'mcp.json');
+    await mkdir(cursor, { recursive: true, mode: 0o700 });
+    await git(project, 'init', '-q');
+    await writeFile(join(project, 'pricing.txt'), 'price=20\n');
+    await git(project, 'add', 'pricing.txt');
+    await git(project, 'commit', '-qm', 'Initial project fixture');
+    await writeFile(join(project, 'pricing.txt'), 'price=25\n');
+    const register = () => cli('register-workspace', '--workspace', project);
+    const unregister = () => cli('unregister-workspace', '--workspace', project);
+    await assert.rejects(register());
+    await cli('setup', '--workspace', project);
+    const unrelated = { mcpServers: { other: { command: '/usr/bin/true' } } };
+    await writeFile(file, JSON.stringify(unrelated), { mode: 0o600 });
+    assert.equal(JSON.parse((await register()).stdout).changed, true);
+    assert.equal(JSON.parse((await register()).stdout).changed, false);
+    const launch = JSON.parse(await readFile(file)).mcpServers['kujo-workspace'];
+    const client = await mcpClient(plugin, env, [{ uri: 'file:///not-the-project' }], true, launch);
+    try {
+      const status = await client.call('kujo_status');
+      assert.equal(status.root_source, 'project_registration');
+      assert.equal(status.workspace_state, 'operator_bound');
+      assert.equal(status.workspace, await realpath(project));
+      assert.equal((await execute(client, patchbrief, { workspace })).evidence.status, 'rejected');
+      const result = await execute(client, patchbrief);
+      assert.equal(result.ok, true);
+      const receipt = await client.call('kujo_receipts', { invocation_id: result.evidence.invocation_id });
+      assert.equal(receipt.evidence.sha256, result.evidence.sha256);
+      await cli('disable-workspace', '--workspace', project);
+      assert.equal((await execute(client, patchbrief)).code, 'workspace_unbound');
+      assert.equal((await client.call('kujo_receipts', { invocation_id: result.evidence.invocation_id })).code, 'workspace_unbound');
+    } finally {
+      await client.close();
+      assert.equal(JSON.parse((await unregister()).stdout).changed, true);
+    }
+    assert.deepEqual(JSON.parse(await readFile(file)), unrelated);
+  });
   await t.test('a disconnected MCP output consumer shuts down the session cleanly', { timeout: 8000 }, async () => {
     const child = spawn(process.execPath, ['src/host/mcp.mjs'], {
       cwd: plugin, env, stdio: ['pipe', 'pipe', 'pipe'], timeout: 6000,

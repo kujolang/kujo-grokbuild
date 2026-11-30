@@ -5,6 +5,7 @@
 | Runtime missing | Run plan and setup, then reload Cursor. Check that Node is visible to the Cursor process or use the explicit CLI fallback. |
 | Host roots unavailable | Use a host client that advertises MCP roots. The operator CLI demo can verify local execution independently. |
 | Workspace unbound | Open one trusted local Git checkout, rerun setup for that exact checkout, and recheck Status. |
+| Native plugin connected but a bound checkout still reports `workspace_unbound` | Register the project-scoped server and enable `kujo-workspace` in Cursor. [Desktop workspace registration](INSTALLATION.md#desktop-workspace-registration). |
 | Missing ShipCheck | Rerun setup with --ship and the intended profile. |
 | Profile disabled | Rerun setup with the desired profile or custom IDs. |
 | Dependency checksum mismatch | Verify the local archive against the pinned manifest, recover an interrupted stage and retry. |

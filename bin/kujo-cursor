@@ -8,7 +8,8 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 if [ "${1-}" = mcp ]; then
-  exec node "$root/src/host/mcp.mjs"
+  shift
+  exec node "$root/src/host/mcp.mjs" "$@"
 fi
 if [ "${1-}" = observe ]; then
   exec node "$root/src/host/observe.mjs"

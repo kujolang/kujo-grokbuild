@@ -1,6 +1,14 @@
 import { once } from 'node:events';
+import { isAbsolute } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { profiles } from './profiles.mjs';
 
+const launchArgs = process.argv.slice(2);
+if (launchArgs.length && (launchArgs.length !== 2 || launchArgs[0] !== '--workspace' || !isAbsolute(launchArgs[1]))) {
+  process.stderr.write('Expected an optional absolute --workspace path from the MCP registration.\n');
+  process.exit(1);
+}
+const launchRoots = launchArgs.length ? [{ uri: pathToFileURL(launchArgs[1]).href }] : null;
 let gateway;
 const utf8 = new TextDecoder('utf-8', { fatal: true });
 const MAX_FRAME = 65536;
@@ -79,6 +87,7 @@ function toolResult(id, result) {
 }
 
 function requestRoots() {
+  if (launchRoots) return Promise.resolve(launchRoots);
   if (!supportsRoots) return Promise.resolve(null);
   if (pendingRoots) return pendingRoots.promise;
   const id = `kujo-roots-${++sequence}`;
@@ -103,6 +112,9 @@ async function call(id, params) {
     if (job.cancelled) return;
     const invoke = await (gateway ||= import('./gateway.mjs').then(module => module.createGateway()));
     const result = await invoke(params.name, args, roots, () => job.cancelled, () => generation !== rootsGeneration);
+    if (result.ok && ['kujo_status', 'kujo_doctor'].includes(params.name)) {
+      result.root_source = launchRoots ? 'project_registration' : 'mcp_roots';
+    }
     if (!job.cancelled) toolResult(id, result);
   } catch {
     if (!job.cancelled) toolResult(id, { ok: false, code: 'gateway_unavailable', message: 'Unable to access the configured Kujo installation. Use kujo_doctor.' });
@@ -127,7 +139,7 @@ function accept(frame) {
   const hasId = Object.hasOwn(msg, 'id');
   if (hasId && !isId(id)) return error(null, -32600, 'Invalid request id');
   if (!object(params)) return hasId && error(id, -32602, 'Expected object params');
-  if (method === 'notifications/roots/list_changed' && !hasId && supportsRoots) {
+  if (method === 'notifications/roots/list_changed' && !hasId && supportsRoots && !launchRoots) {
     rootsGeneration++;
     pendingRoots?.resolve(null);
     return;
