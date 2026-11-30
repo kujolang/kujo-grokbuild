@@ -11,4 +11,4 @@ The checkout fixture reuses Hermes's original app and tests. Canonical Scout and
 
 [Checkout results](checkout-evidence.json), [local MCP test evidence](local-evidence.json), [Cursor CLI test evidence](cursor-cli-evidence.json).
 
-The [desktop smoke-test replay](desktop-replay/README.md) shows the observed native stop and the separately verified project registration. The source is editable in HyperFrames.
+The [desktop smoke-test replay](desktop-replay/README.md) preserves the earlier native stop and independent project registration check. The later [signed-in desktop evidence](cursor-desktop-e2e.json) records two successful Cursor prompts and their verified receipts.

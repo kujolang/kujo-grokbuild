@@ -26,7 +26,7 @@ If the native plugin connects but Status reports `workspace_unbound` for a check
 ./bin/kujo-cursor register-workspace --workspace /absolute/path/to/repo
 ```
 
-The command adds `kujo-workspace` to the project's `.cursor/mcp.json` and retains unrelated entries. Keep this machine-local entry out of shared Git history. Enable the project server in Cursor's MCP settings if prompted, then ask the Agent to use `kujo-workspace`. Status should report `root_source: "project_registration"` and `workspace_state: "operator_bound"`. The project's local registration pins execution to that checkout and still requires its private Kujo binding. [Cursor MCP configuration](https://cursor.com/docs/mcp).
+The command adds `kujo-workspace` to the project's `.cursor/mcp.json` and retains unrelated entries. Keep this machine-local entry out of shared Git history. In Cursor Desktop, open **Customize → MCPs**. If `kujo-workspace` is under **Disabled**, open **Configure kujo-workspace** and turn on the workspace source. Confirm it reports **Connected** and lists six tools, then ask the Agent to use `kujo-workspace`. Status should report `root_source: "project_registration"` and `workspace_state: "operator_bound"`. The project's local registration pins execution to that checkout and still requires its private Kujo binding. [Cursor MCP configuration](https://cursor.com/docs/mcp).
 
 ### Cursor CLI fallback
 
