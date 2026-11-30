@@ -2,11 +2,11 @@
   "schema": "kujo.cursor.walkthrough-provenance/v1",
   "date": "2026-11-30",
   "title": "Kujo for Grok Build walkthrough",
-  "production_status": "branded draft pending new Desktop captures",
-  "desktop_capture_source": "cursor-desktop-e2e.json",
-  "captured_desktop_version": "Cursor 3.32.10",
+  "production_status": "recorded and verified on Grok Build Desktop",
+  "desktop_capture_source": "grok-build-host-evidence.json",
+  "captured_desktop_version": "Grok Build Desktop 3.32.24",
   "current_host_evidence": "grok-build-host-evidence.json",
-  "screen_recording_scope": "The walkthrough identifies the earlier verified Cursor captures. The new Grok Build Desktop prompt has not been captured.",
+  "screen_recording_scope": "Actual desktop window captures show project MCP registration, the read-only pricing prompt, PatchBrief execution and matching receipt lookup.",
   "transcript": "GROK-BUILD-WALKTHROUGH-TRANSCRIPT.md",
   "grok_build_mark": {
     "source_url": "https://media.x.ai/v1/website/grok-build_light_v3-0739016b.png",
@@ -99,11 +99,17 @@
   "media": [
     {
       "filename": "Kujo-Grok-Build-Walkthrough.mp4",
-      "sha256": "e130c809eb1cba28a3797382b7628ef54239be909503abf984040b9819936daa"
+      "sha256": "f64b7f9497a7524b774ad66472c142a341a249a37c4dfc94a2ab52afd6a5f01f"
     },
     {
       "filename": "Kujo-Grok-Build-Walkthrough-HyperFrames.zip",
-      "sha256": "58364c94df5e0d3ebc247389cce23243d9c35ea5146e918e3225fe368f54fe8d"
+      "sha256": "bc14ad3d73b4b34d1a002548e7717c87c644a8842aa52b755701ef8f8ebc5cc7"
     }
-  ]
+  ],
+  "desktop_run": {
+    "model": "Grok 4.7",
+    "invocation_id": "1796071777333-d6b15268-0f90-4a00-bc9c-2e0d378676ab",
+    "receipt_id": "receipt-e9537ff5546b644df7422743",
+    "receipt_sha256": "5fed2e1b11e95096fc9a1e4df83b1a0faad15780a10d14cba632b923966c33de"
+  }
 }

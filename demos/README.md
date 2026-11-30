@@ -15,4 +15,4 @@ The original narrated Cursor walkthrough shows project setup, a read-only pricin
 
 The [workspace registration evidence](cursor-desktop-workspace-registration.json) records the earlier global plugin stop and the project registration check.
 
-The Grok Build-branded draft pairs the official Grok Build mark with the Kujo K and includes updated ElevenLabs narration and an install CTA. It identifies the earlier verified Cursor footage it uses. See the [updated transcript](GROK-BUILD-WALKTHROUGH-TRANSCRIPT.md), [media provenance](grok-build-walkthrough.json), and [Grok Build host evidence](grok-build-host-evidence.json).
+The Grok Build walkthrough shows the signed-in Desktop 3.32.24 run from MCP connection through an unchanged pricing diff and matching receipt. It pairs the official Grok Build mark with the Kujo K, with ElevenLabs narration and a plugin install CTA. See the [updated transcript](GROK-BUILD-WALKTHROUGH-TRANSCRIPT.md), [media provenance](grok-build-walkthrough.json), and [Grok Build host evidence](grok-build-host-evidence.json).
