@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Canonical runtime and product behavior | Passed within local test scope | PatchBrief, ChangeBucket, ShipCheck and a rejected executable Git filter have retained canonical evidence. A successful scan with a failed product gate is verified. |
 | Install, reuse and removal | Passed on macOS x64 inside the verified scope | Clean private state pinned HTTPS setup, warm reuse, corrupt asset rejection, safe CLI config round-trip and workspace rebind. No concurrent multi-harness update trial. |
-| Native plugin | Blocked | Signed-in Desktop 3.32.10 connected to the native server and reported six tools after earlier IPC timeouts. The updated package was installed on disk. Cursor reused a pre-update stdio process. Fresh candidate startup, native root negotiation, in-agent execution, and tool permissions remain open. Explicit CLI fallback registration and removal were verified separately. |
+| Native plugin | Blocked | Signed-in Desktop 3.32.10 connected and called the native Kujo Status tool. The global connection returned an unbound workspace. A registered project server passed canonical invocation and digest-verified receipt lookup in the local contract client. Official Cursor CLI listed all six tools for that project configuration. The signed-in desktop retry and broader native verification remain open. |
 | Capability parity | Blocked | Inventory tracks 51/51 Hermes Abilities and 31 additional identifiers. Three local bindings and two gateway-equivalent operations are exercised. The remaining 77 have no admitted local execution binding. |
 | Effectful approval, Jidoka and governance | Blocked | Local read policy and schema boundaries verified. Human authorization, expiry, replay, effectful execution and governed completion remain unqualified. |
 | Ecosystem integration | Partial | 85 agents, 136 skills, 44 registered workflows and five factory setup paths are discoverable. Ten specialist projections are packaged. Live installation/execution across external services and factory teams remains open. |
@@ -20,6 +20,8 @@
 An authorized operator with an interactive Cursor desktop profile must run the native installation, root negotiation, tool permission, slash command, skill, subagent, hook and update/removal matrix. Full model, factory and hosted agent testing needs the corresponding explicitly authorized credentials, model budget and execution environment. The CLI probe alone cannot qualify native execution. Marketplace publication requires permission to change distribution visibility and submit.
 
 [Local acceptance](../demos/local-evidence.json), [real CLI probe](../demos/cursor-cli-evidence.json), [signed-in desktop evidence](../demos/cursor-desktop-signed-in.json), [checkout fixture](../demos/checkout-evidence.json), [benchmark](../benchmarks/macos-x64.json).
+
+[Workspace registration evidence](../demos/cursor-desktop-workspace-registration.json) records the native stop and the verified project registration contract.
 
 The machine-readable [release gate manifest](../manifests/release-gates.json) drives `npm run release:check`. A failing result blocks promotion of the candidate. Package building and normal CI remain available for testing.
 

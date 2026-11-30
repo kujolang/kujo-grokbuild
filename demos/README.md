@@ -10,3 +10,5 @@ node tests/cursor-host.mjs /absolute/path/to/agent /tmp/cursor-cli-evidence.json
 The checkout fixture reuses Hermes's original app and tests. Canonical Scout and Spec run directly. Canonical Eval verifies the unchanged test suite before and after a deterministic one-line correction. PatchBrief and ShipCheck execute through the local MCP gateway and produce retained receipt references. This driver does not invoke a model or use a Cursor agent session. The install probe uses an actual Cursor CLI build with a fresh user profile.
 
 [Checkout results](checkout-evidence.json), [local MCP test evidence](local-evidence.json), [Cursor CLI test evidence](cursor-cli-evidence.json).
+
+The [desktop smoke-test replay](desktop-replay/README.md) shows the observed native stop and the separately verified project registration. The source is editable in HyperFrames.

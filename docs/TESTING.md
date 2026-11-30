@@ -22,3 +22,5 @@ whether receipt lookup matched. Leave files untouched and skip the terminal.
 ```
 
 Record commands, skills, specialists, optional hooks, permission decisions and native removal separately from this single-Ability smoke test.
+
+If a bound checkout comes back as `workspace_unbound`, use [desktop workspace registration](INSTALLATION.md#desktop-workspace-registration). Repeat the prompt with `kujo-workspace` as the only server and require `root_source: "project_registration"`. Record whether each invocation used the global plugin or the project server.
