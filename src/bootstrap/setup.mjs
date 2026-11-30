@@ -203,8 +203,8 @@ async function installPlugin(selection, agents, update = false) {
       if (error.code === 'ENOENT') return false;
       throw error;
     });
-    if (exists && !update) throw new Error('Kujo Cursor already exists in local plugins. Use update-plugin for the core plugin.');
-    if (!exists && update) throw new Error('Kujo Cursor is missing from local plugins. Use install-plugin first.');
+    if (exists && !update) throw new Error('The kujo-cursor plugin already exists in local plugins. Use update-plugin for the core plugin.');
+    if (!exists && update) throw new Error('The kujo-cursor plugin is missing from local plugins. Use install-plugin first.');
     if (update) await installedManifest(destination, name);
     stage = await mkdtemp(join(plugins, '.kujo-cursor-stage-'));
     await copyPlugin(stage, selection, agents);
@@ -233,7 +233,7 @@ async function installPlugin(selection, agents, update = false) {
       }
       throw error;
     }
-    return { installed: destination, ...(previous ? { previous } : {}), next: 'Reload Cursor and inspect the components in Customize.' };
+    return { installed: destination, ...(previous ? { previous } : {}), next: 'Reload Grok Build Desktop and inspect the components in Customize.' };
   } finally {
     if (stage) await rm(stage, { recursive: true, force: true });
     if (!rollbackFailed) await rmdir(lockPath);
@@ -337,7 +337,7 @@ async function main() {
   if (current.identity !== repository.identity) throw new Error('The Git checkout changed during setup. Reconfirm it and retry.');
   await configure(repository, values, [...new Set(values.ability)]);
   return { ...summary, repository: repository.root, profile: values.profile, mode: values.mode,
-    next: 'Reload Cursor and invoke kujo_doctor from the selected workspace.' };
+    next: 'Reload Grok Build Desktop and invoke kujo_doctor from the selected workspace.' };
 }
 
 try {

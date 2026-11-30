@@ -15,6 +15,7 @@ test('native plugin format, executable launcher and documented components', asyn
   const manifest = await json('.cursor-plugin/plugin.json');
   assert.equal(manifest.version, (await json('package.json')).version);
   assert.equal(manifest.name, 'kujo-cursor');
+  assert.equal(manifest.displayName, 'Kujo for Grok Build');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   await access(join(plugin, manifest.logo));
   const mcp = await json('mcp.json');

@@ -1,12 +1,12 @@
 {
   "name": "kujo-cursor",
-  "displayName": "Kujo Cursor",
+  "displayName": "Kujo for Grok Build",
   "version": "0.1.0",
-  "description": "Discover Kujo tools, review local repository changes, and inspect canonical execution receipts in Cursor.",
+  "description": "Discover Kujo tools, review local repository changes, and inspect canonical execution receipts in Grok Build.",
   "author": { "name": "Kujolang" },
   "homepage": "https://kujolang.ai/",
   "repository": "https://github.com/kujolang/kujo-cursor",
   "license": "MIT",
-  "keywords": ["kujo", "review", "verification", "evidence", "mcp"],
+  "keywords": ["kujo", "grok-build", "review", "verification", "evidence", "mcp"],
   "logo": "assets/kujo.svg"
 }

@@ -4,7 +4,7 @@ Install and bind your workspace using the [installation guide](INSTALLATION.md).
 
 The demo prefers PatchBrief when it is ready in the selected profile. A custom profile can use another ready local Ability. If the profile has no ready Abilities, the demo returns `demo_ability_unavailable`. Use `kujo_status` to review its binding and readiness.
 
-In Cursor, try:
+In Grok Build Desktop, try:
 
 - “Review my changes with Kujo.” The native review command inspects PatchBrief and ChangeBucket and runs the ready checks.
 - “Show the evidence for that review.” Give the invocation ID to Retrieve.

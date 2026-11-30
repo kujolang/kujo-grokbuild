@@ -1,6 +1,6 @@
 ---
 name: kujo-workspace
-description: Use when the user requests Kujo repository review, verification, evidence or ecosystem discovery in Cursor.
+description: Use when the user requests Kujo repository review, verification, evidence or ecosystem discovery in Grok Build Desktop.
 ---
 
 1. Use kujo_discover to find a focused set of relevant capabilities. Inspect an exact ID before executing.

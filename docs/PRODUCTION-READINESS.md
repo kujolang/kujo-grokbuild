@@ -1,6 +1,6 @@
 # Production readiness
 
-**Release gate: blocked.** Kujo Cursor has a verified signed-in Desktop review flow through project registration and an explicit Cursor CLI MCP fallback. Full parity, global plugin workspace binding, wider host qualification, and public distribution remain open.
+**Release gate: blocked.** Kujo for Grok Build has a verified legacy signed-in Cursor Desktop review flow through project registration and an explicit Cursor CLI MCP fallback. See [Grok Build compatibility](GROK-BUILD.md) for the new host’s independent verification scope. Full parity, global plugin workspace binding, wider host qualification, and public distribution remain open.
 
 | Gate | Result | Independent evidence or missing input |
 | --- | --- | --- |

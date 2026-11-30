@@ -2,6 +2,8 @@
 
 ## 0.1.0 release candidate
 
+- Present the plugin as Kujo for Grok Build and retain its existing install ID, launcher, and receipt store.
+
 - Native Cursor plugin, 17 commands and optional canonical specialist projections.
 - Six-tool discovery and evidence gateway with three local canonical repository-review bindings.
 - Verified-asset workspace bootstrap for macOS and Linux. Cursor CLI fallback and removal command.

@@ -1,8 +1,8 @@
 # Releasing
 
-Once `npm run release:check` reports readiness and the [production evidence](PRODUCTION-READINESS.md) has been reviewed, run the package tests, `node scripts/package.mjs`, and verify dist/SHA256SUMS. Compare the archive SHA across two builds from the same commit. The committed manifest can be tested through Cursor's local plugin import. Keep direct MCP test evidence separate from native feature validation.
+Once `npm run release:check` reports readiness and the [production evidence](PRODUCTION-READINESS.md) has been reviewed, run the package tests, `node scripts/package.mjs`, and verify dist/SHA256SUMS. Compare the archive SHA across two builds from the same commit. The committed manifest can be tested through Grok Build’s local plugin import. Keep direct MCP test evidence separate from native feature validation.
 
-Distribution materials are prepared under the marketplace brief. A public Git repository and Cursor approval are required for a Marketplace listing. GitHub releases, Kennel enrollment, website publication and Marketplace submission require specific authorization. CI builds artifacts and does not publish them. [Cursor plugin submission reference](https://cursor.com/docs/reference/plugins).
+Distribution materials are prepared under the marketplace brief. A public Git repository and Grok Build Marketplace approval are required for a Marketplace listing. GitHub releases, Kennel enrollment, website publication and Marketplace submission require specific authorization. CI builds artifacts and does not publish them. [Grok Build plugin submission reference](https://docs.grok.com/build/agents-window/reference/plugins#submitting-a-plugin).
 
 The release check requires each mandatory gate and checks each recorded status and evidence file. The local execution gate requires successful receipt summaries for all three local Abilities at the pinned revisions, including the recorded ShipCheck verdict. The Cursor CLI gate requires a versioned probe with a ready registration, the six expected tools and evidence of removal. An operator reviews evidence provenance and any remaining gate before marking it passed.
 

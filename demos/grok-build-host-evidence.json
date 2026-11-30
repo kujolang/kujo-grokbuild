@@ -1,0 +1,62 @@
+{
+  "schema": "kujo.cursor.grok-build-host-evidence/v1",
+  "date": "2026-11-30",
+  "os": "macOS 26.6.2 x86_64",
+  "desktop": {
+    "official_download": "https://api2.cursor.sh/updates/download/golden/darwin-x64/cursor/3.32",
+    "dmg_sha256": "51a734b5e4fa4b601a73f8e3300b885b431f002cd1b75d2be0b882d14507d555",
+    "outer_bundle": "Grok Build.app",
+    "internal_product_name": "Cursor",
+    "version": "3.32.24",
+    "commit": "35373c21b6adbc9abeeaff77fdc78e2c008ba8a0",
+    "signed_team": "VDXQ22DGB9",
+    "signature_verified": true,
+    "gatekeeper": "accepted, Notarized Developer ID",
+    "launched_on_pricing_fixture": true,
+    "agents_window": "built-in; new Agents Window beta disabled for the signed-in account at launch",
+    "interactive_prompt_verified": false,
+    "blocker": "macOS lock screen prevented interactive capture"
+  },
+  "terminal": {
+    "version": "grok 2.0.5 (d7d7ffad0170, public 1.0.96) [unified]",
+    "official_download": "https://x.ai/cli/unified/agent-host-2.0.5-macos-x86_64",
+    "sha256": "5a8c76be988664ee83a910a27f2d4dfca0d48e0ab472c644dce50a7689af0303",
+    "credential_free": true,
+    "source_file": ".cursor/mcp.json",
+    "server": "kujo-workspace",
+    "rejected_without_trust_in_fresh_profile": true,
+    "doctor_after_trust_succeeded_without_repeating_trust": true,
+    "trusted_handshake": "protocol 2025-11-25",
+    "tools": [
+      "kujo_discover",
+      "kujo_doctor",
+      "kujo_execute",
+      "kujo_inspect",
+      "kujo_receipts",
+      "kujo_status"
+    ],
+    "list_json_after_trust": [],
+    "doctor_source_label": ".mcp.json",
+    "absent_after_unregister": true,
+    "model_prompt_verified": false
+  },
+  "legacy_cli": {
+    "version": "2026.11.22-e9042b2",
+    "tools_discovered": 6,
+    "absent_after_unregister": true
+  },
+  "independent_local_execution": {
+    "driver": "Kujo operator CLI using the same bound disposable Git fixture",
+    "ability_id": "kujo.patchbrief.changes.summarize",
+    "invocation_id": "1796071357154-49c4283c-9c4f-4ead-853c-1abf7080a4f6",
+    "receipt_id": "receipt-5ecec4fc606f131f4f7e2882",
+    "receipt_sha256": "ac4905ed0dbec688ba3f46983a0b2444af21b850ec07156fd16f1d7ae638c8e5",
+    "export_verified": true,
+    "product_summary": {
+      "files_changed": 1,
+      "lines_added": 1,
+      "lines_removed": 1
+    },
+    "unchanged_pricing_diff_sha256": "f1e3054e4e5a3b292cba52a613cca77c4e50079d03d3df21c441b63bef7a0992"
+  }
+}
