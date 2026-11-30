@@ -24,4 +24,4 @@ Cursor looks up the receipt and confirms it matches. The same receipt can be exp
 
 ## Get started · 53.75s
 
-Sign up free at Cursor dot com. If you have access to the Kujo Cursor preview, follow the setup guide and try it on your next diff.
+Install the Kujo Cursor plugin. Then ask Cursor to review your next change with Kujo and see exactly what ran.

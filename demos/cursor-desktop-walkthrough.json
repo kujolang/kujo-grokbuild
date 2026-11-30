@@ -42,7 +42,7 @@
       },
       {
         "id": "cta",
-        "sha256": "a1dc9efbfd7672eff8bf07469d5198d99bf9e8530f0bb529c1c8a16a5a1bd92a"
+        "sha256": "0ec14a0346d88e989f29aab5efb278b1e0ab6aad17d7df52639944058e993e6b"
       }
     ],
     "integrated_lufs": -16.4,
@@ -50,18 +50,17 @@
     "auditioned": false
   },
   "distribution": {
-    "scope": "preview walkthrough",
-    "signup": "https://cursor.com/",
-    "kujo_setup": "preview access required"
+    "scope": "plugin launch walkthrough",
+    "action": "Install the Kujo Cursor plugin"
   },
   "artifacts": [
     {
       "filename": "Kujo-Cursor-Walkthrough.mp4",
-      "sha256": "8822909ed97d694f1ba1f5ff1b4ee8f46e11b797672d9c07566bfdc1a807dac3"
+      "sha256": "1bfa9a8259fb2854ca20d2ad54c2907a2cdc984970584aa4898110afb46a9e98"
     },
     {
       "filename": "Kujo-Cursor-Walkthrough-HyperFrames.zip",
-      "sha256": "d58817d1e82a3d1d81db12c050af17e8f2c2dfda7a3d3cdbfa0c7bb1bd784909"
+      "sha256": "aede6dc9052cebde418b96128df07864993902d029278efd5d525f1bc0be940a"
     }
   ]
 }
