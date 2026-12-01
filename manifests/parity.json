@@ -3729,9 +3729,20 @@
       "dependencies": [
         "kujo"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "013fce38-f94b-441a-9c6e-60f0bceb87ff",
+          "invocation_id": "013fce38-f94b-441a-9c6e-60f0bceb87ff",
+          "status": "completed",
+          "gateway_invocation_id": "1796139198571-a52c1e30-ba49-4b55-9f30-40818d043bfb",
+          "sha256": "cf926c5a806708c8e4649d92ebb10d9cacb74789982372d85ca82e8d57a4577b",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -4948,9 +4959,20 @@
       "dependencies": [
         "lens"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-dca2cd8e-252a-4dea-bca2-1b56e5070a42",
+          "invocation_id": "063390aa-0fda-4806-9b3a-acf5ebfb6702",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796139212149-1b685e04-6864-4bf3-bbc7-58a3e258323a",
+          "sha256": "165ff9ccbda98783646599222cca56919944c045ba470b949cf2516917d1ebf6",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -6803,9 +6825,20 @@
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-97308513-5e2d-4d74-8294-bb306026c465",
+          "invocation_id": "2ba986d6-3221-4d80-98bb-940c8cf98a5a",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796139209935-0404e102-a4cd-44ff-82cc-decb1b26f1d9",
+          "sha256": "47249bcbd458cea6fd931bfa54ae1fa33b18d9b8d9e5e135d78f669156a3eb2f",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7672,9 +7705,20 @@
       "grok_build_mechanism": "operator-configured canonical provider",
       "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-ecb9ae4a-2c19-40f0-9cf7-5272f780a03d",
+          "invocation_id": "74597fad-8c88-4636-bf04-b30a6ce4ec1b",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796139207525-819b6dd7-58e3-4d44-82d9-4513c72eec36",
+          "sha256": "68da716558293fb62080b8f58330bcc08ec49fce733dbbaa8afc440bd8f18b7e",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -8314,9 +8358,20 @@
       "grok_build_mechanism": "operator-configured canonical provider",
       "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-30819ad0-bf44-4e2d-a2bb-39d53876cbcb",
+          "invocation_id": "665ae96d-794b-4d0d-a9f6-c68ff60cf92b",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796139208616-cc4c8662-bec0-4a03-8406-4d8d6c906b7a",
+          "sha256": "b308c78b9f6a423e54579c35da14eadf82ac64702ab9726ccda7eb6f15b1d1bd",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -12548,9 +12603,20 @@
       "dependencies": [
         "tribunal"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-58600545-81ea-4c45-9787-99727dbf1d3e",
+          "invocation_id": "03c910aa-12ca-4a52-8c89-dddfb5b4c4ab",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796139210927-070296e9-2685-49ec-954b-e91a57c7f717",
+          "sha256": "2a3f781358a06ff11ac893ebe30755272b745f705c53bd9cfbb5c7b128b8bac4",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -13702,9 +13768,20 @@
       "dependencies": [
         "workcell"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "cd30bc10-55f4-43d6-b9cc-a3d3948aa252",
+          "invocation_id": "cd30bc10-55f4-43d6-b9cc-a3d3948aa252",
+          "status": "completed",
+          "gateway_invocation_id": "1796139202684-7272997c-802f-48c4-a736-10f0438dc72d",
+          "sha256": "4bd84aa71ed90265753b8eaba5156f24902969b9a4caabddd778d2438328e7ef",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -13892,9 +13969,20 @@
       "dependencies": [
         "workcell"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "722cb5f5-0cd1-42c9-bb4b-fa8661bc2828",
+          "invocation_id": "722cb5f5-0cd1-42c9-bb4b-fa8661bc2828",
+          "status": "completed",
+          "gateway_invocation_id": "1796139200588-c6e8a457-3c19-480b-8064-02169687978f",
+          "sha256": "408dc555fc2b38348decfc48efa714d3ede4673b8e13ef8e1f486ed8a6b55c40",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
