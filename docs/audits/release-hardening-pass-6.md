@@ -1,6 +1,6 @@
 # Kujo Cursor release hardening pass 6
 
-Audited `kujolang/kujo-cursor` on `main` from `fa590641d0684eac405713b513a25806f3c3b3c2` through implementation commit `99ad7888895c62909036d21abc90912fd56f678e`. The target is the local Cursor integration backed by the pinned Kujo runtime and canonical Ability repository-review pack. The baseline passed all 36 local offline tests. Both platform jobs in the previous hosted run ultimately passed. [Baseline CI](https://github.com/kujolang/kujo-cursor/actions/runs/46288758190).
+Audited `kujolang/kujo-cursor` on `main` from `fa590641d0684eac405713b513a25806f3c3b3c2` through implementation commit `99ad7888895c62909036d21abc90912fd56f678e`. The target is the local Cursor integration backed by the pinned Kujo runtime and canonical Ability repository-review pack. The baseline passed all 36 local offline tests. Both platform jobs in the previous hosted run ultimately passed. [Baseline CI](https://github.com/kujolang/kujo-grokbuild/actions/runs/46288758190).
 
 | Finding | Priority | Evidence and resolution |
 | --- | --- | --- |

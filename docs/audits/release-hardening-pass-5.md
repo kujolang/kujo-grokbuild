@@ -1,6 +1,6 @@
 # Kujo Cursor release hardening pass 5
 
-The audit covered `kujolang/kujo-cursor` on `main` from `8a5a08a63135287df5aac561166b30ed4f7eccba` through implementation commit `baa48fca63ecd04ab31a2e7a4b1c1e9475e19592`. The baseline passed 34 offline tests on macOS. The prior archive also passed hosted Ubuntu and macOS CI. [Baseline CI run](https://github.com/kujolang/kujo-cursor/actions/runs/46287714739).
+The audit covered `kujolang/kujo-cursor` on `main` from `8a5a08a63135287df5aac561166b30ed4f7eccba` through implementation commit `baa48fca63ecd04ab31a2e7a4b1c1e9475e19592`. The baseline passed 34 offline tests on macOS. The prior archive also passed hosted Ubuntu and macOS CI. [Baseline CI run](https://github.com/kujolang/kujo-grokbuild/actions/runs/46287714739).
 
 | ID | Priority | Finding | Fix and evidence |
 | --- | --- | --- | --- |

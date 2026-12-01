@@ -28,12 +28,12 @@ try {
 }
 let stage;
 try {
-  const archive = `kujo-cursor-${manifest.version}.tar.gz`;
-  const tar = git('archive', '--format=tar', '--prefix=kujo-cursor/', commit, '--', ...fields);
+  const archive = `kujo-grokbuild-${manifest.version}.tar.gz`;
+  const tar = git('archive', '--format=tar', '--prefix=kujo-grokbuild/', commit, '--', ...fields);
   const bytes = gzipSync(tar, { level: 9 });
   const archiveHash = digest(bytes);
   const provenance = JSON.stringify({
-    schema: 'kujo.cursor.release-provenance/v1', repository: 'kujolang/kujo-cursor',
+    schema: 'kujo.cursor.release-provenance/v1', repository: 'kujolang/kujo-grokbuild',
     commit, archive, sha256: archiveHash, bytes: bytes.length, dependencies,
   }, null, 2) + '\n';
   const sums = `${archiveHash}  ${archive}\n${digest(provenance)}  provenance.json\n`;

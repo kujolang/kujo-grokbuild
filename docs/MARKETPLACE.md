@@ -6,7 +6,7 @@ Discover Kujo’s repository tools and inspect evidence from local change-review
 
 - Keywords: Kujo, review, verification, MCP, receipts.
 - Assets: [Kujo mark](../assets/kujo.svg). Native screenshots require real host validation.
-- Source: [Kujolang repository](https://github.com/kujolang/kujo-cursor).
+- Source: [Kujolang repository](https://github.com/kujolang/kujo-grokbuild).
 - Support: use the repository issue tracker for general support and the contact in SECURITY for sensitive reports.
 - Privacy: canonical outputs stay in the operator’s local receipt store. Compact summaries are returned to Grok Build and subject to its configured model and settings. No Kujo provider credentials or telemetry endpoint are configured.
 - Compatibility: macOS/Linux, Node.js 22+, Kujo 1.10.0 pinned runtime, OS Git, curl and tar. See the host matrix and exact tested version.
