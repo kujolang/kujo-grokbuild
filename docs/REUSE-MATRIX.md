@@ -6,6 +6,6 @@
 | PatchBrief, ChangeBucket and ShipCheck | Canonical executable sources and JSON process binding. |
 | Authenticated gateway | Existing canonical connector with independent setup and authority. |
 | Profiles and discovery | Hermes, CMD and OpenCode metadata with source-specific definitions retained. |
-| Native agent and skill guidance | Canonical source definitions with a Cursor projection. |
+| Native agent and skill guidance | Canonical source definitions with a Grok Build projection. |
 | Factories | Product-specific setup and entry points surfaced on demand. |
-| Cursor-specific code | Native manifest, guidance, stdio framing, root negotiation and setup. |
+| Grok Build-specific code | Native manifest, guidance, stdio framing, root negotiation and setup. |

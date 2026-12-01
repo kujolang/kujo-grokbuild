@@ -8,4 +8,4 @@
 | Pi | src/capabilities.mjs, signed integration registry, extensions/kujo.ts | Account for aliases and effect differences. Pi-specific provider and event scope stays with Pi. |
 | Paperclip | Component registry, bundled Workcell/MCP, production install verification | Preserve routing, state and deployment ownership. |
 | Slack | Agent host, OAuth and event connectors | Slack identity and authorization are platform-specific. |
-| Existing Cursor | MCP connector host-configs/cursor.json | Independent canonical connector for service-backed Abilities. |
+| Existing Grok Build | Maintained MCP connector | Independent canonical connector for service-backed Abilities. |

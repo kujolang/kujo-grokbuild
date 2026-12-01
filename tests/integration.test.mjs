@@ -26,9 +26,9 @@ async function git(repo, ...args) {
 }
 
 test('packaged local gateway and installer acceptance', { timeout: 240000 }, async t => {
-  const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-fixture-'));
-  const env = { ...process.env, KUJO_CURSOR_STATE: join(dir, 'state') };
-  const pid = await mkdtemp(join(tmpdir(), 'kujo-cursor-install-home-'));
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-fixture-'));
+  const env = { ...process.env, KUJO_GROKBUILD_STATE: join(dir, 'state') };
+  const pid = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-install-home-'));
   const workspace = join(dir, 'repository');
   await mkdir(workspace);
   await git(workspace, 'init', '-q');
@@ -49,7 +49,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   await t.test('dry plan does not write state and warm plan reuses verified artifacts', async () => {
     const cold = JSON.parse((await cli('plan', '--ship')).stdout);
     assert.equal(cold.artifacts.length >= 4, true);
-    await assert.rejects(readdir(env.KUJO_CURSOR_STATE), { code: 'ENOENT' });
+    await assert.rejects(readdir(env.KUJO_GROKBUILD_STATE), { code: 'ENOENT' });
     await setup('--ship', '--profile', 'ship');
     const warm = JSON.parse((await cli('plan', '--ship')).stdout);
     assert.equal(warm.artifacts.length, 0);
@@ -58,7 +58,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     mcp = await mcpClient(plugin, env, [root]);
   });
   await t.test('only six tools and compact schemas are visible at startup', async () => {
-    assert.equal(mcp.init.result.serverInfo.name, 'kujo-cursor');
+    assert.equal(mcp.init.result.serverInfo.name, 'kujo-grokbuild');
     const { result } = await mcp.request('tools/list', {});
     assert.equal(result.tools.length, 6);
     assert.ok(Buffer.byteLength(JSON.stringify(result)) < 5000);
@@ -149,7 +149,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const id = evidence[0].invocation_id;
     const lookup = await mcp.call('kujo_receipts', { invocation_id: id });
     assert.equal(lookup.evidence.sha256, evidence[0].sha256);
-    const workspaces = join(env.KUJO_CURSOR_STATE, 'workspaces');
+    const workspaces = join(env.KUJO_GROKBUILD_STATE, 'workspaces');
     const state = join(workspaces, (await readdir(workspaces))[0]);
     receiptFile = join(state, 'receipts', id + '.json');
     const raw = await readFile(receiptFile);
@@ -186,7 +186,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const state = dirname(dirname(receiptFile));
     const config = JSON.parse(await readFile(join(state, 'config.json')));
     const binary = await readRuntime();
-    const artifact = name => join(env.KUJO_CURSOR_STATE, 'artifacts', lock.sources[name].sha256);
+    const artifact = name => join(env.KUJO_GROKBUILD_STATE, 'artifacts', lock.sources[name].sha256);
     const invocation_id = `${Date.now()}-${randomUUID()}`;
     const audit = join(state, 'audit', invocation_id + '-preflight.json');
     await writeFile(audit, 'Existing preflight record.', { flag: 'wx' });
@@ -328,7 +328,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const file = join(dirname(dirname(receiptFile)), 'config.json');
     const valid = await readFile(file, 'utf8');
     const legacy = JSON.parse(valid);
-    legacy.schema = 'kujo.cursor.workspace/v1';
+    legacy.schema = 'kujo.grokbuild.workspace/v1';
     delete legacy.workspace_identity;
     await writeFile(file, JSON.stringify(legacy));
     assert.equal((await mcp.call('kujo_status')).workspace_state, 'workspace_rebind_required');
@@ -376,8 +376,8 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await command('install-plugin');
     await command('install-specialists', '--agent', 'code-reviewer');
     await assert.rejects(command('install-plugin'), /already exists/);
-    const cursor = join(pid, '.cursor');
-    const pluginDir = join(cursor, 'plugins', 'local', 'kujo-cursor');
+    const hostConfig = join(pid, '.cursor');
+    const pluginDir = join(hostConfig, 'plugins', 'local', 'kujo-grokbuild');
     const manifestPath = join(pluginDir, '.cursor-plugin', 'plugin.json');
     const originalManifest = await readFile(manifestPath, 'utf8');
     await writeFile(manifestPath, JSON.stringify({ name: 'other-plugin' }));
@@ -389,11 +389,11 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(result.installed, pluginDir);
     assert.equal(await readFile(join(result.previous, 'old-marker'), 'utf8'), 'Prior installed files.');
     await assert.rejects(readFile(join(pluginDir, 'old-marker')), { code: 'ENOENT' });
-    const lockPath = join(cursor, 'plugins', '.kujo-cursor-update-lock');
+    const lockPath = join(hostConfig, 'plugins', '.kujo-grokbuild-update-lock');
     await mkdir(lockPath);
     try { await assert.rejects(command('update-plugin'), /installation is locked/); }
     finally { await rm(lockPath, { recursive: true }); }
-    const server = join(cursor, 'mcp.json');
+    const server = join(hostConfig, 'mcp.json');
     const unrelated = { mcpServers: { other: { command: '/usr/bin/true' } }, custom: ['keep'] };
     await writeFile(server, JSON.stringify(unrelated), { mode: 0o600 });
     assert.equal(JSON.parse((await command('register-cli')).stdout).changed, true);
@@ -408,7 +408,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(JSON.parse(await readFile(server)).mcpServers['kujo-local'].command, process.execPath);
     assert.equal(JSON.parse((await command('unregister-cli')).stdout).changed, true);
     assert.deepEqual(JSON.parse(await readFile(server)), unrelated);
-    assert.match(await readFile(join(cursor, 'plugins', 'local', 'kujo-specialists', 'agents', 'code-reviewer.md'), 'utf8'), /readonly: true/);
+    assert.match(await readFile(join(hostConfig, 'plugins', 'local', 'kujo-specialists', 'agents', 'code-reviewer.md'), 'utf8'), /readonly: true/);
   });
   await t.test('CLI registration preserves invalid or oversized configurations and compacts when safe', async () => {
     const isolated = { ...env, HOME: pid };
@@ -442,7 +442,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     }
   });
   await t.test('optional lifecycle observer records bounded metadata, with passive mode silent', async () => {
-    const workspaces = join(env.KUJO_CURSOR_STATE, 'workspaces');
+    const workspaces = join(env.KUJO_GROKBUILD_STATE, 'workspaces');
     const observations = join(workspaces, (await readdir(workspaces))[0], 'observations');
     const send = async (event, session = 'critical-session-identifier') => {
       const child = spawn(process.execPath, ['src/host/observe.mjs'], { cwd: plugin, env, stdio: ['pipe', 'pipe', 'inherit'] });
@@ -493,7 +493,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       ...lock.runtimes[target], binary_sha256: sha(forwarder), binary_bytes: Buffer.byteLength(forwarder),
     } } };
     await writeFile(join(fixture, 'manifests', 'dependencies.json'), JSON.stringify(fixturePins));
-    const isolated = { ...env, HOME: home, KUJO_CURSOR_STATE: join(dir, 'isolated-runtime-state') };
+    const isolated = { ...env, HOME: home, KUJO_GROKBUILD_STATE: join(dir, 'isolated-runtime-state') };
     const client = await mcpClient(fixture, isolated);
     try {
       assert.equal((await client.call('kujo_doctor')).ok, true);
@@ -508,7 +508,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     }
   });
   await t.test('modified source files fail integrity checks at execution and setup', async () => {
-    const installed = join(env.KUJO_CURSOR_STATE, 'artifacts', lock.sources.ability.sha256);
+    const installed = join(env.KUJO_GROKBUILD_STATE, 'artifacts', lock.sources.ability.sha256);
     const source = join(installed, 'src', 'runtime.kujo');
     const initial = await readFile(source);
     await writeFile(source, Buffer.concat([initial, Buffer.from('\n# local fixture edit\n')]));
@@ -547,9 +547,9 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   });
   await t.test('workspace registration pins operator-approved scope and preserves other MCP entries', async () => {
     const project = join(dir, 'registered-project');
-    const cursor = join(project, '.cursor');
-    const file = join(cursor, 'mcp.json');
-    await mkdir(cursor, { recursive: true, mode: 0o700 });
+    const hostConfig = join(project, '.cursor');
+    const file = join(hostConfig, 'mcp.json');
+    await mkdir(hostConfig, { recursive: true, mode: 0o700 });
     await git(project, 'init', '-q');
     await writeFile(join(project, 'pricing.txt'), 'price=20\n');
     await git(project, 'add', 'pricing.txt');
@@ -630,12 +630,12 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await mkdir(corrupt);
     await writeFile(join(corrupt, 'ability.tar.gz'), 'broken artifact');
     await assert.rejects(run(process.execPath, ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace],
-      { cwd: plugin, env: { ...env, KUJO_CURSOR_STATE: badState, KUJO_CURSOR_OFFLINE_ARTIFACTS: corrupt } }),
+      { cwd: plugin, env: { ...env, KUJO_GROKBUILD_STATE: badState, KUJO_GROKBUILD_OFFLINE_ARTIFACTS: corrupt } }),
       /integrity check failed|Missing offline artifact|no such file/);
     await assert.rejects(readdir(join(badState, 'workspaces')), { code: 'ENOENT' });
   });
-  if (process.env.KUJO_CURSOR_ACCEPTANCE_REPORT && evidence.length === 4) {
-    await writeFile(process.env.KUJO_CURSOR_ACCEPTANCE_REPORT, JSON.stringify({ execution_surface: 'local MCP contract client',
+  if (process.env.KUJO_GROKBUILD_ACCEPTANCE_REPORT && evidence.length === 4) {
+    await writeFile(process.env.KUJO_GROKBUILD_ACCEPTANCE_REPORT, JSON.stringify({ execution_surface: 'local MCP contract client',
       platform: process.platform, arch: process.arch, node: process.version, evidence }, null, 2) + '\n');
   }
 });

@@ -10,8 +10,8 @@ Use `kujo_discover({ "kind": "factory" })` and Inspect on one of the five IDs be
 | publishing-house-factory | [Publishing House Factory](https://github.com/kujolang/publishing-house-factory) |
 | product-launch-factory | [Product Launch Factory](https://github.com/kujolang/product-launch-factory) |
 
-Use the owning project's pinned checkout and review its requirements. Each factory manages its own dependency setup, workflow invocation, credentials, provider charges and evidence. Some factories need runtime infrastructure such as Chromium or FFmpeg. Kujo Cursor does not install factory dependencies or exercise factory execution, approval, cancellation, or resume automatically.
+Use the owning project's pinned checkout and review its requirements. Each factory manages its own dependency setup, workflow invocation, credentials, provider charges and evidence. Some factories need runtime infrastructure such as Chromium or FFmpeg. Kujo for Grok Build does not install factory dependencies or exercise factory execution, approval, cancellation, or resume automatically.
 
 ## Independent service connection
 
-Where an operator already runs an authenticated canonical Ability gateway, the maintained [Kujo Ability connector](https://github.com/kujolang/mcp/tree/main/integrations/kujo-ability) can coexist with Kujo Cursor. Set approved gateway variables in the invoking environment, then run `node bin/kujo-ability.mjs connect --host cursor --scope project` from the connector, with its documented project scope. Gateway-owned receipts and its principal-specific authorization stay independent of the local plugin.
+Where an operator already runs an authenticated canonical Ability gateway, the [Kujo Ability connector](https://github.com/kujolang/mcp/tree/main/integrations/kujo-ability) can coexist with Kujo for Grok Build. Follow the connector’s own host setup instructions. Its authorization and receipts remain separate.

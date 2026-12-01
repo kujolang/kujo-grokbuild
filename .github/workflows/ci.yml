@@ -20,10 +20,10 @@ jobs:
       - name: Install pinned Kujo assets for a disposable repo
         shell: bash
         run: |
-          probe="$RUNNER_TEMP/kujo-cursor-probe"
+          probe="$RUNNER_TEMP/kujo-grokbuild-probe"
           git init -q "$probe"
-          bin/kujo-cursor setup --workspace "$probe" --ship --profile ship
-          runtime=$(find "$HOME/.local/share/kujo-cursor/artifacts" -name kujo -type f | head -1)
+          bin/kujo-grokbuild setup --workspace "$probe" --ship --profile ship
+          runtime=$(find "$HOME/.local/share/kujo-grokbuild/artifacts" -name kujo -type f | head -1)
           dirname "$runtime" >> "$GITHUB_PATH"
       - name: Check Kujo formatting
         run: npm run format:check

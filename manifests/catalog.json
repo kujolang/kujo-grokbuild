@@ -1847,7 +1847,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -1865,7 +1865,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -1883,7 +1883,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -1955,7 +1955,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -1973,7 +1973,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -2063,7 +2063,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -2099,7 +2099,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -2225,7 +2225,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -2279,7 +2279,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",
@@ -2297,7 +2297,7 @@
       "full",
       "custom"
     ],
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "source": {
       "repository": "kujo-agents",

@@ -1,0 +1,19 @@
+{
+  "platform": "darwin",
+  "architecture": "x64",
+  "version": "grok 2.0.5 (d7d7ffad0170, public 1.0.96) [unified]",
+  "credential_free": true,
+  "server": "kujo-workspace",
+  "rejected_without_trust": true,
+  "healthy": true,
+  "handshake": "protocol 2025-11-25",
+  "tools": [
+    "kujo_discover",
+    "kujo_doctor",
+    "kujo_execute",
+    "kujo_inspect",
+    "kujo_receipts",
+    "kujo_status"
+  ],
+  "absent_after_unregister": true
+}

@@ -19,8 +19,8 @@ const dir = await mkdtemp(join(tmpdir(), 'kujo-checkout-fixture-'));
 const repo = join(dir, 'checkout');
 const state = join(dir, 'state');
 const env = { PATH: `${dirname(kujo)}:/usr/local/bin:/usr/bin:/bin`, PYTHONDONTWRITEBYTECODE: '1',
-  HOME: process.env.HOME, KUJO_CURSOR_STATE: state, KUJO_BIN: kujo,
-  ...(process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS ? { KUJO_CURSOR_OFFLINE_ARTIFACTS: process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS } : {}) };
+  HOME: process.env.HOME, KUJO_GROKBUILD_STATE: state, KUJO_BIN: kujo,
+  ...(process.env.KUJO_GROKBUILD_OFFLINE_ARTIFACTS ? { KUJO_GROKBUILD_OFFLINE_ARTIFACTS: process.env.KUJO_GROKBUILD_OFFLINE_ARTIFACTS } : {}) };
 const git = (root, args) => run('/usr/bin/git', ['-C', root, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', ...args], { env });
 const textDigest = input => createHash('sha256').update(input).digest('hex');
 let client;

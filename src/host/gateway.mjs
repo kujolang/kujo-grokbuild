@@ -73,7 +73,7 @@ export function worker(binary, entry, request, { moduleRoot, write = false, time
 export function createGateway() {
   const session_id = randomUUID();
   let runtime;
-  const rootsChanged = () => fail('workspace_roots_changed', 'Cursor changed the workspace roots. Confirm the active checkout before retrying.');
+  const rootsChanged = () => fail('workspace_roots_changed', 'Grok Build changed the workspace roots. Confirm the active checkout before retrying.');
   return async (tool, input, roots, cancelled, staleRoots = () => false) => {
     if (staleRoots()) return rootsChanged();
     let pending = (runtime ||= verifyRuntime());
@@ -92,7 +92,7 @@ export function createGateway() {
     const binary = verified?.path;
     if (!binary) {
       if (tool === 'kujo_doctor' || tool === 'kujo_status') {
-        return { ...fail('runtime_missing', 'Run the bundled bin/kujo-cursor plan, then setup. Reload Cursor after installation.'),
+        return { ...fail('runtime_missing', 'Run the bundled bin/kujo-grokbuild plan, then setup. Reload Grok Build after installation.'),
           platform: target, required_runtime: lock.runtime_version };
       }
       return fail('runtime_missing', 'Use kujo_doctor for setup instructions.');

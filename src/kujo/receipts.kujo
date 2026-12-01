@@ -1,4 +1,4 @@
-from cursor_catalog import failure, value
+from catalog import failure, value
 
 receipt_byte_limit := 2097152
 
@@ -56,7 +56,7 @@ export func receipt_envelope(config, receipt, revisions, input) {
         "dependency_revisions": revisions
     }
     data := {
-        "schema": "kujo.cursor.receipt-envelope/v1",
+        "schema": "kujo.grokbuild.receipt-envelope/v1",
         "sha256": digest, "receipt_bytes": raw, "metadata": metadata,
         "envelope_sha256": sha256(digest + ":" + to_json(metadata))
     }
@@ -91,7 +91,7 @@ export func read_receipt(config, key, include_bytes) {
     } except error {
         return failure("receipt_format", "Receipt envelope is not valid JSON.")
     }
-    if type(envelope) != "dict"||value(envelope, "schema", "") != "kujo.cursor.receipt-envelope/v1" {
+    if type(envelope) != "dict"||value(envelope, "schema", "") != "kujo.grokbuild.receipt-envelope/v1" {
         return failure("receipt_format", "Receipt envelope schema verification failed.")
     }
     raw := value(envelope, "receipt_bytes", "")

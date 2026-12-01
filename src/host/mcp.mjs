@@ -73,7 +73,7 @@ process.stdout.on('error', err => {
   process.stdin.destroy();
   if (err.code !== 'EPIPE') {
     process.exitCode = 1;
-    process.stderr.write('Kujo Cursor MCP output stream failed.\n');
+    process.stderr.write('Kujo for Grok Build MCP output stream failed.\n');
   }
 });
 
@@ -163,7 +163,7 @@ function accept(frame) {
     return reply(id, {
       protocolVersion: versions.has(params.protocolVersion) ? params.protocolVersion : '2025-11-25',
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: 'kujo-cursor', version: '0.1.0' },
+      serverInfo: { name: 'kujo-grokbuild', version: '0.1.0' },
     });
   }
   if (!initialized) return error(id, -32000, 'Initialize the server first');

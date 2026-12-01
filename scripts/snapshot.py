@@ -212,10 +212,10 @@ def main():
             **row, "version": definition["version"],
             "input_schema": definition["input_schema"], "output_schema": definition["output_schema"],
             "effects": definition["effects"],
-            "permissions": ["operator-selected local repository", "Cursor MCP approval"] if surface == "repository_review" else [],
-            "approval": "canonical effectful execution unavailable" if any(e["kind"] != "read" for e in definition["effects"]) else "Cursor host permission and local policy apply to executable calls",
+            "permissions": ["operator-selected local repository", "Grok Build MCP approval"] if surface == "repository_review" else [],
+            "approval": "canonical effectful execution unavailable" if any(e["kind"] != "read" for e in definition["effects"]) else "Grok Build host permission and local policy apply to executable calls",
             "platforms": ["macOS", "Linux"] if surface != "inventory" else [],
-            "cursor_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface == "repository_review" else "catalog",
+            "grok_build_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface == "repository_review" else "catalog",
             "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface == "repository_review" else
                 "Host source contracts differ in binding and schema. No local dispatch binding admitted." if surface == "inventory" else
                 "Gateway operation, standalone canonical Ability invocation unavailable.",
@@ -262,12 +262,12 @@ def main():
                 f"---\nname: {slug}\ndescription: {description}\nmodel: inherit\n"
                 f"readonly: {str(readonly).lower()}\n---\n\n"
                 f"Canonical source [{agent['id']}](https://github.com/kujolang/kujo-agents/blob/{pin}/{source}).\n\n"
-                "Use only tools and effects authorized by the user and by Cursor. Preserve canonical receipt IDs and report unavailable bindings.\n\n"
+                "Use only tools and effects authorized by the user and by Grok Build. Preserve canonical receipt IDs and report unavailable bindings.\n\n"
                 + body
             )
         index.append({"id": agent["id"], "title": agent["name"], "kind": "agent", "category": agent["package"],
                       "owner": "kujo-agents", "profiles": ["full", "custom"],
-                      "execution": "cursor-specialist" if native else "canonical-agent-registry",
+                      "execution": "grok-build-specialist" if native else "canonical-agent-registry",
                       "status": "Supported but not yet verified" if native else "Supported with external configuration",
                       "source": refs("kujo-agents", agent["path"] + "/AGENT.md", snapshots["kujo-agents"]["commit"])})
 
@@ -291,7 +291,7 @@ def main():
     write("manifests/catalog.json", index)
     fields = ("id", "title", "kind", "category", "owner", "execution", "status", "profiles")
     write("manifests/discovery.json", [{key: row[key] for key in fields} for row in index])
-    write("manifests/parity.json", {"schema": "kujo.cursor.parity/v1", "counts": dict(counts),
+    write("manifests/parity.json", {"schema": "kujo.grokbuild.parity/v1", "counts": dict(counts),
                                   "hermes_reference": sum(r["hermes_baseline"] for r in entries), "abilities": entries})
     print(dict(counts))
 

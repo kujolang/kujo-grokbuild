@@ -1,5 +1,5 @@
-from cursor_catalog import request
-from cursor_receipts import read_receipt
+from catalog import request
+from receipts import read_receipt
 
 data := request()
 config := {"state": data["state"], "repository": data["repository"]}

@@ -2,7 +2,7 @@
   "mcpServers": {
     "kujo": {
       "type": "stdio",
-      "command": "${CURSOR_PLUGIN_ROOT}/bin/kujo-cursor",
+      "command": "${CURSOR_PLUGIN_ROOT}/bin/kujo-grokbuild",
       "args": ["mcp"],
       "cwd": "${CURSOR_PLUGIN_ROOT}"
     }

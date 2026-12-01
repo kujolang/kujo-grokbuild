@@ -1,5 +1,5 @@
-from cursor_catalog import configured, discover, failure, find, load_json, public_ability, request, value
-from cursor_receipts import receipts
+from catalog import configured, discover, failure, find, load_json, public_ability, request, value
+from receipts import receipts
 
 func status(data, config, runtime) {
     ready := []
@@ -13,7 +13,7 @@ func status(data, config, runtime) {
     }
     return {
         "ok": true, "profile": profile, "mode": value(config, "mode", "passive"),
-        "execution": "local", "provider": "Cursor-managed", "catalog_entries": len(data),
+        "execution": "local", "provider": "Grok Build-managed", "catalog_entries": len(data),
         "runtime_installed": true, "review_dependencies_installed": runtime["installed"], "workspace_bound": configured(config),
         "ready_local_abilities": len(ready), "ready_ability_ids": ready, "workspace": value(config, "repository", null),
         "workspace_state": runtime["workspace_state"]
@@ -49,8 +49,8 @@ func dispatch(req) {
     }
     if tool == "kujo_doctor" {
         info := status(data, config, runtime)
-        info["setup"] = ["Run the bundled bin/kujo-cursor plan from a terminal.",
-        "Use bin/kujo-cursor setup --workspace /absolute/trusted/repo after reviewing the plan.",
+        info["setup"] = ["Run the bundled bin/kujo-grokbuild plan from a terminal.",
+        "Use bin/kujo-grokbuild setup --workspace /absolute/trusted/repo after reviewing the plan.",
         "Use --ship during setup to include the optional ShipCheck scan."]
         info["dependency_probes"] = runtime["dependency_probes"]
         info["source_states"] = runtime["source_states"]

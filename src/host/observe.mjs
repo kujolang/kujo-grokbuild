@@ -33,5 +33,5 @@ async function observe() {
   }, { write: true, timeout: 2500 });
 }
 
-try { await observe(); } catch { /* Observations never affect Cursor. */ }
+try { await observe(); } catch { /* Observations never affect Grok Build. */ }
 process.stdout.write('{}\n');

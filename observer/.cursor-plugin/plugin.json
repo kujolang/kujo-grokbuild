@@ -1,7 +1,7 @@
 {
   "name": "kujo-observer",
   "displayName": "Kujo Observer",
-  "description": "Optional metadata-only session observations for Kujo Cursor.",
+  "description": "Optional metadata-only session observations for Kujo for Grok Build.",
   "version": "0.1.0",
   "author": { "name": "Kujolang" },
   "license": "MIT"

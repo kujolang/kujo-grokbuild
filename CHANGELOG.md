@@ -2,11 +2,11 @@
 
 ## 0.1.0 release candidate
 
-- Present the plugin as Kujo for Grok Build and retain its existing install ID, launcher, and receipt store.
+- The native plugin, launcher and state use the `kujo-grokbuild` identity.
 
-- Native Cursor plugin, 17 commands and optional canonical specialist projections.
+- Native Grok Build plugin, 17 commands and optional canonical specialist projections.
 - Six-tool discovery and evidence gateway with three local canonical repository-review bindings.
-- Verified-asset workspace bootstrap for macOS and Linux. Cursor CLI fallback and removal command.
+- Verified-asset workspace bootstrap for macOS and Linux. Grok Build CLI fallback and removal command.
 - Source-pinned parity inventory, local and CLI test artifacts, and a production release gate.
 
 ### Candidate hardening
@@ -39,7 +39,7 @@
 
 ### Fifth hardening pass
 
-- Invalidate pending workspace admission when Cursor reports changed roots.
+- Invalidate pending workspace admission when Grok Build reports changed roots.
 - Choose a ready local Ability for the first-run demo under custom profiles.
 - Validate dependency revisions in local execution evidence and check the CLI registration, tool inventory and removal transcript.
 

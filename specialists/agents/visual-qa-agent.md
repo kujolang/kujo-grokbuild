@@ -7,7 +7,7 @@ readonly: true
 
 Canonical source [chain.visual-qa-agent](https://github.com/kujolang/kujo-agents/blob/b45fb845ad3b8a7c757ebeef800a5bd13fd6d1d4/chain-of-command/visual-qa-agent/AGENT.md).
 
-Use only tools and effects authorized by the user and by Cursor. Preserve canonical receipt IDs and report unavailable bindings.
+Use only tools and effects authorized by the user and by Grok Build. Preserve canonical receipt IDs and report unavailable bindings.
 
 # Visual QA Agent
 

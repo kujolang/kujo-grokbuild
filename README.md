@@ -7,17 +7,17 @@
 
 Review local Git changes with PatchBrief and ChangeBucket, run an optional ShipCheck metadata scan, and inspect the evidence each tool produced. Kujo runs the checks locally using pinned canonical tools. Grok Build continues to manage your model.
 
-**Release status.** The local gateway executes three canonical Abilities and retains their receipts. The legacy Cursor CLI loaded all six tool schemas through explicit MCP registration, and signed-in Cursor Desktop ran two project-scoped reviews. See [Grok Build compatibility](docs/GROK-BUILD.md) for the rebrand, host-specific setup, and verification scope. Global plugin execution, effectful approvals, and full execution parity remain release gates. The 82 cataloged Ability IDs include all 51 Hermes reference IDs. [Verification](docs/VERIFICATION.md) · [Capability parity](docs/CAPABILITY-PARITY.md) · [Production gates](docs/PRODUCTION-READINESS.md)
+**Release status.** The local gateway executes three canonical Abilities and retains their receipts. The Grok Build TUI verified six tools, and Grok Build Desktop completed a project-scoped review and receipt lookup. [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
 
 ## Install and verify locally
 
 You need macOS or Linux, Node.js 22+, Git, curl, tar, and a local Git checkout you trust. From this repository or the unpacked release candidate:
 
 ```sh
-./bin/kujo-cursor plan
-./bin/kujo-cursor install-plugin
-./bin/kujo-cursor setup --workspace /absolute/path/to/your/repo
-./bin/kujo-cursor demo --workspace /absolute/path/to/your/repo
+./bin/kujo-grokbuild plan
+./bin/kujo-grokbuild install-plugin
+./bin/kujo-grokbuild setup --workspace /absolute/path/to/your/repo
+./bin/kujo-grokbuild demo --workspace /absolute/path/to/your/repo
 ```
 
 The plan lists the downloads and hashes. Setup checks the pinned dependencies and binds the selected checkout. The demo runs PatchBrief against that checkout and prints an invocation ID. It needs no Grok Build account or model call. If you already configured an earlier candidate, rerun setup to bind the new checkout identity while preserving existing receipts.
@@ -34,7 +34,7 @@ Reload Grok Build Desktop and enable the server in **Customize** if it appears. 
 To save the verified canonical receipt for an invocation, run:
 
 ```sh
-./bin/kujo-cursor receipt --workspace /absolute/path/to/your/repo \
+./bin/kujo-grokbuild receipt --workspace /absolute/path/to/your/repo \
   --invocation-id INVOCATION_ID > receipt.json
 ```
 

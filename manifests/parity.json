@@ -1,5 +1,5 @@
 {
-  "schema": "kujo.cursor.parity/v1",
+  "schema": "kujo.grokbuild.parity/v1",
   "counts": {
     "ability": 82,
     "host-capability": 17,
@@ -45,12 +45,12 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [
         "macOS",
         "Linux"
       ],
-      "cursor_mechanism": "gateway alias",
+      "grok_build_mechanism": "gateway alias",
       "limitations": "Gateway operation, standalone canonical Ability invocation unavailable.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -200,12 +200,12 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [
         "macOS",
         "Linux"
       ],
-      "cursor_mechanism": "gateway alias",
+      "grok_build_mechanism": "gateway alias",
       "limitations": "Gateway operation, standalone canonical Ability invocation unavailable.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -406,7 +406,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "casefile"
@@ -664,14 +664,14 @@
       ],
       "permissions": [
         "operator-selected local repository",
-        "Cursor MCP approval"
+        "Grok Build MCP approval"
       ],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [
         "macOS",
         "Linux"
       ],
-      "cursor_mechanism": "operator-bound Ability pack",
+      "grok_build_mechanism": "operator-bound Ability pack",
       "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "changebucket"
@@ -886,9 +886,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "concord"
@@ -1110,7 +1110,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dispatch"
@@ -1274,7 +1274,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dispatch"
@@ -1401,7 +1401,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dispatch"
@@ -1538,7 +1538,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dispatch"
@@ -1792,9 +1792,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dispatch"
@@ -1994,9 +1994,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dossier"
@@ -2199,9 +2199,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "dossier"
@@ -2398,7 +2398,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "eval"
@@ -2622,9 +2622,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "fence"
@@ -2833,9 +2833,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo-foreman"
@@ -2965,9 +2965,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo-foreman"
@@ -3100,7 +3100,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo-foreman"
@@ -3245,7 +3245,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo-foreman"
@@ -3379,9 +3379,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo-foreman"
@@ -3482,7 +3482,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -3568,9 +3568,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -3666,9 +3666,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -3764,9 +3764,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -3853,7 +3853,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "mcp"
@@ -3965,7 +3965,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "howl"
@@ -4207,9 +4207,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "howl"
@@ -4396,7 +4396,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kennel"
@@ -4583,9 +4583,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kennel"
@@ -4758,9 +4758,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "lens"
@@ -4984,7 +4984,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "lens"
@@ -5285,9 +5285,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "mcp"
@@ -5439,9 +5439,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "mcp"
@@ -5586,7 +5586,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "muzzle"
@@ -5820,7 +5820,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -5932,7 +5932,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "gateway"
@@ -6045,9 +6045,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "gateway"
@@ -6143,7 +6143,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -6249,9 +6249,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -6352,9 +6352,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -6451,7 +6451,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -6539,9 +6539,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -6656,7 +6656,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "leash"
@@ -6763,9 +6763,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "leash"
@@ -6854,7 +6854,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -6949,9 +6949,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7071,7 +7071,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "runledger"
@@ -7239,7 +7239,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7378,9 +7378,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7471,9 +7471,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7589,9 +7589,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7728,7 +7728,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7857,9 +7857,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -7983,9 +7983,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
@@ -8088,9 +8088,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "watchdog"
@@ -8220,7 +8220,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "packwrite"
@@ -8514,9 +8514,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "packwrite"
@@ -8717,9 +8717,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "packwrite"
@@ -8921,14 +8921,14 @@
       ],
       "permissions": [
         "operator-selected local repository",
-        "Cursor MCP approval"
+        "Grok Build MCP approval"
       ],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [
         "macOS",
         "Linux"
       ],
-      "cursor_mechanism": "operator-bound Ability pack",
+      "grok_build_mechanism": "operator-bound Ability pack",
       "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "patchbrief"
@@ -9155,7 +9155,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -9393,9 +9393,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "rag"
@@ -9640,7 +9640,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "redact"
@@ -9951,7 +9951,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "redact"
@@ -10223,7 +10223,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "runledger"
@@ -10504,9 +10504,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "runledger"
@@ -10716,7 +10716,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "runledger"
@@ -10979,9 +10979,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -11073,7 +11073,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -11155,9 +11155,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo"
@@ -11264,7 +11264,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "scent"
@@ -11511,7 +11511,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "scout"
@@ -11717,14 +11717,14 @@
       ],
       "permissions": [
         "operator-selected local repository",
-        "Cursor MCP approval"
+        "Grok Build MCP approval"
       ],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [
         "macOS",
         "Linux"
       ],
-      "cursor_mechanism": "operator-bound Ability pack",
+      "grok_build_mechanism": "operator-bound Ability pack",
       "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "shipcheck"
@@ -11912,9 +11912,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "spec"
@@ -12123,9 +12123,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "tribunal"
@@ -12340,7 +12340,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "tribunal"
@@ -12592,9 +12592,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "versionseal"
@@ -12783,9 +12783,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "watchdog"
@@ -12986,7 +12986,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "watchdog"
@@ -13258,9 +13258,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "workcell"
@@ -13352,7 +13352,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "workcell"
@@ -13442,9 +13442,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "workcell"
@@ -13526,9 +13526,9 @@
         }
       ],
       "permissions": [],
-      "approval": "Cursor host permission and local policy apply to executable calls",
+      "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "workcell"
@@ -13612,7 +13612,7 @@
       "permissions": [],
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
-      "cursor_mechanism": "catalog",
+      "grok_build_mechanism": "catalog",
       "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
       "dependencies": [
         "kujo-workflows"

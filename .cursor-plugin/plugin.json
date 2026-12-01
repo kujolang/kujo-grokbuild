@@ -1,5 +1,5 @@
 {
-  "name": "kujo-cursor",
+  "name": "kujo-grokbuild",
   "displayName": "Kujo for Grok Build",
   "version": "0.1.0",
   "description": "Discover Kujo tools, review local repository changes, and inspect canonical execution receipts in Grok Build.",

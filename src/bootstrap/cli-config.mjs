@@ -7,7 +7,7 @@ const maxConfig = 1048576;
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 async function snapshot(path) {
-  try { return await readOwnedFile(path, maxConfig, 0o022, 'Cursor MCP configuration'); }
+  try { return await readOwnedFile(path, maxConfig, 0o022, 'Grok Build MCP configuration'); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
 
@@ -36,12 +36,12 @@ async function configureMcp(plugin, parent, name, args, remove) {
   });
   if (!stat) return { path: file, changed: false };
   if (!stat.isDirectory() || stat.uid !== process.getuid?.() || (stat.mode & 0o022)) {
-    throw new Error('Choose an owner-controlled Cursor configuration directory.');
+    throw new Error('Choose an owner-controlled Grok Build configuration directory.');
   }
-  const lock = join(dir, '.kujo-cursor-config-lock');
+  const lock = join(dir, '.kujo-grokbuild-config-lock');
   try { await mkdir(lock, { mode: 0o700 }); }
   catch (error) {
-    if (error.code === 'EEXIST') throw new Error('A Cursor MCP update is active. If interrupted, review .kujo-cursor-config-lock before removing it.');
+    if (error.code === 'EEXIST') throw new Error('A Grok Build MCP update is active. If interrupted, review .kujo-grokbuild-config-lock before removing it.');
     throw error;
   }
   let stage;
@@ -51,10 +51,10 @@ async function configureMcp(plugin, parent, name, args, remove) {
     try {
       config = initial ? JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(initial)) : { mcpServers: {} };
     } catch {
-      throw new Error('Expected valid UTF-8 JSON in the Cursor MCP configuration.');
+      throw new Error('Expected valid UTF-8 JSON in the Grok Build MCP configuration.');
     }
     if (!object(config) || config.mcpServers !== undefined && !object(config.mcpServers)) {
-      throw new Error('Expected an object in the Cursor user MCP configuration.');
+      throw new Error('Expected an object in the Grok Build user MCP configuration.');
     }
     config.mcpServers ??= {};
     const entry = { type: 'stdio', command: process.execPath,
@@ -69,13 +69,13 @@ async function configureMcp(plugin, parent, name, args, remove) {
     else config.mcpServers[name] = entry;
     let encoded = JSON.stringify(config, null, 2) + '\n';
     if (Buffer.byteLength(encoded) > maxConfig) encoded = JSON.stringify(config) + '\n';
-    if (Buffer.byteLength(encoded) > maxConfig) throw new Error('Updated Cursor MCP configuration exceeds 1 MiB.');
-    stage = await mkdtemp(join(dir, '.kujo-cursor-mcp-'));
+    if (Buffer.byteLength(encoded) > maxConfig) throw new Error('Updated Grok Build MCP configuration exceeds 1 MiB.');
+    stage = await mkdtemp(join(dir, '.kujo-grokbuild-mcp-'));
     const temporary = join(stage, 'mcp.json');
     await writeFile(temporary, encoded, { mode: 0o600, flag: 'wx' });
     const current = await snapshot(file);
     if ((current === null) !== (initial === null) || current && !current.equals(initial)) {
-      throw new Error('Cursor MCP settings changed during setup. Rerun the command.');
+      throw new Error('Grok Build MCP settings changed during setup. Rerun the command.');
     }
     if (initial === null) await link(temporary, file);
     else await rename(temporary, file);

@@ -1,6 +1,6 @@
 # User guide
 
-The local gateway advertises six schemas through MCP `tools/list`. Use `kujo_discover({ "kind": "ability", "query": "patchbrief" })` to search, `kujo_inspect({ "id": "kujo.patchbrief.changes.summarize" })` to verify availability and inspect the active contract, and `kujo_execute({ "id": "kujo.patchbrief.changes.summarize", "input": {} })` to run the ready canonical binding. Setup and Cursor tool permissions apply.
+The local gateway advertises six schemas through MCP `tools/list`. Use `kujo_discover({ "kind": "ability", "query": "patchbrief" })` to search, `kujo_inspect({ "id": "kujo.patchbrief.changes.summarize" })` to verify availability and inspect the active contract, and `kujo_execute({ "id": "kujo.patchbrief.changes.summarize", "input": {} })` to run the ready canonical binding. Setup and Grok Build tool permissions apply.
 
 | Native command | Purpose |
 | --- | --- |

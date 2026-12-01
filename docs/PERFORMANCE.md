@@ -4,7 +4,7 @@
 
 | Metric | Recorded observations |
 | --- | --- |
-| Local startup handshake | 96–107 ms over eight new Node processes. The median is about 102 ms. This includes process startup and misses the <100 ms target. Cursor's own initialization was outside the measurement. |
+| Local startup handshake | 96–107 ms over eight new Node processes. The median is about 102 ms. This includes process startup and misses the <100 ms target. Grok Build's own initialization was outside the measurement. |
 | Idle | 40.3 MiB RSS, no increase in measured CPU time over three seconds. |
 | MCP tool listing | 2,340 bytes of JSON before MCP frame overhead. Six schemas. |
 | Discovery | 193 ms on the first request with runtime hashing, then 40–45 ms across seven warm calls. |
@@ -15,8 +15,8 @@
 | Concurrency | Three simultaneous local review operations completed in 678 ms. |
 | Cancellation boundary | A ping completed in 0.34 ms after cancellation. This measures transport responsiveness, not termination of admitted subprocesses. |
 
-The sample does not isolate receipt generation time, Cursor host overhead or optional browser/factory components. Installation timing is machine and network dependent. Recovery evidence comes from the integration suite's invalid frame, corrupt archive, tamper, and registration removal cases.
+The sample does not isolate receipt generation time, Grok Build host overhead or optional browser/factory components. Installation timing is machine and network dependent. Recovery evidence comes from the integration suite's invalid frame, corrupt archive, tamper, and registration removal cases.
 
-The follow-up audit measured a 44.91 ms warm discovery median and a 129.13 ms startup median on this workstation using preloaded archives. See the matched [hardening benchmark](audits/repository-hardening.md#performance) for the baseline and sample ranges.
+The follow-up audit measured a 44.91 ms warm discovery median and a 129.13 ms startup median on this workstation using preloaded archives. See the matched [hardening benchmark](https://github.com/kujolang/kujo-grokbuild/blob/c5869d96f39844635329630ca389b9e2108444fb/docs/audits/repository-hardening.md#performance) for the baseline and sample ranges.
 
-For a benchmark that reuses an existing runtime, set `KUJO_CURSOR_BENCH_RUNTIME` to its absolute path. The benchmark confirms the binary matches the release pin. See the [third hardening pass samples](audits/release-hardening-pass-3.md#performance) for the matched comparison.
+For a benchmark that reuses an existing runtime, set `KUJO_GROKBUILD_BENCH_RUNTIME` to its absolute path. The benchmark confirms the binary matches the release pin. See the [third hardening pass samples](https://github.com/kujolang/kujo-grokbuild/blob/c5869d96f39844635329630ca389b9e2108444fb/docs/audits/release-hardening-pass-3.md#performance) for the matched comparison.

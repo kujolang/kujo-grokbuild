@@ -19,7 +19,7 @@ const payload = ['.cursor-plugin', 'assets', 'bin', 'commands', 'rules', 'skills
 
 async function download(stage, pin) {
   const archive = join(stage, pin.asset);
-  const offline = process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS;
+  const offline = process.env.KUJO_GROKBUILD_OFFLINE_ARTIFACTS;
   if (offline) {
     const source = join(resolve(offline), pin.asset);
     const stat = await lstat(source);
@@ -97,7 +97,7 @@ async function configure({ root, identity }, values, custom) {
   for (const sub of ['receipts', 'home', 'audit', 'observations']) await privateDirectory(join(paths.state, sub), true);
   const staged = await mkdtemp(join(paths.state, '.config-'));
   try {
-    const config = { schema: 'kujo.cursor.workspace/v2', repository: root, workspace_identity: identity,
+    const config = { schema: 'kujo.grokbuild.workspace/v2', repository: root, workspace_identity: identity,
       profile: values.profile, mode: values.mode, ship: values.ship, observe: values.observe, custom };
     const file = join(staged, 'config.json');
     const encoded = JSON.stringify(config, null, 2) + '\n';
@@ -166,7 +166,7 @@ async function copyPlugin(stage, selection, agents) {
 async function ownerDirectory(path) {
   const stat = await lstat(path);
   if (!stat.isDirectory() || stat.uid !== process.getuid?.() || (stat.mode & 0o022)) {
-    throw new Error('Cursor local plugin folders must be owner-controlled directories.');
+    throw new Error('Grok Build local plugin folders must be owner-controlled directories.');
   }
 }
 
@@ -180,12 +180,12 @@ async function installedManifest(path, name) {
 }
 
 async function installPlugin(selection, agents, update = false) {
-  const cursor = join(homedir(), '.cursor');
-  const plugins = join(cursor, 'plugins');
+  const hostConfig = join(homedir(), '.cursor');
+  const plugins = join(hostConfig, 'plugins');
   const parent = join(plugins, 'local');
   const name = 'kujo-' + selection;
   const destination = join(parent, name);
-  for (const folder of [cursor, plugins, parent]) {
+  for (const folder of [hostConfig, plugins, parent]) {
     await mkdir(folder, { recursive: true, mode: 0o700 });
     await ownerDirectory(folder);
   }
@@ -204,14 +204,14 @@ async function installPlugin(selection, agents, update = false) {
       if (error.code === 'ENOENT') return false;
       throw error;
     });
-    if (exists && !update) throw new Error('The kujo-cursor plugin already exists in local plugins. Use update-plugin for the core plugin.');
-    if (!exists && update) throw new Error('The kujo-cursor plugin is missing from local plugins. Use install-plugin first.');
+    if (exists && !update) throw new Error('The kujo-grokbuild plugin already exists in local plugins. Use update-plugin for the core plugin.');
+    if (!exists && update) throw new Error('The kujo-grokbuild plugin is missing from local plugins. Use install-plugin first.');
     if (update) await installedManifest(destination, name);
-    stage = await mkdtemp(join(plugins, '.kujo-cursor-stage-'));
+    stage = await mkdtemp(join(plugins, '.kujo-grokbuild-stage-'));
     await copyPlugin(stage, selection, agents);
     await installedManifest(stage, name);
     if (update) {
-      const backup = await mkdtemp(join(plugins, 'kujo-cursor-backup-'));
+      const backup = await mkdtemp(join(plugins, 'kujo-grokbuild-backup-'));
       previous = join(backup, name);
       await rename(destination, previous);
     }
@@ -254,9 +254,9 @@ async function main() {
       'register-workspace --workspace /absolute/trusted/repo', 'unregister-workspace --workspace /absolute/trusted/repo',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
   }
-  if (command === 'update-plugin') return installPlugin('cursor', [], true);
+  if (command === 'update-plugin') return installPlugin('grokbuild', [], true);
   if (['install-plugin', 'install-specialists', 'install-observer'].includes(command)) {
-    return installPlugin(command === 'install-plugin' ? 'cursor' : command.slice(8), values.agent);
+    return installPlugin(command === 'install-plugin' ? 'grokbuild' : command.slice(8), values.agent);
   }
   if (command === 'register-cli' || command === 'unregister-cli') {
     return configureCli(plugin, command === 'unregister-cli');
@@ -314,7 +314,7 @@ async function main() {
       throw error;
     }
   }
-  if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-cursor help.');
+  if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-grokbuild help.');
   if (!profiles.includes(values.profile) || !modes.includes(values.mode) ||
       values.ability.some(id => !localIds.includes(id)) ||
       (values.ability.length && values.profile !== 'custom') || (values.observe && values.mode === 'passive')) throw new Error('Invalid profile, mode or custom Ability.');

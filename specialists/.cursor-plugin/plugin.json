@@ -1,7 +1,7 @@
 {
   "name": "kujo-specialists",
   "displayName": "Kujo Specialists",
-  "description": "Optional Cursor projections from Kujo's canonical Agent Registry.",
+  "description": "Optional Grok Build projections from Kujo's canonical Agent Registry.",
   "version": "0.1.0",
   "author": { "name": "Kujolang" },
   "license": "MIT",

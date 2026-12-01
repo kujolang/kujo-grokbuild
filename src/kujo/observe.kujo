@@ -1,4 +1,4 @@
-from cursor_catalog import request
+from catalog import request
 
 func record(data) {
     state := data["state"]
@@ -20,7 +20,7 @@ func publish(state, event, session, data) {
     page := list_dir_beneath(state, "observations", "", ".json", 1, 10000)
     if page["scanned"] >= 10000 {return {}}
     item := {
-        "schema": "kujo.cursor.lifecycle/v1",
+        "schema": "kujo.grokbuild.lifecycle/v1",
         "event": event,
         "session_digest": session,
         "observed_at_ms": current_timestamp(),

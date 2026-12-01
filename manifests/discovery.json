@@ -1466,7 +1466,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1479,7 +1479,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1492,7 +1492,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1544,7 +1544,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1557,7 +1557,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1622,7 +1622,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1648,7 +1648,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1739,7 +1739,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1778,7 +1778,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",
@@ -1791,7 +1791,7 @@
     "kind": "agent",
     "category": "chain-of-command",
     "owner": "kujo-agents",
-    "execution": "cursor-specialist",
+    "execution": "grok-build-specialist",
     "status": "Supported but not yet verified",
     "profiles": [
       "full",

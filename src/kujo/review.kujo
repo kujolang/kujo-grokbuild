@@ -1,6 +1,6 @@
-from cursor_catalog import failure, find, load_json, permitted, public_ability, request, value
-from cursor_receipts import receipt_envelope
+from catalog import failure, find, load_json, permitted, public_ability, request, value
 from packs.repository_review.runtime import create_repository_review_registry, repository_review_policy
+from receipts import receipt_envelope
 from src.registry import list_ability_definitions
 from src.runtime import execute_ability
 
@@ -46,7 +46,7 @@ func invoke(req) {
     invocation := {
         "schema": "kujo.ability.invocation/v1", "invocation_id": req["invocation_id"],
         "ability_id": id, "ability_version": definition["version"], "definition_digest": selected["digest"],
-        "input": input, "principal": {"type": "workload", "id": "kujo-cursor", "tenant_id": "local", "claims": {}},
+        "input": input, "principal": {"type": "workload", "id": "kujo-grokbuild", "tenant_id": "local", "claims": {}},
         "surface": "sdk", "request_id": req["invocation_id"], "trace_id": req["session_id"],
         "idempotency_key": "", "approval": {}, "metadata": {}
     }

@@ -12,7 +12,7 @@ import { modes, profiles } from './profiles.mjs';
 export const plugin = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
 export const lock = JSON.parse(await readFile(join(plugin, 'manifests/dependencies.json'), 'utf8'));
 export const target = `${process.platform === 'darwin' ? 'macos' : process.platform}-${process.arch}`;
-export const base = process.env.KUJO_CURSOR_STATE || join(homedir(), '.local', 'share', 'kujo-cursor');
+export const base = process.env.KUJO_GROKBUILD_STATE || join(homedir(), '.local', 'share', 'kujo-grokbuild');
 export { modes, profiles };
 export const localIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
 export const sourceEntries = {
@@ -120,13 +120,13 @@ export async function workspaceConfig({ root, identity }) {
   await privateDirectory(paths.state);
   const bytes = await readOwnedFile(paths.config, workspaceConfigLimit, 0o077, 'Private workspace configuration');
   const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-  if (data.schema === 'kujo.cursor.workspace/v1' ||
-      data.schema === 'kujo.cursor.workspace/v2' && data.workspace_identity !== identity) {
+  if (data.schema === 'kujo.grokbuild.workspace/v1' ||
+      data.schema === 'kujo.grokbuild.workspace/v2' && data.workspace_identity !== identity) {
     const error = new Error('Confirm this checkout by rerunning setup.');
     error.code = 'workspace_rebind_required';
     throw error;
   }
-  if (data.schema !== 'kujo.cursor.workspace/v2' || data.repository !== root ||
+  if (data.schema !== 'kujo.grokbuild.workspace/v2' || data.repository !== root ||
       !profiles.includes(data.profile) || !modes.includes(data.mode) ||
       typeof data.ship !== 'boolean' || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
       !data.custom.every(id => localIds.includes(id))) {

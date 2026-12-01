@@ -1,10 +1,10 @@
 {
-  "name": "kujo-cursor-offline-release-evidence",
+  "name": "kujo-grokbuild-offline-release-evidence",
   "tests": [
     { "name": "Native package manifest exists", "check": "file_exists", "params": { "path": ".cursor-plugin/plugin.json" } },
     { "name": "Hermes baseline is fully accounted for", "check": "file_contains",
       "params": { "path": "manifests/parity.json", "expected": "\"hermes_reference\": 51" } },
-    { "name": "Real Cursor CLI transcript exists", "check": "file_exists", "params": { "path": "demos/cursor-cli-evidence.json" } },
+    { "name": "Real Grok Build TUI evidence exists", "check": "file_exists", "params": { "path": "demos/grok-cli-evidence.json" } },
     { "name": "Explicit readiness gate", "check": "file_contains", "params": { "path": "docs/PRODUCTION-READINESS.md", "expected": "Release gate" } }
   ]
 }

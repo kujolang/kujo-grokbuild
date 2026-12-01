@@ -9,12 +9,12 @@ import { mcpClient } from '../tests/client.mjs';
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
-const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-bench-'));
+const dir = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-bench-'));
 const workspace = join(dir, 'repo');
 const state = join(dir, 'state');
 const home = join(dir, 'home');
-const env = { ...process.env, HOME: home, KUJO_CURSOR_STATE: state };
-const reuseRuntime = process.env.KUJO_CURSOR_BENCH_RUNTIME;
+const env = { ...process.env, HOME: home, KUJO_GROKBUILD_STATE: state };
+const reuseRuntime = process.env.KUJO_GROKBUILD_BENCH_RUNTIME;
 const clock = () => performance.now();
 const precise = value => Math.round(value * 100) / 100;
 const measure = async action => {
@@ -35,7 +35,7 @@ try {
   await mkdir(workspace);
   await mkdir(home);
   if (reuseRuntime) {
-    if (!isAbsolute(reuseRuntime)) throw new Error('KUJO_CURSOR_BENCH_RUNTIME requires an absolute path.');
+    if (!isAbsolute(reuseRuntime)) throw new Error('KUJO_GROKBUILD_BENCH_RUNTIME requires an absolute path.');
     const bin = join(home, '.local', 'bin');
     await mkdir(bin, { recursive: true });
     await symlink(reuseRuntime, join(bin, 'kujo'));
@@ -90,7 +90,7 @@ try {
   const report = {
     environment: { platform: platform(), arch: arch(), release: release(), node: process.version, cpu: cpus()[0].model },
     sample_units: 'milliseconds unless named otherwise',
-    installation: { source: process.env.KUJO_CURSOR_OFFLINE_ARTIFACTS ? 'preloaded archives' : 'pinned HTTPS',
+    installation: { source: process.env.KUJO_GROKBUILD_OFFLINE_ARTIFACTS ? 'preloaded archives' : 'pinned HTTPS',
       runtime_reused: Boolean(reuseRuntime),
       cold_ms: cold.ms, cold_bytes: JSON.parse(cold.result.stdout).download_bytes, warm_ms: warm, warm_download_bytes: 0,
       installed_allocated_bytes: await footprint(state) },

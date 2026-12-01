@@ -4,7 +4,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin${PATH:+:$PATH}"
 export PATH
 if ! command -v node >/dev/null 2>&1; then
-  echo 'Kujo Cursor requires Node.js 22 or newer for the native stdio transport.' >&2
+  echo 'Kujo for Grok Build requires Node.js 22 or newer for the native stdio transport.' >&2
   exit 1
 fi
 if [ "${1-}" = mcp ]; then

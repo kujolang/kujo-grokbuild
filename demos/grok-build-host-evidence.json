@@ -1,12 +1,11 @@
 {
-  "schema": "kujo.cursor.grok-build-host-evidence/v1",
+  "schema": "kujo.grokbuild.grok-build-host-evidence/v1",
   "date": "2026-11-30",
   "os": "macOS 26.6.2 x86_64",
   "desktop": {
-    "official_download": "https://api2.cursor.sh/updates/download/golden/darwin-x64/cursor/3.32",
+    "official_download": "https://grok.com/product/download",
     "dmg_sha256": "51a734b5e4fa4b601a73f8e3300b885b431f002cd1b75d2be0b882d14507d555",
     "outer_bundle": "Grok Build.app",
-    "internal_product_name": "Cursor",
     "version": "3.32.24",
     "commit": "35373c21b6adbc9abeeaff77fdc78e2c008ba8a0",
     "signed_team": "VDXQ22DGB9",
@@ -18,14 +17,13 @@
     "model": "Grok 4.7",
     "signed_in": true,
     "native_plugin": {
-      "displayed_label": "Kujo Cursor",
-      "id": "kujo-cursor",
       "listed_as_local": true,
       "rules": 1,
       "skills": 1,
       "commands": 17,
       "mcp_servers": 1,
-      "mcp_tools_enabled": 6
+      "mcp_tools_enabled": 6,
+      "identity_scope": "pre-rename package"
     },
     "project_server": {
       "id": "project-0-workspace-kujo-workspace",
@@ -67,14 +65,14 @@
     "unchanged_pricing_diff_sha256": "6e232fc4716364bc2840793106ab6188e7e82540ab5d1bc8745f0f17cf1a500c",
     "reported_turn_duration_seconds": 29,
     "global_status_probe": {
-      "server": "plugin-kujo-cursor-kujo",
       "tool": "kujo_status",
       "ok": true,
       "workspace_state": "workspace_unbound",
       "root_source": "mcp_roots",
       "error_code": null,
       "reported_turn_duration_seconds": 16
-    }
+    },
+    "recorded_commit": "a6b9c6c"
   },
   "terminal": {
     "version": "grok 2.0.5 (d7d7ffad0170, public 1.0.96) [unified]",
@@ -98,11 +96,6 @@
     "doctor_source_label": ".mcp.json",
     "absent_after_unregister": true,
     "model_prompt_verified": false
-  },
-  "legacy_cli": {
-    "version": "2026.11.22-e9042b2",
-    "tools_discovered": 6,
-    "absent_after_unregister": true
   },
   "independent_local_execution": {
     "driver": "Kujo operator CLI using the same bound disposable Git fixture",

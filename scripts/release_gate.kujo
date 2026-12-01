@@ -26,20 +26,21 @@ func verify_review_pack(evidence) {
 }
 
 func verify_cli(evidence) {
-    assert(evidence["credential_free"] == true&&type(evidence["version"]) == "string"&&len(evidence["version"]) > 0,
-    "Expected a versioned credential-free Cursor CLI probe")
-    assert(evidence["explicit_cli_registration_probe"] == "kujo-local: ready"&&type(evidence["after_unregister"]) == "string"&&
-    len(evidence["after_unregister"]) > 0&&contains(evidence["after_unregister"], "kujo-local:") == 0,
-    "Expected registration readiness and removal evidence")
-    lines := split(evidence["tool_inventory"], "\n")
-    assert(len(lines) == 7&&lines[0] == "Tools for kujo-local (6):", "Expected six Kujo tools in the CLI inventory")
+    assert(evidence["credential_free"] == true&&type(evidence["version"]) == "string"&&
+    starts_with(evidence["version"], "grok "), "Expected a versioned credential-free Grok Build TUI probe")
+    assert(evidence["server"] == "kujo-workspace"&&evidence["rejected_without_trust"] == true&&
+    evidence["healthy"] == true&&evidence["absent_after_unregister"] == true&&
+    regex_match(evidence["handshake"], "^protocol [0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+    "Expected workspace trust, handshake and removal evidence")
+    tools := evidence["tools"]
+    assert(type(tools) == "array"&&len(tools) == 6, "Expected six Kujo tools in the TUI inventory")
     for name in ["discover", "doctor", "execute", "inspect", "receipts", "status"] {
-        assert(regex_match(evidence["tool_inventory"], "(?m)^- kujo_" + name + " \\("), "Missing Cursor CLI tool " + name)
+        assert(contains(tools, "kujo_" + name), "Missing Grok Build TUI tool " + name)
     }
 }
 
 manifest := parse_json(read_file_beneath(".", "manifests/release-gates.json", 65536))
-assert(manifest["schema"] == "kujo.cursor.release-gates/v1", "Unrecognized release gate schema")
+assert(manifest["schema"] == "kujo.grokbuild.release-gates/v1", "Unrecognized release gate schema")
 gates := manifest["gates"]
 assert(type(gates) == "array"&&len(gates) > 0, "Release gates are required")
 
@@ -54,7 +55,7 @@ for gate in gates {
     if status == "blocked" {blocked = push(blocked, id)}
 }
 required := [
-"local-canonical-pack", "cursor-cli-registration", "native-desktop-execution",
+"local-canonical-pack", "grok-build-cli-registration", "native-desktop-execution",
 "execution-parity", "effectful-approvals", "interactive-host-matrix",
 "factory-integration", "cross-harness-coexistence", "flagship-demonstrations",
 "startup-budget", "distribution-authorization"
@@ -67,7 +68,7 @@ for gate in gates {
     assert(len(evidence) > 0, "Missing release gate evidence")
     if gate["status"] != "passed" {continue}
     if gate["id"] == "local-canonical-pack" {verify_review_pack(parse_json(evidence))}
-    if gate["id"] == "cursor-cli-registration" {verify_cli(parse_json(evidence))}
+    if gate["id"] == "grok-build-cli-registration" {verify_cli(parse_json(evidence))}
 }
 ready := len(blocked) == 0
 print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked}))

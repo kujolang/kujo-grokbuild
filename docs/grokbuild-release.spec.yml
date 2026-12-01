@@ -1,19 +1,19 @@
-name: "Qualify Kujo Cursor for production"
-goal: "Prove safe native installation, canonical Ability execution and independently inspectable evidence on supported Cursor hosts."
+name: "Qualify Kujo for Grok Build for production"
+goal: "Prove safe native installation, canonical Ability execution and independently inspectable evidence on supported Grok Build hosts."
 version: "0.1.0"
 scope: "Native plugin package, local and service-backed execution, retained evidence, performance, cross-harness coexistence and release preparation."
 non_goals:
   - "Marketplace publication without explicit authorization"
 acceptance_criteria:
   - "All Hermes IDs and additional canonical capabilities have explicit parity classifications"
-  - "Packaged native Cursor plugin loads and runs a canonical Ability on a supported desktop host"
+  - "Packaged native Grok Build plugin loads and runs a canonical Ability on a supported desktop host"
   - "Effectful execution proves bound human approval, expiry and one-use consumption"
   - "Recorded tests distinguish successful execution from a failing product verdict"
   - "A credential-free install plan and demo work on each declared supported platform"
   - "Release artifacts reproduce exactly and include dependency provenance"
   - "The native host and performance gates retain independent evidence"
 risks:
-  - risk: "Cursor native host management may omit servers that direct transport can load"
+  - risk: "Grok Build native host management may omit servers that direct transport can load"
     severity: "high"
 human_approval_points:
   - "Before account sign-in, paid inference, external services, or distribution"

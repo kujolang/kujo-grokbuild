@@ -14,7 +14,7 @@ const json = async path => JSON.parse(await read(path));
 test('native plugin format, executable launcher and documented components', async () => {
   const manifest = await json('.cursor-plugin/plugin.json');
   assert.equal(manifest.version, (await json('package.json')).version);
-  assert.equal(manifest.name, 'kujo-cursor');
+  assert.equal(manifest.name, 'kujo-grokbuild');
   assert.equal(manifest.displayName, 'Kujo for Grok Build');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   await access(join(plugin, manifest.logo));
@@ -137,27 +137,27 @@ test('release gate rejects stale canonical evidence and incomplete CLI evidence'
     await write('manifests/release-gates.json', manifest);
     await write('manifests/dependencies.json', await json('manifests/dependencies.json'));
     const canonical = await json('demos/local-evidence.json');
-    const cli = await json('demos/cursor-cli-evidence.json');
+    const cli = await json('demos/grok-cli-evidence.json');
     const stale = structuredClone(canonical);
     stale.evidence[0].metadata.dependency_revisions.ability = 'obsolete';
     await write('local-canonical-pack.json', stale);
-    await write('cursor-cli-registration.json', cli);
+    await write('grok-build-cli-registration.json', cli);
     const check = () => spawnSync('kujo', ['run', join(plugin, 'scripts', 'release_gate.kujo'),
       '--untrusted', '--allow-fs-read'], { cwd: dir, encoding: 'utf8' });
     assert.match(check().stderr, /Canonical evidence does not match dependency pins/);
     await write('local-canonical-pack.json', { evidence: [] });
     assert.match(check().stderr, /missing successful local executions/);
     await write('local-canonical-pack.json', canonical);
-    cli.tool_inventory = cli.tool_inventory.replace('kujo_status', 'unrelated_tool');
-    await write('cursor-cli-registration.json', cli);
-    assert.match(check().stderr, /Missing Cursor CLI tool status/);
+    cli.tools[cli.tools.indexOf('kujo_status')] = 'unrelated_tool';
+    await write('grok-build-cli-registration.json', cli);
+    assert.match(check().stderr, /Missing Grok Build TUI tool status/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
 });
 
 test('packaging refuses a linked dist and an active build lock', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-package-boundary-'));
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-package-boundary-'));
   try {
     const fixture = join(dir, 'repo');
     const untouched = join(dir, 'untouched');
@@ -196,7 +196,7 @@ test('packaging refuses a linked dist and an active build lock', async () => {
 });
 
 test('pinned file verification requires exact regular bytes', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'kujo-cursor-verified-file-'));
+  const dir = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-verified-file-'));
   try {
     const file = join(dir, 'asset');
     const payload = Buffer.from('pinned fixture');
