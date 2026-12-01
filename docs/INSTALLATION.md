@@ -20,6 +20,8 @@ Opt into ShipCheck with `./bin/kujo-grokbuild setup --workspace /absolute/path/t
 Enable optional repository profiling and generated-manifest validation with `./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --mcp-core --profile build`. Include both switches in setup when you want both optional packs. Supply already downloaded, exact bytes via the caller-controlled KUJO_GROKBUILD_OFFLINE_ARTIFACTS directory for a disconnected machine. plan lists the required filenames and hashes.
 
 
+Enable the optional Foreman read pack with `--foreman`. To connect existing canonical execution providers, follow [Canonical providers](CANONICAL-PROVIDERS.md).
+
 ### Desktop workspace registration
 
 If the native plugin connects but Status reports `workspace_unbound` for a checkout you already bound, register a project-scoped server. Run this command from the installed Kujo plugin directory or another stable installation path.

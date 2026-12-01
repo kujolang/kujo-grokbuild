@@ -1,6 +1,6 @@
 # Testing
 
-Run `node --test tests/package.test.mjs tests/integration.test.mjs` with Kujo on PATH. Integration tests use a disposable fixture, pinned dependencies and a real stdio server. Set KUJO_GROKBUILD_OFFLINE_ARTIFACTS to preloaded archives including the optional MCP archive to run disconnected. Tests exercise bounded discovery, all five canonical implementations, inputs, policy, negative receipts, integrity, cancellation response handling, concurrency, preflight, profiles, symlink rejection, Git checkout-root admission, malformed MCP roots responses and worker results, and bounded install and registration behavior.
+Run `node --test tests/package.test.mjs tests/integration.test.mjs` with Kujo on PATH. Integration tests use a disposable fixture, pinned dependencies and a real stdio server. Set KUJO_GROKBUILD_OFFLINE_ARTIFACTS to preloaded archives including the optional MCP and Foreman archives to run disconnected. Tests exercise bounded discovery, all eight built-in implementations and canonical-provider contract admission, inputs, policy, negative receipts, integrity, cancellation response handling, concurrency, preflight, profiles, symlink rejection, Git checkout-root admission, malformed MCP roots responses and worker results, and bounded install and registration behavior.
 
 Run `node tests/grok-host.mjs /absolute/path/to/grok` for an isolated official CLI probe. Real desktop, signed-in model and cloud tests require separate authorization. The default CI does not run inference.
 

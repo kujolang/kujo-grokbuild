@@ -9,6 +9,11 @@
 - Verified-asset workspace bootstrap for macOS and Linux. Grok Build CLI fallback and removal command.
 - Source-pinned parity inventory, local and CLI test artifacts, and a production release gate.
 
+### Canonical provider integration
+
+- Add optional local MCP delegation to canonical OpenCode and Hermes providers with exact contract matching, independently managed approvals and inspectable receipts.
+- Add the pinned Foreman read pack for change analysis, verification planning and release judgment.
+
 ### Candidate hardening
 
 - Bind the operator's authorization to the checkout and Git directory identity.
