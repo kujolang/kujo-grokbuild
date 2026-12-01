@@ -74,7 +74,8 @@
     "text": false,
     "method": "dispatch_decision",
     "approval": true,
-    "write": true
+    "write": true,
+    "random": true
   },
   "kujo.dispatch.run.inspect": {
     "product": "dispatch",
@@ -157,7 +158,7 @@
       "--non-interactive"
     ],
     "process": false,
-    "text": false,
+    "text": true,
     "method": "cli",
     "approval": true,
     "write": true,
@@ -681,7 +682,8 @@
     "method": "cli",
     "approval": true,
     "write": true,
-    "random": true
+    "random": true,
+    "delete": true
   },
   "kujo.opencode.source.execute": {
     "product": "",
@@ -1017,7 +1019,8 @@
     "method": "cli",
     "approval": true,
     "write": true,
-    "random": true
+    "random": true,
+    "delete": true
   },
   "kujo.runledger.runs.report": {
     "product": "runledger",

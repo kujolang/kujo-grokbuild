@@ -20,10 +20,15 @@ Effectful routes return an approval request. Review it in the local terminal usi
 
 The Full profile resolves 79 standalone routes from 82 audited IDs, including 50 of the 51 Hermes reference IDs. Two external Ability-gateway contracts remain catalog-only because they address a separately managed service. The Loop Engineering run contract remains catalog-only pending a qualified isolated executor for its shell commands.
 
-Local receipt evidence covers 53 of the 82 audited IDs, including 32 of the 51 baseline IDs. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [baseline probe](../demos/standalone-evidence.json) and [effect probe](../demos/standalone-effect-evidence.json) recorded local MCP traffic with no other harness installed or called. The effect probe used a fixture operator. Its results do not establish interactive Desktop approval, a live Leash or Watchdog service, or a passing Workcell run. Scout failed to load on the pinned runtime. RunLedger start requires a shell capability that this plugin leaves disabled.
+Local receipt evidence covers 74 of the 82 audited IDs, including 47 of the 51 baseline IDs. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [qualification probe](../demos/standalone-qualification-evidence.json) covers the Dispatch checkpoint lifecycle, RunLedger start/correlation/finish, metadata accepted by a live local Watchdog, and a scoped Scout scan. Scout still fails on the larger mixed-file fixture. Tests used a fixture operator for approvals. Native Desktop qualification remains open.
+
+Eight contracts still need execution evidence. Workcell and Foreman need a working isolated runtime and a verified local image. Lens requires a verified bridge outside the checkout. PackWrite needs an admitted model-provider configuration. Leash needs an operator-configured service and device token. The application-gateway call and list contracts require the separate service they describe. Loop Engineering needs an isolated shell executor.
 
 Reproduce the effect probe in a disposable checkout with the pinned Kujo runtime and product packages.
 
 ```sh
 node scripts/probe-standalone-effects.mjs /absolute/path/to/new-proof.json
+node scripts/probe-standalone-effects.mjs /absolute/path/to/qualification.json --remaining
 ```
+
+For the three live Watchdog operations, run a disposable canonical Watchdog instance on IPv4 loopback port 7700 before the qualification probe. The checked-in evidence records the server revision and accepted telemetry count.

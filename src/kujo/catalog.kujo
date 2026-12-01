@@ -48,7 +48,7 @@ export func public_ability(entry, profile, config, runtime) {
         "execution": entry["execution"], "status": entry["status"],
         "profiles": entry["profiles"], "selected_by_profile": selected,
         "workspace_bound": configured(config), "installed_for_execution": installed,
-        "ready": (installed&&selected)
+        "ready": (installed&&selected&&entry["status"] != "Blocked by a canonical dependency")
     }
 }
 

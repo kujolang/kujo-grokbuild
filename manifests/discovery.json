@@ -89,7 +89,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -105,7 +105,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -121,7 +121,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -137,7 +137,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -201,7 +201,7 @@
     "category": "eval",
     "owner": "eval",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -377,7 +377,7 @@
     "category": "hermes",
     "owner": "mcp",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -393,7 +393,7 @@
     "category": "howl",
     "owner": "howl",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -425,7 +425,7 @@
     "category": "kennel",
     "owner": "kennel",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -473,7 +473,7 @@
     "category": "lens",
     "owner": "lens",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "review",
       "build",
@@ -521,7 +521,7 @@
     "category": "muzzle",
     "owner": "muzzle",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -537,7 +537,7 @@
     "category": "opencode",
     "owner": "agents-sdk",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -723,7 +723,7 @@
     "category": "opencode",
     "owner": "runledger",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -851,7 +851,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -932,7 +932,7 @@
     "category": "rag",
     "owner": "rag",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -948,7 +948,7 @@
     "category": "rag",
     "owner": "rag",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -964,7 +964,7 @@
     "category": "redact",
     "owner": "redact",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -980,7 +980,7 @@
     "category": "redact",
     "owner": "redact",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -996,7 +996,7 @@
     "category": "runledger",
     "owner": "runledger",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1028,7 +1028,7 @@
     "category": "runledger",
     "owner": "runledger",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1108,7 +1108,7 @@
     "category": "scout",
     "owner": "scout",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "essentials",
       "review",
@@ -1206,7 +1206,7 @@
     "category": "watchdog",
     "owner": "kujo-hermes",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1222,7 +1222,7 @@
     "category": "watchdog",
     "owner": "kujo-hermes",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",

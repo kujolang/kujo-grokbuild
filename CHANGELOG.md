@@ -15,6 +15,7 @@
 - Run 79 standalone canonical routes through the same gateway and receipt store.
 - Add request-bound terminal approvals for admitted effects, including single-use consumption and verified receipt export.
 - Add local RAG, pinned starter generation and bounded Foreman repair.
+- Qualify Dispatch decisions, RunLedger without shell execution and live loopback Watchdog telemetry. Hold Lens page execution until its browser bridge is verified outside the checkout.
 - Add the pinned Foreman read pack for change analysis, verification planning and release judgment.
 
 ### Candidate hardening

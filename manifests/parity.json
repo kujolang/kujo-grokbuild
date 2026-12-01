@@ -1093,7 +1093,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -1190,9 +1190,40 @@
       "dependencies": [
         "dispatch"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-df4e1e424e75a6e87cdfe3e7",
+          "invocation_id": "1796143846033-03b5ccc6-eec8-4ab4-835e-90729ceaa43e",
+          "status": "approval_required",
+          "sha256": "9b9fb6f7e40e0cc67866e385bd1ab7396a8a9a7d1e636680094dd8e73675b3ef",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-5c51df960c9d790f0cbac33f",
+          "invocation_id": "1796143846804-97533ef0-3eca-4966-ba64-a6257bf04244",
+          "status": "failed",
+          "sha256": "c7fc5ba968b4b7889f34fcac5e4715b18517c36ba67c8caabf7bdb58ae0a8597",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-367b50d0ffb00f12d575dd03",
+          "invocation_id": "1796143894048-c7bc449d-e10e-4ca7-bc04-95e441b55769",
+          "status": "approval_required",
+          "sha256": "94e4544350fc10986c31e7247e98eadbbbbd424dd97d76fd347730adb7d97fa9",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-5544e7a0e4786ab394a65988",
+          "invocation_id": "1796143894866-77ca8854-c98d-44f4-8778-024a50d06cbd",
+          "status": "succeeded",
+          "sha256": "6f3ef3092bff5088d2569c746b1efad3519ff499b6580afc89c4b70650c2bb18",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -1306,7 +1337,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -1363,9 +1394,26 @@
       "dependencies": [
         "dispatch"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-5b3219b7310e9393e9d4cbfd",
+          "invocation_id": "1796143844043-58d1022b-e78b-4ef4-9f46-6af9dc240b02",
+          "status": "approval_required",
+          "sha256": "6f1f3f7bf31bc900b78673709b6c3835d976d445876e8b91186201475cb9074e",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-a1c9b7bcd55830cb2d820c43",
+          "invocation_id": "1796143844838-37cc8039-e90c-4f9e-9d73-3814987e067d",
+          "status": "succeeded",
+          "sha256": "29f7d4eb48d85d105814cf2e52478cd8c95c020a5cf595418fa9487c54d3f8c6",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -1439,7 +1487,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -1499,9 +1547,26 @@
       "dependencies": [
         "dispatch"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-a1256d7a7129cbe32eec818b",
+          "invocation_id": "1796143841959-e012d5d7-bd93-41db-9717-33ef8a9b83af",
+          "status": "approval_required",
+          "sha256": "36be2ceaedfe393f904f1d681ddd9b361f7dc4cd03724b3359cdb711e979a9f2",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-e8f78e9b9105a8cb13efb509",
+          "invocation_id": "1796143842767-cfc1ffd5-5cd5-4873-ad5e-1b2e7692f6f2",
+          "status": "succeeded",
+          "sha256": "86493a3a571ead0291c7fa9489e8da9645b1defaefbe6f6f2395a4d7b55ac72e",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -1578,7 +1643,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "dispatch",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -1645,9 +1710,26 @@
       "dependencies": [
         "dispatch"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-23db75498f886108d2e636e5",
+          "invocation_id": "1796143839544-9a25a3f7-f25c-49e3-86fb-0a256df6f621",
+          "status": "approval_required",
+          "sha256": "86446f0469fe8dde9f2e0a698f2e535a8b2a8c969aea9d0c5ed15c55a834e155",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-257f0a1469bb13854b9b0672",
+          "invocation_id": "1796143840387-d50d15c8-cf36-4947-9a77-7e65c709ee9e",
+          "status": "succeeded",
+          "sha256": "2fd478953832db2158ea9066b8b156ef7a4bccabffafb76c26628c7e7319656c",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -2508,7 +2590,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "eval",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -2564,9 +2646,26 @@
       "dependencies": [
         "eval"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-3a453f693b49a12aa74ca63f",
+          "invocation_id": "1796143822291-9f2bd444-9f4c-46ce-ab26-c15e43432f75",
+          "status": "approval_required",
+          "sha256": "3d0a1af271d18a35396315c636e08783385544641146cf5a12b98b8910201da1",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-3426c40b78ad6bd4812e7dbb",
+          "invocation_id": "1796143822937-c6246a17-adbb-4f26-931a-2ae684b392b7",
+          "status": "succeeded",
+          "sha256": "aee4922cb32bc6ebb35537ae06fdcf216c0591f4cdff64682b2d6e77995334f0",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -3496,7 +3595,7 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Requires a working isolated Workcell container runtime and a verified local image.",
       "dependencies": [
         "workcell"
       ],
@@ -4181,7 +4280,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "mcp",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -4219,9 +4318,26 @@
       "dependencies": [
         "mcp"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-7b95aee5a0063d832ade4753",
+          "invocation_id": "1796143820645-8ed127b4-69a0-49a8-a35d-1205f47c3873",
+          "status": "approval_required",
+          "sha256": "ebf5418caf6cec6958bdf7591a5aab166d30013e2d3a3b3c0b1befbfc192db65",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-f317fcb9022c66cc52df5d02",
+          "invocation_id": "1796143821525-32d9acc2-3c71-4ea3-a3f0-28ed004c094a",
+          "status": "succeeded",
+          "sha256": "f9b98adbc9c3c00111c2e7580a7a2b49d1bee8c7d484836a1500ca16ad6cebc4",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -4276,7 +4392,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "howl",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -4339,9 +4455,26 @@
       "dependencies": [
         "howl"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-c96dd61a2d861379965d4117",
+          "invocation_id": "1796143823996-acb136a0-c790-4ce2-b6cb-93fd5d79a6ef",
+          "status": "approval_required",
+          "sha256": "68981ffddb3a4a2e0eed032aff564675af4e18f4398d7b8b5bdcb3960aa118ef",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-26c290bbaa94e60491ad6290",
+          "invocation_id": "1796143824745-8c1a3308-7068-417c-adf7-dbd468e8e75e",
+          "status": "succeeded",
+          "sha256": "10ec6abb98cd6687d6c6ad198eb3d665fc2e32dda5701960a02c3dcbaace8052",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -4748,7 +4881,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "kennel",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -4795,9 +4928,26 @@
       "dependencies": [
         "kennel"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-31ec39b4dcc557e58c027c6d",
+          "invocation_id": "1796143825621-166075d1-3c3a-4839-b4b9-54bdf4a9bec3",
+          "status": "approval_required",
+          "sha256": "227fbfbd34f823fc8b61eadaffb1a7383cf582e87c096ee5e98b1e196a658e94",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-8215a782f6bbcefadfa0736d",
+          "invocation_id": "1796143826269-f7ca1584-e709-4322-b8e2-477f8661b091",
+          "status": "succeeded",
+          "sha256": "d421f8c1591a3508d3604992b0787c3a8ee5c73f3e20bf649f247092517d17c8",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -5351,7 +5501,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Blocked by a canonical dependency",
       "dependency": "lens",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -5421,7 +5571,7 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "The pinned browser bridge resolves relative to the checkout. Execution requires a verified bridge and browser runtime outside the checkout.",
       "dependencies": [
         "lens"
       ],
@@ -6010,7 +6160,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "muzzle",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -6074,9 +6224,26 @@
       "dependencies": [
         "muzzle"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-87c0509346a58997fac75227",
+          "invocation_id": "1796143827081-b91362e4-c12a-4fcc-8eb8-fef28718c5aa",
+          "status": "approval_required",
+          "sha256": "15fa1b1916f2021bd410616f414f6ff4eb1029b0f908de500e9bdd13cd472f58",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-53fb0a4494e91a19b04793b6",
+          "invocation_id": "1796143827698-d4536ee3-abb6-45d6-8ac3-203b363bae04",
+          "status": "succeeded",
+          "sha256": "af43f609f84cf600eb70491a1fb1ceda27a7d12cbab32583fc1ddabbf1ef3d0d",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -6283,7 +6450,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "agents-sdk",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -6316,9 +6483,26 @@
       "dependencies": [
         "agents-sdk"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-dea12945b328657c66da687a",
+          "invocation_id": "1796143828929-5706a812-19a5-455f-8b84-4080e4b8b96e",
+          "status": "approval_required",
+          "sha256": "53e03016a0b52d510dc36639926529babf3623406c7c75eb80444f7b159db32b",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-f5ec7814d0ee4ce33f2f6751",
+          "invocation_id": "1796143829537-abe5b85d-2f8f-450d-9178-0630d673d086",
+          "status": "succeeded",
+          "sha256": "bea53214a133c5f7be62411b7477ea8c9de620b98a52b92a0de561c998e36ecd",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7268,7 +7452,7 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Requires an operator-configured loopback Leash instance and device credential.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -7726,7 +7910,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "runledger",
       "hermes_baseline": false,
       "version": "1.1.0",
@@ -7793,9 +7977,26 @@
       "dependencies": [
         "runledger"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-9995b59e40a5009741094865",
+          "invocation_id": "1796143854631-e066d6bc-1e3d-4370-a68c-775a63ee02f3",
+          "status": "approval_required",
+          "sha256": "85aaa65ab837cd5c2c511b20826cdb729de0a47b7a0b1931a2d9327e3d6f6ed2",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-fd2ac7f3c138d079dfd52ff1",
+          "invocation_id": "1796143855303-d553c9e4-f553-4db8-8e88-fefab903fe94",
+          "status": "succeeded",
+          "sha256": "edcc7b513ba8845e07041d77d12ef1ff14896889fcde34432650913b9a29fdcf",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -8928,7 +9129,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -8965,11 +9166,21 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Requires the local Watchdog service on IPv4 loopback port 7700.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-646b7c492050eb3acc9f007c",
+          "invocation_id": "1796143851036-28aa9a6a-feed-4a13-93d9-008eb7791f68",
+          "status": "succeeded",
+          "sha256": "7bb93256161dc1c0dff74f485b0a21549a8f6b0e9328e720adaa39c1bca838f3",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -9102,13 +9313,28 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Generation requires a model provider admitted through a separate configuration and approval boundary.",
       "dependencies": [
         "packwrite"
       ],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
-      "receipt_references": [],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-243c70d833e15b21a1298cda",
+          "invocation_id": "1796143832165-15130d09-4cef-4dcf-8bd1-9d0565534ee8",
+          "status": "approval_required",
+          "sha256": "847978472c87086aeb573c4422f31d33baf6ccd7f2ba0d36f72b31417a085b68",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-1f629d904a7b515109dc3aa4",
+          "invocation_id": "1796143832826-c765f3fd-1057-4372-b034-a08590f6fe1d",
+          "status": "failed",
+          "sha256": "120d2f16ac893436a0a511504e5f50da328b13b5a0dcb6693d53b33a5691cad5",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -10021,7 +10247,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10081,9 +10307,26 @@
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-f02328fb07fce6ecc6a0d277",
+          "invocation_id": "1796143833610-6dd47578-be0e-4f61-b001-bd1f64ebd1bd",
+          "status": "approval_required",
+          "sha256": "18009b322ba776083499f71e34a190ab930b5e7e8969c0304d80a9b1b13f8505",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-2f64ab1dd7f05eebf0cd8a86",
+          "invocation_id": "1796143834259-570c1ad5-094d-4865-9add-86e0c474f2d1",
+          "status": "succeeded",
+          "sha256": "9a14b34f89c73962e82d823fa58512180c5c7f870d38ad956507f6ab72178eb9",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -10278,7 +10521,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10330,9 +10573,19 @@
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-d14ae6f57eb6680670755e7e",
+          "invocation_id": "1796143835353-b945ea31-03c0-4143-b0ea-d7dc5366e23c",
+          "status": "succeeded",
+          "sha256": "7bb52b01dc0728653078e2b4c094be8e4fd5c08189a039aeac678b71fa52f5ab",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -10503,7 +10756,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "redact",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10583,9 +10836,26 @@
       "dependencies": [
         "redact"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-4350c6db4c18a2a507528a7a",
+          "invocation_id": "1796143837832-22bbf8f9-20cd-4342-bbf6-fceaeb610e9d",
+          "status": "approval_required",
+          "sha256": "cfddffa8f2cd52db9969d67f3d3f9c32a9625a5d68b5bc812bd6172848038f6b",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-56cf7ac65504265e654f1b4b",
+          "invocation_id": "1796143838410-87f74930-0bba-493e-9032-babd4e35e6ee",
+          "status": "succeeded",
+          "sha256": "eac0d1e1a6c8af8326fae9d3530c8051ca1d11ca49ad24e43ab5c2ed35bc4863",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -10840,7 +11110,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "redact",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10902,9 +11172,26 @@
       "dependencies": [
         "redact"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-86e2da95e4e958e9a6d9887b",
+          "invocation_id": "1796143836395-36267be1-45bf-43a5-9ac8-53427e49dd96",
+          "status": "approval_required",
+          "sha256": "122f2a94b19dee69148258aa73d6080f895e098db70e0feeada2092e3d0a57da",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-ee29d3db32b0defe5adb8eda",
+          "invocation_id": "1796143837000-584ea457-ebf3-438a-a2e1-20187693e5e1",
+          "status": "succeeded",
+          "sha256": "8bed3188e4343dc1cbb3d9b550d0fe58b66715bffa2bc02bbc733231367a5858",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11105,7 +11392,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -11182,9 +11469,26 @@
       "dependencies": [
         "runledger"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-55cbc75755d5e212a1d674fe",
+          "invocation_id": "1796143856055-999ca6c2-89ae-4492-9ae7-bda47b8a8ec5",
+          "status": "approval_required",
+          "sha256": "f901eb51c4e99830c5c3d5b8425a9a883a7111cfdb6a091627af397672ad1526",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-76951ea4fd6ae8541563dca6",
+          "invocation_id": "1796143856674-2dd04d78-4d6d-4bb7-8e19-9204094a95b0",
+          "status": "succeeded",
+          "sha256": "46b9480ffe2733c122f454d77fa1cb5fe7ce586aca865980c63361a3e2c3b969",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11629,7 +11933,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -11701,8 +12005,11 @@
       "dependencies": [
         "runledger"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json",
+        "demos/standalone-qualification-evidence.json"
+      ],
       "receipt_references": [
         {
           "receipt_id": "receipt-769de45d48c3310d916ab5a9",
@@ -11717,6 +12024,20 @@
           "status": "failed",
           "sha256": "37bd349012b8bb0a237fbf037ef581480163576c8232793c1bbbe379e9669a17",
           "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-90669f891ddbea629d7bd8b0",
+          "invocation_id": "1796143853023-e1c8e076-f0fc-4c19-be3e-9b8e6c9e2c5d",
+          "status": "approval_required",
+          "sha256": "2e9a9fa41c9369193a19100610dab57bd4561b97a2b2cc0a11c7baf14b30478a",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-669ad3197f0963c1650d0e69",
+          "invocation_id": "1796143853650-d4bd118e-b100-40fd-bee4-94cc44f36781",
+          "status": "succeeded",
+          "sha256": "9929fe2b589082acac4087eb4f36cbb2e4c3295d7857f8fd306bdc25b23fd41c",
+          "artifact": "demos/standalone-qualification-evidence.json"
         }
       ],
       "source_variants": [
@@ -12546,7 +12867,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "scout",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -12594,12 +12915,15 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "The scoped source fixture passed. The larger mixed-file fixture still fails in the pinned Scout runtime.",
       "dependencies": [
         "scout"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json",
+        "demos/standalone-qualification-evidence.json"
+      ],
       "receipt_references": [
         {
           "receipt_id": "receipt-ce59e43905770d8d0b126664",
@@ -12614,6 +12938,20 @@
           "status": "failed",
           "sha256": "df29584c78aeac4ddd9508ce7dbd2b0af310137ee123de447b002711e9227134",
           "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-139d67da4082c893eff51795",
+          "invocation_id": "1796143848330-4e3c43f8-f21c-4221-9e08-c10519d50a3e",
+          "status": "approval_required",
+          "sha256": "afaae9842283e2afde9da0882650d6f7d529a2f1eb3c6a858d888731960bf7c1",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-b8ad882638edd0b8d4e91a04",
+          "invocation_id": "1796143849010-72fecd2d-7635-4054-aa24-bc809450e042",
+          "status": "succeeded",
+          "sha256": "d18c1ce1bd23b03c2a2ccf08ee53c7da653fcc64c3c838a790e9ed905e677858",
+          "artifact": "demos/standalone-qualification-evidence.json"
         }
       ],
       "source_variants": [
@@ -13929,7 +14267,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -13964,10 +14302,13 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Requires the local Watchdog service on IPv4 loopback port 7700.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json",
+        "demos/standalone-qualification-evidence.json"
+      ],
       "receipt_references": [
         {
           "receipt_id": "receipt-6829ecf4831195b48cae2f28",
@@ -13975,6 +14316,13 @@
           "status": "failed",
           "sha256": "113011c7573b71609ff49ec20b1127c472e3507958e4144b6c4a2a3095b99d04",
           "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-7e743cbcce0cae121c97866c",
+          "invocation_id": "1796143850257-73011e5d-61bc-4d69-b31f-5e09af5939f4",
+          "status": "succeeded",
+          "sha256": "736c0a333976f4ae0b2943bcdf1d70268396245ba4553717620a9c077833e115",
+          "artifact": "demos/standalone-qualification-evidence.json"
         }
       ],
       "source_variants": [
@@ -14108,7 +14456,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -14179,11 +14527,28 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Requires the local Watchdog service on IPv4 loopback port 7700.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-qualification-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-98fc73e42217139b87c0c649",
+          "invocation_id": "1796143851716-df285e38-5579-4374-be1d-2b97f090e7bc",
+          "status": "approval_required",
+          "sha256": "61ffff30acc9ab73d1a523661b8504ca013b8db4238c830704078486c1f281be",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-6a02b67ae7ec12168969bea4",
+          "invocation_id": "1796143852334-06550823-68f8-49dd-8978-77efa7c84354",
+          "status": "succeeded",
+          "sha256": "bcc9406f5ec5865f982cc8b80cdbc9f66d5a21e5666e928f5747f9d79560057a",
+          "artifact": "demos/standalone-qualification-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -14571,7 +14936,7 @@
         "Linux"
       ],
       "grok_build_mechanism": "operator-bound Ability pack",
-      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "limitations": "Requires a working isolated container runtime and a verified local image.",
       "dependencies": [
         "workcell"
       ],

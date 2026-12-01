@@ -181,7 +181,8 @@ def main():
                "kujo_mcp_make": "kujo.hermes.mcp.make.execute", "kujo_rag_query": "kujo.rag.knowledge.query",
                "kujo_watchdog": "kujo.watchdog.service.health"}
     recorded = []
-    for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json", "demos/standalone-effect-evidence.json"):
+    for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json",
+                          "demos/standalone-effect-evidence.json", "demos/standalone-qualification-evidence.json"):
         location = HERE / evidence_path
         if location.exists():
             recorded.extend({**row, "artifact": evidence_path} for row in json.loads(location.read_text())["evidence"])
@@ -206,7 +207,7 @@ def main():
         receipts = [receipt for receipt in recorded if receipt["ability_id"] == identifier]
         verified = surface in {"repository_review", "mcp_core", "foreman", "standalone"} and any(r["status"] == "succeeded" for r in receipts)
         status = "Supported and verified" if verified else "Supported but not yet verified"
-        if surface == "inventory":
+        if surface == "inventory" or identifier == "kujo.lens.page.check":
             status = "Blocked by a canonical dependency"
         if surface == "standalone":
             dependency = standalone[identifier]["product"] or None
@@ -215,6 +216,17 @@ def main():
             missing = "The contract addresses an external Ability gateway service."
         if identifier == "kujo.workflows.loop.run":
             missing = "The canonical runner accepts shell command text and needs an isolated executor."
+        limitations = {
+            "kujo.lens.page.check": "The pinned browser bridge resolves relative to the checkout. Execution requires a verified bridge and browser runtime outside the checkout.",
+            "kujo.packwrite.pack.init": "Generation requires a model provider admitted through a separate configuration and approval boundary.",
+            "kujo.opencode.leash.deliver": "Requires an operator-configured loopback Leash instance and device credential.",
+            "kujo.workcell.definition.run": "Requires a working isolated container runtime and a verified local image.",
+            "kujo.foreman.verification.execute": "Requires a working isolated Workcell container runtime and a verified local image.",
+            "kujo.scout.repository.inspect": "The scoped source fixture passed. The larger mixed-file fixture still fails in the pinned Scout runtime.",
+            "kujo.watchdog.service.health": "Requires the local Watchdog service on IPv4 loopback port 7700.",
+            "kujo.opencode.watchdog.read": "Requires the local Watchdog service on IPv4 loopback port 7700.",
+            "kujo.watchdog.telemetry.record": "Requires the local Watchdog service on IPv4 loopback port 7700.",
+        }
         row = {
             "id": identifier, "kind": "ability", "title": definition.get("title", identifier),
             "category": identifier.split(".")[1], "owner": dependency or (source if not catalog_surface else "ability"),
@@ -242,9 +254,10 @@ def main():
             ),
             "platforms": ["macOS", "Linux"] if surface != "inventory" else [],
             "grok_build_mechanism": "gateway alias" if surface == "gateway" else "operator-bound Ability pack" if surface in {"repository_review", "mcp_core", "foreman", "standalone"} else "catalog",
-            "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface in {"repository_review", "mcp_core", "foreman", "standalone"} else
+            "limitations": limitations.get(identifier, "Installed wrapper uses canonical pack schemas, returned by Inspect"
+                if surface in {"repository_review", "mcp_core", "foreman", "standalone"} else
                 missing if surface == "inventory" else
-                "Gateway operation, standalone canonical Ability invocation unavailable.",
+                "Gateway operation, standalone canonical Ability invocation unavailable."),
             "dependencies": [dependency] if dependency else [],
             "verification_scope": (
                 "Local MCP contract client on macOS x64" if verified else

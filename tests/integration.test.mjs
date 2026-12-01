@@ -296,6 +296,11 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       const pending = await execute(mcp, 'kujo.runtime.source.run', { file: 'standalone.kujo' });
       assert.equal(pending.evidence.status, 'approval_required');
       assert.equal(pending.approval_request.request_id, pending.evidence.invocation_id);
+      const browser = await execute(mcp, 'kujo.lens.page.check', { url: 'http://127.0.0.1:7700/healthz' });
+      assert.equal(browser.code, 'lens_bridge_unqualified');
+      assert.equal(browser.approval_request, undefined);
+      const browserStatus = await mcp.call('kujo_inspect', { id: 'kujo.lens.page.check' });
+      assert.equal(browserStatus.availability.ready, false);
       const format = { id: 'kujo.hermes.format.execute', input: { file: 'standalone.kujo' } };
       await writeFile(source, 'print( "operator" )\n');
       const write = await mcp.call('kujo_execute', format);

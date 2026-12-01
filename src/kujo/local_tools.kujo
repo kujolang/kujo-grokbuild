@@ -276,12 +276,17 @@ func watchdog(req, binding, input) {
                 "adapter_version": "0.1.0", "original_schema": "kujo.ability/v1"}, "records": [event]})
     }
     try {
-        response := http_request(origin + path, specified)
-        if response["status"] < 200||response["status"] >= 300 {
-            return failure("watchdog_http_status", "The configured Watchdog service did not accept the request.")
+        match http_request(origin + path, specified) {
+            case Ok(response): {
+                status := response["_status"]
+                if status < 200||status >= 300 {
+                    return failure("watchdog_http_status", "The configured Watchdog service did not accept the request.")
+                }
+                return {"ok": true, "result": {"origin": origin, "path": path, "http_status": status,
+                        "status": status, "body": parse_json(response["_body"])}}
+            }
+            case Err(error): {return failure("watchdog_unavailable", "Start or check the local Kujo Watchdog service.")}
         }
-        return {"ok": true, "result": {"origin": origin, "path": path, "http_status": response["status"],
-                "status": response["status"], "body": parse_json(response["body"])}}
     } except error {return failure("watchdog_unavailable", "Start or check the local Kujo Watchdog service.")}
 }
 
@@ -400,21 +405,26 @@ func leash(req, binding, input) {
     plan := leash_plan(req, input)
     if plan["ok"] == false {return plan}
     try {
-        response := http_request(plan["origin"] + "/v1/intervention-events", {"method": "POST", "timeout": 15,
+        match http_request(plan["origin"] + "/v1/intervention-events", {"method": "POST", "timeout": 15,
             "redirects": "none", "max_response_bytes": 65536,
             "headers": {"Authorization": "Bearer " + config["token"], "Content-Type": "application/json"},
-            "body": to_json(input["event"])})
-        if response["status"] < 200||response["status"] >= 300 {
-            return failure("leash_remote_rejected", "Leash rejected the intervention. Inspect its event ID before resubmitting.")
+            "body": to_json(input["event"])}) {
+            case Ok(response): {
+                code := response["_status"]
+                if code < 200||code >= 300 {
+                    return failure("leash_remote_rejected", "Leash rejected the intervention. Inspect its event ID before resubmitting.")
+                }
+                acknowledgement := parse_json(response["_body"])
+                status := value(acknowledgement, "status", "")
+                if value(acknowledgement, "event_id", "") != plan["event_id"]||
+                contains(["awaiting_decision", "delivered", "delivery_failed", "partially_delivered", "duplicate"], status) == 0 {
+                    return failure("leash_delivery_unknown", "Leash did not confirm the exact event identity.")
+                }
+                return {"ok": true, "result": {"origin": plan["origin"], "event_id": plan["event_id"], "status": status,
+                        "http_status": code, "human_decision": "not_observed"}}
+            }
+            case Err(error): {return failure("leash_delivery_unknown", "Inspect the event ID before resubmitting.")}
         }
-        acknowledgement := parse_json(response["body"])
-        status := value(acknowledgement, "status", "")
-        if value(acknowledgement, "event_id", "") != plan["event_id"]||
-        contains(["awaiting_decision", "delivered", "delivery_failed", "partially_delivered", "duplicate"], status) == 0 {
-            return failure("leash_delivery_unknown", "Leash did not confirm the exact event identity.")
-        }
-        return {"ok": true, "result": {"origin": plan["origin"], "event_id": plan["event_id"], "status": status,
-                "http_status": response["status"], "human_decision": "not_observed"}}
     } except error {return failure("leash_delivery_unknown", "Inspect the event ID before resubmitting.")}
 }
 
@@ -501,6 +511,9 @@ func handler(req, binding) {
 
 func prepare_effect(req, binding) {
     input := req["input"]["input"]
+    if binding["product"] == "lens"&&value(binding, "local_url", false) {
+        return failure("lens_bridge_unqualified", "Lens page checks need a verified browser bridge outside the checkout.")
+    }
     if binding["method"] == "leash_deliver" {return leash_plan(req, input)}
     if starts_with(binding["method"], "foreman_") {return foreman_plan(req, input, binding["method"])}
     if binding["method"] == "starter_create" {

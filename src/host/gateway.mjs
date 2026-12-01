@@ -34,6 +34,7 @@ export function worker(binary, entry, request, { moduleRoot, write = false, proc
   return new Promise(resolve => {
     const child = spawn(binary, argv, {
       cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}),
+        ...(networkAccess ? { KUJO_ALLOW_PRIVATE_NETWORK_DESTINATIONS: '1' } : {}),
         ...(isolatedGit ? { GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_COUNT: '3',
           GIT_CONFIG_KEY_0: 'core.fsmonitor', GIT_CONFIG_VALUE_0: 'false', GIT_CONFIG_KEY_1: 'core.hooksPath',
           GIT_CONFIG_VALUE_1: '/dev/null', GIT_CONFIG_KEY_2: 'diff.external', GIT_CONFIG_VALUE_2: '' } : {}) },

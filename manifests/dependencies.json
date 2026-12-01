@@ -176,14 +176,14 @@
       "tree_bytes": 519371
     },
     "runledger": {
-      "revision": "ab0ec5d2edb7ffd913f48d092aa6fc17cab58d13",
-      "url": "https://codeload.github.com/kujolang/runledger/tar.gz/ab0ec5d2edb7ffd913f48d092aa6fc17cab58d13",
-      "sha256": "148f6057d64e95751b56fb61c4d9cfa49c798ed15b3943ccd0d59988c09551d5",
+      "revision": "c760e2fa3b4691a40750cf6a67fdd3115e16e7ce",
+      "url": "https://codeload.github.com/kujolang/runledger/tar.gz/c760e2fa3b4691a40750cf6a67fdd3115e16e7ce",
+      "sha256": "a102440e3bbc56f8974d9d17d6efcdfda10372bf2602d9ae0afdeb1d4a52e5c7",
       "asset": "runledger.tar.gz",
-      "bytes": 101226,
-      "tree_sha256": "c37f5987ed57fa685a5268d246384647aa136bc5912e990005a98dd3730b0d20",
+      "bytes": 103226,
+      "tree_sha256": "15e7cef2ca95b0936cab6be2ed07acb07d8663f89c46b5962b077f73a7631315",
       "tree_files": 54,
-      "tree_bytes": 437596
+      "tree_bytes": 445266
     },
     "tribunal": {
       "revision": "580ef939d29edbfb1035a519a2c3b19bc3327993",

@@ -7,8 +7,10 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 const plugin=fileURLToPath(new URL('../', import.meta.url));
 import { mcpClient } from '../tests/client.mjs';
-const output = process.argv[2];
-if (!output || process.argv.length !== 3) throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json');
+const [output, mode] = process.argv.slice(2);
+if (!output || (mode !== undefined && !['--remaining', '--dispatch'].includes(mode)) || process.argv.length > 4) {
+  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch]');
+}
 const staging = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-effects-'));
 const workspace = await realpath(await mkdir(join(staging, 'checkout'), { recursive: true }));
 if (!process.env.KUJO_GROKBUILD_STATE) process.env.KUJO_GROKBUILD_STATE = join(staging, 'state');
@@ -29,6 +31,28 @@ await fixture('example.spec.yml','name: Fixture\ngoal: Validate a local test.\n'
 await fixture('decision.md','# Check\n\n## Scope\n\nWe verify isolated receipts.\n\n## Proposal\n\nAdopt this local check.\n');
 await fixture('repair.txt','This has threee chairs.\n');
 const git=(...args)=>execFileSync('/usr/bin/git',['-C',workspace,'-c','user.name=Fixture','-c','user.email=fixture@example.test',...args]);
+if (mode !== undefined) {
+  await mkdir(join(workspace, 'scout'));
+  await fixture('scout/probe.kujo', 'print("Scout proof")\n');
+  await fixture('redact.md', 'Contact Morgan Example at morgan@example.test for the synthetic beta plan.\n');
+  await fixture('redact.yaml', 'schemaVersion: redact-policy/v1\nname: local-proof\nemails: placeholder\nai_assist: false\n');
+  await fixture('eval.json', JSON.stringify({ name: 'local-file-proof', version: '1.0.0',
+    tests: [{ name: 'fixture exists', check: 'file_exists', params: { path: 'docs/notes.md' } }] }));
+  await fixture('howl.json', JSON.stringify({ project: { name: 'Local proof' }, cards: [{
+    id: 'local-proof', title: 'Local proof', file: 'source.kujo', language: 'kujo', caption: 'Offline example'
+  }] }));
+  await fixture('kennel.toml', '[package]\nname = "standalone-proof"\nversion = "0.1.0"\n');
+  await fixture('dispatch.json', JSON.stringify({ id: 'local-dispatch-proof', name: 'Local proof',
+    input_schema: { type: 'dict' }, tools: [], steps: [{ id: 'proof', name: 'Proof', type: 'approval', approval_required: true,
+      input_from: ['input'], output_key: 'proof', approval_gate: { reason: 'Offline verification' } }] }));
+  await fixture('MEGA_PROMPT.md', '# Local pack\n\nKeep an offline project note and verify the output.\n');
+  await mkdir(join(workspace, '.muzzle', 'workflows'), { recursive: true });
+  await mkdir(join(workspace, '.muzzle', 'manifests'), { recursive: true });
+  await fixture('.muzzle/workflows/proof.sh', '#!/bin/sh\nprintf "offline muzzle proof\\n"\n');
+  await fixture('.muzzle/manifests/proof.json', JSON.stringify({ schema_version: 'muzzle.manifest/v1', name: 'proof',
+    summary: 'Offline proof', runner: 'bash', script: 'workflows/proof.sh', args: [],
+    quiet_by_default: true, safety: { require_git_repo: true, allow_dirty_tree: true, requires_network: false } }));
+}
 git('init','-q');
 git('add','.');
 git('commit','-qm','verification fixture');
@@ -59,8 +83,59 @@ async function trial(ability,input={},approve=false) {
     product:result.result?.ok??result.result?.state??result.result?.valid??result.result?.status}));
  return result.result;
 }
+async function qualifyDispatch() {
+  const dispatched = await trial('kujo.dispatch.workflow.run', { topic: 'offline fixture', workflow_file: 'dispatch.json' }, true);
+  const runs = await trial('kujo.dispatch.runs.list', {}, true);
+  const runId = dispatched?.stdout?.match(/Run ID:\s*(\S+)/)?.[1] ?? runs?.runs?.[0]?.run_id;
+  if (runId) {
+    const inspected = await trial('kujo.dispatch.run.inspect', { run_id: runId }, true);
+    const control = inspected?.control;
+    const event = control?.human_intervention;
+    if (event) {
+      await trial('kujo.dispatch.checkpoint.decide', {
+        run_id: runId,
+        step_id: event.run.step_id,
+        event_id: event.event_id,
+        decision_id: event.security.decision_id,
+        expected_revision: control.state_revision,
+        decision: 'approve',
+        response: 'Approved by offline fixture operator',
+      }, true);
+    }
+  }
+}
+async function qualifyRemaining() {
+  await trial('kujo.hermes.mcp.make.execute', { output_dir: 'mcp-proof' }, true);
+  await trial('kujo.eval.suite.run', { config: 'eval.json' }, true);
+  await trial('kujo.howl.showcase.render', { manifest: 'howl.json' }, true);
+  await trial('kujo.kennel.dependencies.install', {}, true);
+  await trial('kujo.muzzle.workflow.run', { workflow: 'proof', args: [] }, true);
+  await trial('kujo.opencode.agents.smoke', {}, true);
+  await trial('kujo.packwrite.pack.init', { prompt_file: 'MEGA_PROMPT.md', provider: 'local', model: 'offline' }, true);
+  await trial('kujo.rag.knowledge.ingest', { ingest_path: 'docs' }, true);
+  await trial('kujo.rag.knowledge.query', { question: 'carbonate' });
+  await trial('kujo.redact.document.scan', { file: 'redact.md', policy: 'redact.yaml' }, true);
+  await trial('kujo.redact.document.sanitize', { file: 'redact.md', policy: 'redact.yaml', output_file: 'redacted.md' }, true);
+  await qualifyDispatch();
+  await trial('kujo.scout.repository.inspect', { path: 'scout', quick: true }, true);
+  await trial('kujo.lens.page.check', { url: 'http://127.0.0.1:7700/healthz' }, true);
+  await trial('kujo.watchdog.service.health');
+  await trial('kujo.opencode.watchdog.read', { path: '/api/sources' });
+  await trial('kujo.watchdog.telemetry.record', { name: 'standalone.fixture' }, true);
+  const ledger = await trial('kujo.runledger.runs.start', { provider: 'fixture', model: 'offline', task: 'Standalone release test' }, true);
+  const ledgerId = ledger?.stdout?.match(/Started run:\s*(\S+)/)?.[1];
+  if (ledgerId) {
+    await trial('kujo.opencode.runledger.correlate', { run_id: ledgerId, eval_run_id: 'fixture-eval' }, true);
+    await trial('kujo.runledger.runs.finish', { run_id: ledgerId, status: 'pass', verdict: 'Passed offline proof' }, true);
+  }
+}
 try {
  console.log(JSON.stringify({ready: (await client.call('kujo_status')).ready_local_abilities}));
+ if (mode === '--dispatch') {
+  await qualifyDispatch();
+ } else if (mode === '--remaining') {
+  await qualifyRemaining();
+ } else {
  await trial('kujo.hermes.format.execute',{file:'source.kujo'},true);
  await trial('kujo.runtime.source.run',{file:'source.kujo'},true);
  await trial('kujo.casefile.failure.capture',{log_file:'failure.log'},true);
@@ -99,6 +174,7 @@ try {
    expected_digest:digest,find:'threee',replace:'three',changed_files:1,changed_lines:1}},true);
  assert.equal(await readFile(join(workspace,'repair.txt'),'utf8'),'This has threee chairs.\n');
  await trial('kujo.foreman.verification.execute',{repository:'.',check_id:'verify-kujo-check',idempotency_key:'fixture-workcell-20261201'},false);
+ }
 } finally {
  await client.close();
  await writeFile(output, JSON.stringify({
