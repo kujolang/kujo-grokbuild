@@ -28,6 +28,8 @@ LOCAL_PACK = {
     "kujo.shipcheck.repository.scan": "shipcheck",
 }
 
+MCP_CORE = {"kujo.mcp.manifest.validate", "kujo.mcp.repository.profile"}
+
 CURATED_AGENTS = {
     "context-packager": ("Prepare scoped repository context and source references.", True),
     "systems-architect": ("Plan requirements, boundaries, and acceptance criteria.", True),
@@ -182,7 +184,7 @@ def main():
     entries, index = [], []
     for identifier, (definition, dependency, source) in sorted(abilities.items()):
         catalog_surface = identifier in {"kujo.ability.catalog.list", "kujo.ability.receipts.list"}
-        surface = "gateway" if catalog_surface else "repository_review" if identifier in LOCAL_PACK else "inventory"
+        surface = "gateway" if catalog_surface else "repository_review" if identifier in LOCAL_PACK else "mcp_core" if identifier in MCP_CORE else "inventory"
         profiles = set()
         for catalog, selections in profile_sets.items():
             if any(v["repository"] == catalog for v in variants[identifier]):
@@ -190,12 +192,14 @@ def main():
         profiles.update(["full", "custom"])
         if surface == "gateway" or identifier in LOCAL_PACK and definition["id"] != "kujo.shipcheck.repository.scan":
             profiles.update(["essentials", "review", "build", "ship"])
+        if surface == "mcp_core":
+            profiles.update(["review", "build", "ship"])
         if identifier == "kujo.shipcheck.repository.scan":
             profiles.update(["ship"])
         if "review" in profiles:
             profiles.add("build")
         receipts = [receipt for receipt in recorded if receipt["ability_id"] == identifier]
-        verified = surface == "repository_review" and any(r["status"] == "succeeded" for r in receipts)
+        verified = surface in {"repository_review", "mcp_core"} and any(r["status"] == "succeeded" for r in receipts)
         status = "Supported and verified" if verified else "Supported but not yet verified"
         if surface == "inventory":
             status = "Supported with external configuration" if dependency == "watchdog" else "Blocked by a canonical dependency"
@@ -212,11 +216,11 @@ def main():
             **row, "version": definition["version"],
             "input_schema": definition["input_schema"], "output_schema": definition["output_schema"],
             "effects": definition["effects"],
-            "permissions": ["operator-selected local repository", "Grok Build MCP approval"] if surface == "repository_review" else [],
+            "permissions": ["operator-selected local repository", "Grok Build MCP approval"] if surface in {"repository_review", "mcp_core"} else [],
             "approval": "canonical effectful execution unavailable" if any(e["kind"] != "read" for e in definition["effects"]) else "Grok Build host permission and local policy apply to executable calls",
             "platforms": ["macOS", "Linux"] if surface != "inventory" else [],
-            "grok_build_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface == "repository_review" else "catalog",
-            "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface == "repository_review" else
+            "grok_build_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface in {"repository_review", "mcp_core"} else "catalog",
+            "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface in {"repository_review", "mcp_core"} else
                 "Host source contracts differ in binding and schema. No local dispatch binding admitted." if surface == "inventory" else
                 "Gateway operation, standalone canonical Ability invocation unavailable.",
             "dependencies": [dependency] if dependency else [],

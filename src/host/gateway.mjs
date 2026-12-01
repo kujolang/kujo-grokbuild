@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  artifactDirectory, base, gitUsesCheckout, lock, localIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
+  artifactDirectory, base, gitUsesCheckout, lock, localIds, mcpCoreIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
   safePath, sourceEntries, sourceState, target, trustedGitDirectory, workspaceConfig, workspaceUnchanged,
 } from './platform.mjs';
 
@@ -25,11 +25,11 @@ async function workspace(roots) {
   }
 }
 
-export function worker(binary, entry, request, { moduleRoot, write = false, timeout = 40000, maxOutput = 524288 } = {}) {
+export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, timeout = 40000, maxOutput = 524288 } = {}) {
   const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
     '--untrusted', '--allow-fs-read'];
-  if (write || moduleRoot) argv.push('--allow-fs-write', '--allow-clock');
-  if (moduleRoot) argv.push('--allow-process-exec', '--allow-env-read');
+  if (write) argv.push('--allow-fs-write', '--allow-clock');
+  if (processAccess) argv.push('--allow-process-exec', '--allow-env-read');
   return new Promise(resolve => {
     const child = spawn(binary, argv, {
       cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}) },
@@ -100,29 +100,34 @@ export function createGateway() {
     const context = await workspace(roots);
     const config = context.config;
     const localRequest = Boolean(config.repository) && localIds.includes(input.id);
-    const verifySources = tool === 'kujo_doctor' || tool === 'kujo_status' ||
-      localRequest && (tool === 'kujo_execute' || tool === 'kujo_inspect');
+    const mcpCore = mcpCoreIds.includes(input.id);
+    const reviewRequired = ['ability', 'patchbrief', 'changebucket', ...(input.id === 'kujo.shipcheck.repository.scan' ? ['shipcheck'] : [])];
+    const required = mcpCore ? ['ability', 'mcp'] : reviewRequired;
+    const operatorStatus = tool === 'kujo_doctor' || tool === 'kujo_status';
+    const checkInvocation = localRequest && (tool === 'kujo_execute' || tool === 'kujo_inspect');
     const source_states = Object.fromEntries(await Promise.all(Object.entries(sourceEntries).map(async ([name, path]) =>
-      [name, await sourceState(name, path, verifySources && (name !== 'shipcheck' || config.ship === true))])));
+      [name, await sourceState(name, path, (operatorStatus || checkInvocation && required.includes(name)) &&
+        (name !== 'shipcheck' || config.ship === true) && (name !== 'mcp' || config.mcp_core === true))])));
     const dependency_probes = Object.fromEntries(Object.entries(source_states).map(([name, state]) => [name, state === 'present']));
     const installed = dependency_probes.ability && dependency_probes.patchbrief && dependency_probes.changebucket;
     const ship_ready = config.ship === true && dependency_probes.shipcheck;
+    const mcp_core_ready = config.mcp_core === true && dependency_probes.ability && dependency_probes.mcp;
     const invocation_id = `${Date.now()}-${randomUUID()}`;
     const request = { tool, input, plugin, config, session_id, invocation_id,
-      runtime: { installed, ship_ready, dependency_probes, source_states, workspace_state: context.workspace_state } };
+      runtime: { installed, ship_ready, mcp_core_ready, dependency_probes, source_states, workspace_state: context.workspace_state } };
 
     if (staleRoots()) return rootsChanged();
     if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
-    const live = localRequest && installed &&
-      (input.id !== localIds[2] || ship_ready);
+    const live = localRequest && (mcpCore ? mcp_core_ready : installed &&
+      (input.id !== 'kujo.shipcheck.repository.scan' || ship_ready));
     if ((tool === 'kujo_inspect' || tool === 'kujo_execute') && live) {
       await privateDirectory(base);
       const pack = { repository: config.repository, kujo: binary, git: '/usr/bin/git',
         path: safePath, home: join(config.state, 'home'), revisions: {} };
-      for (const name of ['patchbrief', 'changebucket', ...(ship_ready ? ['shipcheck'] : [])]) {
+      for (const name of mcpCore ? ['mcp'] : ['patchbrief', 'changebucket', ...(input.id === 'kujo.shipcheck.repository.scan' ? ['shipcheck'] : [])]) {
         const pin = lock.sources[name];
         pack[name] = artifactDirectory(pin);
-        pack.revisions[`${name}.kujo`] = pin.revision;
+        pack.revisions[mcpCore ? 'mcp' : `${name}.kujo`] = pin.revision;
       }
       pack.revisions.ability = lock.sources.ability.revision;
       request.pack = pack;
@@ -139,10 +144,12 @@ export function createGateway() {
       }
       if (staleRoots()) return rootsChanged();
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
-      return worker(binary, 'review.kujo', request, { moduleRoot: artifactDirectory(lock.sources.ability) });
+      const abilityRoot = artifactDirectory(lock.sources.ability);
+      return mcpCore
+        ? worker(binary, 'mcp_core.kujo', request, { moduleRoot: [abilityRoot, pack.mcp].join(delimiter), write: true })
+        : worker(binary, 'review.kujo', request, { moduleRoot: abilityRoot, write: true, processAccess: true });
     }
     if (tool === 'kujo_execute' && localRequest) {
-      const required = ['ability', 'patchbrief', 'changebucket', ...(input.id === localIds[2] ? ['shipcheck'] : [])];
       const modified = required.filter(name => source_states[name] === 'modified');
       if (modified.length) return { ...fail('source_integrity', 'Cached sources failed integrity checks. Run the operator setup plan for recovery instructions.'), products: modified };
       return fail('dependency_missing', 'Run setup with the optional product enabled, or inspect dependency readiness with kujo_doctor.');

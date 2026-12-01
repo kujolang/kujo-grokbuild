@@ -1,0 +1,7 @@
+from ability_pack import invoke_pack
+from catalog import request
+from packs.mcp_core.runtime import create_mcp_core_ability_registry_for_project, mcp_core_policy
+
+req := request()
+registry := create_mcp_core_ability_registry_for_project(req["pack"]["mcp"], req["config"]["repository"])
+print(to_json(invoke_pack(req, "mcp_core", registry, mcp_core_policy)))

@@ -69,10 +69,10 @@ async function installArtifact(pin, entry, runtime = false) {
   }
 }
 
-async function plan(ship) {
+async function plan(ship, mcpCore) {
   const pin = lock.runtimes[target];
   if (!pin) throw new Error(`Unsupported local execution target: ${target}.`);
-  const sources = Object.entries(sourceEntries).filter(([repo]) => repo !== 'shipcheck' || ship);
+  const sources = Object.entries(sourceEntries).filter(([repo]) => (repo !== 'shipcheck' || ship) && (repo !== 'mcp' || mcpCore));
   const [reuse, states] = await Promise.all([
     verifyRuntime(),
     Promise.all(sources.map(([repo, entry]) => sourceState(repo, entry, true))),
@@ -98,7 +98,7 @@ async function configure({ root, identity }, values, custom) {
   const staged = await mkdtemp(join(paths.state, '.config-'));
   try {
     const config = { schema: 'kujo.grokbuild.workspace/v2', repository: root, workspace_identity: identity,
-      profile: values.profile, mode: values.mode, ship: values.ship, observe: values.observe, custom };
+      profile: values.profile, mode: values.mode, ship: values.ship, mcp_core: values['mcp-core'], observe: values.observe, custom };
     const file = join(staged, 'config.json');
     const encoded = JSON.stringify(config, null, 2) + '\n';
     if (Buffer.byteLength(encoded) > workspaceConfigLimit) throw new Error('Workspace configuration exceeds 4 KiB.');
@@ -246,10 +246,10 @@ async function main() {
   const { values } = parseArgs({ args, options: {
     workspace: { type: 'string' }, 'invocation-id': { type: 'string' }, profile: { type: 'string', default: 'essentials' },
     mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
-    ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
+    'mcp-core': { type: 'boolean', default: false }, ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
   } });
   if (!command || command === 'help') {
-    return { commands: ['plan [--ship]', 'setup --workspace /absolute/trusted/repo [--ship] [--profile essentials]',
+    return { commands: ['plan [--ship] [--mcp-core]', 'setup --workspace /absolute/trusted/repo [--ship] [--mcp-core] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin', 'update-plugin',
       'register-workspace --workspace /absolute/trusted/repo', 'unregister-workspace --workspace /absolute/trusted/repo',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
@@ -326,7 +326,7 @@ async function main() {
       throw new Error('Git must resolve the selected directory as the checkout root.');
     }
   }
-  const { reuse, steps } = await plan(values.ship);
+  const { reuse, steps } = await plan(values.ship, values['mcp-core']);
   const summary = { target, runtime: lock.runtime_version, pinned_runtime_reused: Boolean(reuse),
     download_bytes: steps.reduce((sum, item) => sum + item.pin.bytes, 0),
     artifacts: steps.map(({ pin }) => ({ asset: pin.asset, sha256: pin.sha256 })), os_git: '/usr/bin/git',

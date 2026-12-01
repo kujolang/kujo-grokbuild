@@ -182,6 +182,50 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(validPage.items[0].ok, true);
     assert.equal((await mcp.call('kujo_receipts', { limit: 25 })).next_after, null);
   });
+  await t.test('optional canonical MCP pack executes validated local reads and retains their receipts', async () => {
+    const profile = 'kujo.mcp.repository.profile';
+    const validate = 'kujo.mcp.manifest.validate';
+    const manifest = join(workspace, 'mcp-manifest.json');
+    const linkedManifest = join(workspace, 'linked-manifest.json');
+    assert.equal((await execute(mcp, profile)).code, 'dependency_missing');
+    assert.equal((await mcp.call('kujo_inspect', { id: profile })).availability.ready, false);
+    await setup('--ship', '--mcp-core', '--profile', 'ship');
+    const fixtures = join(env.KUJO_GROKBUILD_STATE, 'artifacts', lock.sources.mcp.sha256, 'tests', 'fixtures');
+    const contract = JSON.parse(await readFile(join(fixtures, 'mcp-core-valid-manifest.json'), 'utf8'));
+    await writeFile(manifest, JSON.stringify(contract));
+    await symlink(manifest, linkedManifest);
+    try {
+      const status = await mcp.call('kujo_status');
+      assert.equal(status.ready_local_abilities, 5);
+      const inspection = await mcp.call('kujo_inspect', { id: validate });
+      assert.equal(inspection.definition.id, validate, JSON.stringify(inspection));
+      assert.equal(inspection.availability.ready, true);
+      const profileResult = await execute(mcp, profile);
+      const manifestResult = await execute(mcp, validate, { manifest: 'mcp-manifest.json' });
+      for (const result of [profileResult, manifestResult]) {
+        assert.equal(result.ok, true, JSON.stringify(result));
+        const { invocation_id, sha256, policy } = result.evidence;
+        assert.equal(policy, 'allow');
+        const lookup = await mcp.call('kujo_receipts', { invocation_id });
+        assert.equal(lookup.evidence.sha256, sha256);
+        const exported = await cli('receipt', '--workspace', workspace, '--invocation-id', invocation_id);
+        assert.equal(sha(exported.stdout), sha256);
+      }
+      assert.equal(profileResult.evidence.product_summary.files_scanned > 0, true);
+      assert.equal(manifestResult.evidence.product_summary.passed, true);
+      delete contract.tools;
+      await writeFile(manifest, JSON.stringify(contract));
+      const negativeVerdict = await execute(mcp, validate, { manifest: 'mcp-manifest.json' });
+      assert.equal(negativeVerdict.ok, true);
+      assert.equal(negativeVerdict.evidence.product_summary.passed, false);
+      assert.equal((await execute(mcp, validate, { manifest: '../mcp-manifest.json' })).evidence.error_code, 'invalid_manifest_path');
+      assert.equal((await execute(mcp, validate, { manifest: 'linked-manifest.json' })).evidence.error_code, 'manifest_read_rejected');
+    } finally {
+      await rm(linkedManifest);
+      await rm(manifest);
+      await setup('--ship', '--profile', 'ship');
+    }
+  });
   await t.test('canonical preflight rejection without a receipt preserves the invocation ID', async () => {
     const state = dirname(dirname(receiptFile));
     const config = JSON.parse(await readFile(join(state, 'config.json')));
@@ -196,7 +240,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       pack: { repository: config.repository, kujo: binary, git: '/usr/bin/git', path: safePath,
         home: join(state, 'home'), patchbrief: artifact('patchbrief'), changebucket: artifact('changebucket'),
         revisions: { 'patchbrief.kujo': lock.sources.patchbrief.revision, 'changebucket.kujo': lock.sources.changebucket.revision } },
-    }, { moduleRoot: artifact('ability') });
+    }, { moduleRoot: artifact('ability'), write: true, processAccess: true });
     assert.equal(result.code, 'ability_audit_failed');
     assert.equal(result.invocation_id, invocation_id);
     assert.equal(await readFile(audit, 'utf8'), 'Existing preflight record.');

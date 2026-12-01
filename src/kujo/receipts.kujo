@@ -10,6 +10,15 @@ func summary_fields(receipt) {
     counts := {}
     result := value(receipt, "result", null)
     if type(result) == "dict" {
+        id := receipt["ability_id"]
+        if id == "kujo.mcp.repository.profile" {
+            return {"files_scanned": result["files_scanned"], "safe_operation_count": result["safe_operation_count"],
+                "risky_operation_count": result["risky_operation_count"], "sensitive_path_count": result["sensitive_path_count"]}
+        }
+        if id == "kujo.mcp.manifest.validate" {
+            return {"passed": result["passed"], "error_count": result["error_count"],
+                "checks_passed": result["checks_passed"], "checks_failed": result["checks_failed"]}
+        }
         details := value(result, "summary", {})
         for key in ["files_changed", "insertions", "deletions", "lines_added", "lines_removed", "total_checks", "failed_errors", "failed_warnings", "gate_passed", "passed", "failed", "skipped"] {
             count := value(details, key, null)

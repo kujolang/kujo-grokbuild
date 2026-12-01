@@ -4,9 +4,8 @@ from receipts import receipts
 func status(data, config, runtime) {
     ready := []
     profile := value(config, "profile", "essentials")
-    if configured(config)&&runtime["installed"] {
+    if configured(config) {
         for row in data {
-            if row["execution"] != "repository_review" {continue}
             item := public_ability(row, profile, config, runtime)
             if item["ready"] {ready = push(ready, row["id"])}
         }
@@ -51,7 +50,7 @@ func dispatch(req) {
         info := status(data, config, runtime)
         info["setup"] = ["Run the bundled bin/kujo-grokbuild plan from a terminal.",
         "Use bin/kujo-grokbuild setup --workspace /absolute/trusted/repo after reviewing the plan.",
-        "Use --ship during setup to include the optional ShipCheck scan."]
+        "Use --ship for the optional ShipCheck scan and --mcp-core for optional MCP profiling and manifest validation."]
         info["dependency_probes"] = runtime["dependency_probes"]
         info["source_states"] = runtime["source_states"]
         return info
@@ -66,7 +65,7 @@ func dispatch(req) {
         return {"ok": true, "capability": find(parity["abilities"], entry["id"]),
             "availability": public_ability(entry, value(config, "profile", "essentials"), config, runtime)}
     }
-    if entry["execution"] != "repository_review" {
+    if entry["execution"] != "repository_review"&&entry["execution"] != "mcp_core" {
         return failure("binding_unavailable", "This capability has no admitted local execution binding. Inspect its canonical source.")
     }
     return failure("workspace_unbound", "Select a trusted local workspace and verify dependencies using kujo_doctor.")

@@ -7,7 +7,7 @@
 
 Review local Git changes with PatchBrief and ChangeBucket, run an optional ShipCheck metadata scan, and inspect the evidence each tool produced. Kujo runs the checks locally using pinned canonical tools. Grok Build continues to manage your model.
 
-**Release status.** The local gateway executes three canonical Abilities and retains their receipts. The Grok Build TUI verified six tools, and Grok Build Desktop completed a project-scoped review and receipt lookup. [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
+**Release status.** The local gateway executes five canonical Abilities and retains their receipts. MCP profiling and manifest validation are opt-in. The Grok Build TUI verified six tools, and Grok Build Desktop completed a project-scoped review and receipt lookup. [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
 
 ## Install and verify locally
 

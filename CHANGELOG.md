@@ -5,7 +5,7 @@
 - The native plugin, launcher and state use the `kujo-grokbuild` identity.
 
 - Native Grok Build plugin, 17 commands and optional canonical specialist projections.
-- Six-tool discovery and evidence gateway with three local canonical repository-review bindings.
+- Six-tool discovery and evidence gateway with three local canonical repository-review bindings. Optional MCP core adds repository profiling and generated-manifest validation with independent canonical receipts.
 - Verified-asset workspace bootstrap for macOS and Linux. Grok Build CLI fallback and removal command.
 - Source-pinned parity inventory, local and CLI test artifacts, and a production release gate.
 

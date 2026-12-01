@@ -74,6 +74,16 @@
       "tree_sha256": "a3f05278c1ac68306e8d601d039c45c8a512fa372b0c24e3b46167747e9b0743",
       "tree_files": 35,
       "tree_bytes": 132704
+    },
+    "mcp": {
+      "revision": "0a9c18f0ab902936b3363853fa45f6384c24316f",
+      "url": "https://codeload.github.com/kujolang/mcp/tar.gz/0a9c18f0ab902936b3363853fa45f6384c24316f",
+      "sha256": "2a5adb245b0f7f2239d025c0ba822bd9a53ce15b04a5e86418b00f87e2060feb",
+      "asset": "mcp.tar.gz",
+      "bytes": 189763,
+      "tree_sha256": "51b3e7f752fbb03a626585e36035adee38539f0bba12c5cc7efdcd385559708a",
+      "tree_files": 174,
+      "tree_bytes": 747063
     }
   }
 }

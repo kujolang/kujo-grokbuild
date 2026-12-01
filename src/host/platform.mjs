@@ -14,12 +14,14 @@ export const lock = JSON.parse(await readFile(join(plugin, 'manifests/dependenci
 export const target = `${process.platform === 'darwin' ? 'macos' : process.platform}-${process.arch}`;
 export const base = process.env.KUJO_GROKBUILD_STATE || join(homedir(), '.local', 'share', 'kujo-grokbuild');
 export { modes, profiles };
-export const localIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
+export const mcpCoreIds = ['kujo.mcp.manifest.validate', 'kujo.mcp.repository.profile'];
+export const localIds = [...mcpCoreIds, 'kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
 export const sourceEntries = {
   ability: 'packs/repository_review/runtime.kujo',
   patchbrief: 'patchbrief.kujo',
   changebucket: 'changebucket.kujo',
   shipcheck: 'shipcheck.kujo',
+  mcp: 'packs/mcp_core/runtime.kujo',
 };
 export const workspaceConfigLimit = 4096;
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
@@ -128,12 +130,12 @@ export async function workspaceConfig({ root, identity }) {
   }
   if (data.schema !== 'kujo.grokbuild.workspace/v2' || data.repository !== root ||
       !profiles.includes(data.profile) || !modes.includes(data.mode) ||
-      typeof data.ship !== 'boolean' || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
+      typeof data.ship !== 'boolean' || (data.mcp_core !== undefined && typeof data.mcp_core !== 'boolean') || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
       !data.custom.every(id => localIds.includes(id))) {
     throw new Error('Review the workspace configuration or rerun setup.');
   }
   for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
-  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, observe: data.observe, custom: data.custom };
+  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, mcp_core: data.mcp_core === true, observe: data.observe, custom: data.custom };
 }
 
 export async function workspaceUnchanged(snapshot) {

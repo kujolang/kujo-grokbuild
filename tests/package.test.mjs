@@ -39,6 +39,14 @@ test('parity inventory covers every Hermes entry and preserves source schema var
   assert.equal(parity.abilities.length, 82);
   assert.equal(parity.abilities.filter(item => item.hermes_baseline).length, 51);
   assert.equal(parity.abilities.filter(item => item.execution === 'repository_review').length, 3);
+  const pins = await json('manifests/dependencies.json');
+  const mcpCore = parity.abilities.filter(item => item.execution === 'mcp_core');
+  assert.deepEqual(mcpCore.map(item => item.id), ['kujo.mcp.manifest.validate', 'kujo.mcp.repository.profile']);
+  for (const item of mcpCore) {
+    assert.equal(item.status, 'Supported and verified');
+    assert.equal(item.source_variants[0].commit, pins.sources.mcp.revision);
+    assert.equal(item.receipt_references.length, 1);
+  }
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   const discovery = await json('manifests/discovery.json');
   const fields = ['id', 'title', 'kind', 'category', 'owner', 'execution', 'status', 'profiles'];
@@ -148,6 +156,16 @@ test('release gate rejects stale canonical evidence and incomplete CLI evidence'
     await write('local-canonical-pack.json', { evidence: [] });
     assert.match(check().stderr, /missing successful local executions/);
     await write('local-canonical-pack.json', canonical);
+    await mkdir(join(dir, 'demos', 'receipts'), { recursive: true });
+    const mcpReceipts = canonical.evidence.filter(row => row.ability_id.startsWith('kujo.mcp.'));
+    for (const row of mcpReceipts) {
+      const path = `demos/receipts/${row.receipt_id}.json`;
+      await copyFile(join(plugin, path), join(dir, path));
+    }
+    const receiptPath = `demos/receipts/${mcpReceipts[0].receipt_id}.json`;
+    await writeFile(join(dir, receiptPath), (await read(receiptPath)) + ' ');
+    assert.match(check().stderr, /Exported MCP core receipt does not match/);
+    await copyFile(join(plugin, receiptPath), join(dir, receiptPath));
     cli.tools[cli.tools.indexOf('kujo_status')] = 'unrelated_tool';
     await write('grok-build-cli-registration.json', cli);
     assert.match(check().stderr, /Missing Grok Build TUI tool status/);

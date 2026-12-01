@@ -16,3 +16,7 @@ The local gateway advertises six schemas through MCP `tools/list`. Use `kujo_dis
 Visibility is catalog metadata. The active profile, operator workspace binding, dependency readiness and local policy together determine whether a binding is ready. Successful execution and successful verification are separate outcomes.
 
 Discovery reports `readiness_check: "entry_presence"`. Status, Doctor, and local Ability inspection and execution verify installed sources against their pins. Check `availability.ready` on the inspected local Ability before calling Execute. If a cache changes between inspection and execution, the gateway reports an integrity error before dispatch.
+
+## Profile a repository or check an MCP manifest
+
+Enable the optional MCP core pack in the bound repository with `./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --mcp-core --profile build`. Use `kujo_inspect` for the exact contract, then ask Grok Build to profile the workspace with `kujo.mcp.repository.profile` or validate a generated manifest with `kujo.mcp.manifest.validate`. For validation, supply a checkout-relative path such as `.mcp/mcp.manifest.json`. Check `product_summary.passed` for the verdict and look up the returned invocation ID with `kujo_receipts`.

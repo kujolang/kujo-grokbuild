@@ -109,6 +109,60 @@
       "receipt_id": "receipt-db4dcc7e28ba153dfeb87937",
       "sha256": "f0f0759d2272704559d946f03be4c890857d09562566eeaafa766b3c1999c567",
       "status": "failed"
+    },
+    {
+      "ability_id": "kujo.mcp.repository.profile",
+      "ability_version": "1.0.0",
+      "definition_digest": "bace347e98b7db083d17e3e920e35703eeffeb284503706493f51e40e9692dff",
+      "duration_ms": 24,
+      "error_code": "",
+      "invocation_id": "1796136952774-97cffbdd-0514-40b6-ba82-6e81671d2b31",
+      "metadata": {
+        "checkout_identity_digest": "63f346f9c748a6754f287327c690bb3671e74fa56d8943544c44514acd643f1e",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "mcp": "0a9c18f0ab902936b3363853fa45f6384c24316f"
+        },
+        "input_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "workspace_digest": "cc83a2e1a6492bcaf753b5d0f444aaf84bafc1ccb9fa1925af2cacce7d83c69a"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "files_scanned": 2,
+        "risky_operation_count": 0,
+        "safe_operation_count": 0,
+        "sensitive_path_count": 0
+      },
+      "receipt_id": "receipt-b7dd1cb8168e8ee739d256ff",
+      "sha256": "a6d921b22233241e7205a384f7b2089d0cdaaf75594e51479b3ec151720dd802",
+      "status": "succeeded"
+    },
+    {
+      "ability_id": "kujo.mcp.manifest.validate",
+      "ability_version": "1.0.0",
+      "definition_digest": "ec17a12b6503e3df955e9eae115c62ebc25a5fd183b754544a62c1f9c2739fdd",
+      "duration_ms": 25,
+      "error_code": "",
+      "invocation_id": "1796136953237-332088e7-bacc-45d1-b157-07a07dc55395",
+      "metadata": {
+        "checkout_identity_digest": "63f346f9c748a6754f287327c690bb3671e74fa56d8943544c44514acd643f1e",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "mcp": "0a9c18f0ab902936b3363853fa45f6384c24316f"
+        },
+        "input_digest": "f2bc917ce554a7edc7db427352c7c1a34f3b9b87189382066db6a4f1582077bf",
+        "workspace_digest": "cc83a2e1a6492bcaf753b5d0f444aaf84bafc1ccb9fa1925af2cacce7d83c69a"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "checks_failed": 0,
+        "checks_passed": 27,
+        "error_count": 0,
+        "passed": true
+      },
+      "receipt_id": "receipt-cf295089a25ab6b82abd0f9d",
+      "sha256": "c4784e5a634fc7af216bf415d091805f3c2916b6c3018d78e34091afccb99224",
+      "status": "succeeded"
     }
   ]
 }

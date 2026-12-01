@@ -15,7 +15,9 @@ From a verified copy of this repository or an extracted release artifact:
 
 The plan is read-only. Setup requires Git to resolve the selected directory as the checkout root. Run setup yourself after reviewing the downloads. Then reload Grok Build Desktop, open the bound workspace, and approve the Kujo MCP connection in Customize. In a successful host session, /kujo-status should show the operator-bound workspace. Use /kujo-review for a local review.
 
-Opt into ShipCheck with `./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --ship --profile ship`. Supply already downloaded, exact bytes via the caller-controlled KUJO_GROKBUILD_OFFLINE_ARTIFACTS directory for a disconnected machine. plan lists the required filenames and hashes.
+Opt into ShipCheck with `./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --ship --profile ship`.
+
+Enable optional repository profiling and generated-manifest validation with `./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --mcp-core --profile build`. Include both switches in setup when you want both optional packs. Supply already downloaded, exact bytes via the caller-controlled KUJO_GROKBUILD_OFFLINE_ARTIFACTS directory for a disconnected machine. plan lists the required filenames and hashes.
 
 
 ### Desktop workspace registration

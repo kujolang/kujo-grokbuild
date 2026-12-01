@@ -491,11 +491,14 @@
     "category": "mcp",
     "owner": "mcp",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "mcp_core",
+    "status": "Supported and verified",
     "dependency": "mcp",
     "hermes_baseline": false
   },
@@ -506,11 +509,14 @@
     "category": "mcp",
     "owner": "mcp",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "mcp_core",
+    "status": "Supported and verified",
     "dependency": "mcp",
     "hermes_baseline": false
   },

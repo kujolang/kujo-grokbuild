@@ -430,9 +430,12 @@
     "kind": "ability",
     "category": "mcp",
     "owner": "mcp",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "mcp_core",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -443,9 +446,12 @@
     "kind": "ability",
     "category": "mcp",
     "owner": "mcp",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "mcp_core",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]

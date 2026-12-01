@@ -5221,11 +5221,14 @@
       "category": "mcp",
       "owner": "mcp",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "mcp_core",
+      "status": "Supported and verified",
       "dependency": "mcp",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -5284,17 +5287,34 @@
           "resource": "kujo.mcp.generated-manifest"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "mcp"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "tests/integration.test.mjs",
+        "demos/local-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-cf295089a25ab6b82abd0f9d",
+          "invocation_id": "1796136953237-332088e7-bacc-45d1-b157-07a07dc55395",
+          "status": "succeeded",
+          "sha256": "c4784e5a634fc7af216bf415d091805f3c2916b6c3018d78e34091afccb99224",
+          "artifact": "demos/local-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "mcp",
@@ -5374,11 +5394,14 @@
       "category": "mcp",
       "owner": "mcp",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "mcp_core",
+      "status": "Supported and verified",
       "dependency": "mcp",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -5438,17 +5461,34 @@
           "resource": "kujo.mcp.repository-profile"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "mcp"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "tests/integration.test.mjs",
+        "demos/local-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-b7dd1cb8168e8ee739d256ff",
+          "invocation_id": "1796136952774-97cffbdd-0514-40b6-ba82-6e81671d2b31",
+          "status": "succeeded",
+          "sha256": "a6d921b22233241e7205a384f7b2089d0cdaaf75594e51479b3ec151720dd802",
+          "artifact": "demos/local-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "mcp",

@@ -1,10 +1,12 @@
-func verify_review_pack(evidence) {
+func verify_local_packs(evidence) {
     assert(type(evidence["evidence"]) == "array", "Expected canonical execution summaries")
     sources := parse_json(read_file_beneath(".", "manifests/dependencies.json", 65536))["sources"]
     products := {
         "kujo.patchbrief.changes.summarize": "patchbrief",
         "kujo.changebucket.changes.measure": "changebucket",
-        "kujo.shipcheck.repository.scan": "shipcheck"
+        "kujo.shipcheck.repository.scan": "shipcheck",
+        "kujo.mcp.repository.profile": "mcp",
+        "kujo.mcp.manifest.validate": "mcp"
     }
     verified := {}
     for row in evidence["evidence"] {
@@ -12,13 +14,29 @@ func verify_review_pack(evidence) {
         if row["status"] != "succeeded"||has_key(products, id) == 0 {continue}
         product := products[id]
         revisions := row["metadata"]["dependency_revisions"]
+        revision_key := product + ".kujo"
+        if product == "mcp" {revision_key = "mcp"}
         assert(revisions["ability"] == sources["ability"]["revision"]&&
-        revisions[product + ".kujo"] == sources[product]["revision"], "Canonical evidence does not match dependency pins for " + id)
+        revisions[revision_key] == sources[product]["revision"], "Canonical evidence does not match dependency pins for " + id)
         assert(row["policy"] == "allow"&&regex_match(row["sha256"], "^[0-9a-f]{64}$")&&
         regex_match(row["invocation_id"], "^[0-9]+-[0-9a-f-]{36}$")&&
         regex_match(row["receipt_id"], "^receipt-[0-9a-f]+$"), "Invalid receipt summary for " + id)
         if product == "shipcheck" {
             assert(row["scan_gate"] == "failed"||row["scan_gate"] == "passed", "Missing ShipCheck product verdict")
+        }
+        if product == "mcp" {
+            raw := read_file_beneath(".", "demos/receipts/" + row["receipt_id"] + ".json", 65536)
+            receipt := parse_json(raw)
+            assert(sha256(raw) == row["sha256"]&&receipt["ability_id"] == id&&
+            receipt["receipt_id"] == row["receipt_id"]&&receipt["invocation_id"] == row["invocation_id"]&&
+            receipt["definition_digest"] == row["definition_digest"]&&receipt["status"] == "succeeded"&&
+            receipt["policy_decision"]["outcome"] == "allow", "Exported MCP core receipt does not match the execution summary for " + id)
+        }
+        if id == "kujo.mcp.manifest.validate" {
+            assert(row["product_summary"]["passed"] == true, "Missing successful MCP manifest validation verdict")
+        }
+        if id == "kujo.mcp.repository.profile" {
+            assert(type(row["product_summary"]["files_scanned"]) == "int"&&row["product_summary"]["files_scanned"] > 0, "Missing nonempty MCP repository profile")
         }
         verified[id] = true
     }
@@ -67,7 +85,7 @@ for gate in gates {
     evidence := read_file_beneath(".", gate["evidence"], 2097152)
     assert(len(evidence) > 0, "Missing release gate evidence")
     if gate["status"] != "passed" {continue}
-    if gate["id"] == "local-canonical-pack" {verify_review_pack(parse_json(evidence))}
+    if gate["id"] == "local-canonical-pack" {verify_local_packs(parse_json(evidence))}
     if gate["id"] == "grok-build-cli-registration" {verify_cli(parse_json(evidence))}
 }
 ready := len(blocked) == 0
