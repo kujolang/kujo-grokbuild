@@ -20,3 +20,5 @@ The sample does not isolate receipt generation time, Grok Build host overhead or
 The follow-up audit measured a 44.91 ms warm discovery median and a 129.13 ms startup median on this workstation using preloaded archives. See the matched [hardening benchmark](https://github.com/kujolang/kujo-grokbuild/blob/c5869d96f39844635329630ca389b9e2108444fb/docs/audits/repository-hardening.md#performance) for the baseline and sample ranges.
 
 For a benchmark that reuses an existing runtime, set `KUJO_GROKBUILD_BENCH_RUNTIME` to its absolute path. The benchmark confirms the binary matches the release pin. See the [third hardening pass samples](https://github.com/kujolang/kujo-grokbuild/blob/c5869d96f39844635329630ca389b9e2108444fb/docs/audits/release-hardening-pass-3.md#performance) for the matched comparison.
+
+A further [eight-launch sample](../benchmarks/local-startup-followup-macos-x64.json) recorded 68.13–108.69 ms, with an 83.81 ms median. Three launches exceeded 100 ms. This is protocol process startup with a reused pinned runtime and excludes Grok Build Desktop startup.

@@ -4,13 +4,13 @@
 
 | Gate | Result | Independent evidence or missing input |
 | --- | --- | --- |
-| Canonical runtime and product behavior | Passed within local test scope | PatchBrief, ChangeBucket, ShipCheck and a rejected executable Git filter have retained canonical evidence. A successful scan with a failed product gate is verified. |
+| Canonical runtime and product behavior | Passed within local test scope | PatchBrief, ChangeBucket, ShipCheck, MCP profiling, MCP manifest validation and a rejected executable Git filter have retained canonical evidence. A successful scan with a failed product gate is verified. |
 | Install, reuse and removal | Passed on macOS x64 inside the verified scope | Clean private state pinned HTTPS setup, warm reuse, corrupt asset rejection, safe CLI config round-trip and workspace rebind. No concurrent multi-harness update trial. |
-| Native plugin | Blocked | Grok Build Desktop 3.32.24 completed the project-scoped review and returned a receipt verified by terminal export. Global binding and the wider matrix remain open. |
-| Capability parity | Blocked | Inventory tracks 51/51 Hermes Abilities and 31 additional identifiers. Three local bindings and two gateway-equivalent operations are exercised. The remaining 77 have no admitted local execution binding. |
+| Native plugin | Blocked | Grok Build Desktop 3.32.24 completed the project-scoped review and returned a receipt verified by terminal export. That run used the pre-rename plugin. A subsequent final-ID install reached Desktop MCP startup, but host filesystem errors and exhausted system disk space interrupted the test. Global binding and the wider matrix remain open. |
+| Capability parity | Blocked | Inventory tracks 51/51 Hermes Abilities and 31 additional identifiers. Five local bindings and two gateway-equivalent operations are exercised. Seventy-five have no corresponding admitted local operation. |
 | Effectful approval, Jidoka and governance | Blocked | Local read policy and schema boundaries verified. Human authorization, expiry, replay, effectful execution and governed completion remain unqualified. |
 | Ecosystem integration | Partial | 85 agents, 136 skills, 44 registered workflows and five factory setup paths are discoverable. Ten specialist projections are packaged. Live installation/execution across external services and factory teams remains open. |
-| Performance | Partial | End-to-end process startup missed the local <100 ms target on the tested machine. Native startup and isolated receipt-generation measurement pending. |
+| Performance | Partial | The latest local stdio startup median was 83.81 ms across eight launches, with three above 100 ms. Native startup overhead and isolated receipt-generation measurement remain open. |
 | Compatibility | Partial | macOS x64 CLI and canonical local MCP tests. Models, other architectures, remote and cloud usage and live cross-harness coexistence remain open. |
 | Demonstrations | Partial | Credential-free checkout failure and repair, local canonical receipts and real CLI registration. Visual/Lens, software factory, native interaction, and a live portable cross-harness handoff remain open. |
 | Release distribution | Held | Package, checksums, provenance and submission draft prepared. Marketplace listing, screenshots, website integration, Kennel enrollment and public release require the unmet gates and authorization. |
