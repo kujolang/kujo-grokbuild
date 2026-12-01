@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { matchingProviderTool } from '../src/host/provider.mjs';
 import { sha, verifiedFile } from '../src/host/platform.mjs';
 
 const plugin = fileURLToPath(new URL('../', import.meta.url));
@@ -60,6 +61,20 @@ test('parity inventory covers every Hermes entry and preserves source schema var
   assert.equal(catalog.filter(item => item.kind === 'workflow').length, 44);
   assert.equal(catalog.filter(item => item.kind === 'factory').length, 5);
 });
+test('every audited Ability variant is eligible for an exact provider contract', async () => {
+  const parity = await json('manifests/parity.json');
+  for (const row of parity.abilities) {
+    for (const { definition } of row.source_variants) {
+      const tool = { name: row.id, inputSchema: definition.input_schema, outputSchema: definition.output_schema,
+        _meta: { 'kujo/abilityId': row.id, 'kujo/abilityVersion': definition.version,
+          'kujo/abilityDigest': 'a'.repeat(64), 'kujo/effects': definition.effects } };
+      assert.deepEqual(matchingProviderTool(row, [tool])?.definition, definition);
+      assert.equal(matchingProviderTool(row, [tool, tool]), null);
+      assert.equal(matchingProviderTool(row, [{ ...tool, inputSchema: {} }]), null);
+    }
+  }
+});
+
 test('dependency manifest pins four runtime targets and committed source integrity', async () => {
   const lock = await json('manifests/dependencies.json');
   assert.equal(Object.keys(lock.runtimes).length, 4);
@@ -79,7 +94,7 @@ test('static source checks succeed', async () => {
   }
   for (const dir of ['host', 'bootstrap']) {
     for (const name of await readdir(join(plugin, 'src', dir))) {
-      execFileSync(process.execPath, ['--check', join(plugin, 'src', dir, name)]);
+      if (name.endsWith('.mjs')) execFileSync(process.execPath, ['--check', join(plugin, 'src', dir, name)]);
     }
   }
 });

@@ -6,7 +6,10 @@ func verify_local_packs(evidence) {
         "kujo.changebucket.changes.measure": "changebucket",
         "kujo.shipcheck.repository.scan": "shipcheck",
         "kujo.mcp.repository.profile": "mcp",
-        "kujo.mcp.manifest.validate": "mcp"
+        "kujo.mcp.manifest.validate": "mcp",
+        "kujo.foreman.change.analyze": "kujo-foreman",
+        "kujo.foreman.release.judge": "kujo-foreman",
+        "kujo.foreman.verification.plan": "kujo-foreman"
     }
     verified := {}
     for row in evidence["evidence"] {
@@ -15,7 +18,7 @@ func verify_local_packs(evidence) {
         product := products[id]
         revisions := row["metadata"]["dependency_revisions"]
         revision_key := product + ".kujo"
-        if product == "mcp" {revision_key = "mcp"}
+        if product == "mcp"||product == "kujo-foreman" {revision_key = product}
         assert(revisions["ability"] == sources["ability"]["revision"]&&
         revisions[revision_key] == sources[product]["revision"], "Canonical evidence does not match dependency pins for " + id)
         assert(row["policy"] == "allow"&&regex_match(row["sha256"], "^[0-9a-f]{64}$")&&
@@ -37,6 +40,15 @@ func verify_local_packs(evidence) {
         }
         if id == "kujo.mcp.repository.profile" {
             assert(type(row["product_summary"]["files_scanned"]) == "int"&&row["product_summary"]["files_scanned"] > 0, "Missing nonempty MCP repository profile")
+        }
+        if id == "kujo.foreman.change.analyze" {
+            assert(row["product_summary"]["analyzed"] == true, "Missing successful Foreman analysis")
+        }
+        if id == "kujo.foreman.release.judge" {
+            assert(row["product_summary"]["disposition"] == "BLOCKED", "Missing Foreman negative release verdict")
+        }
+        if id == "kujo.foreman.verification.plan" {
+            assert(row["product_summary"]["planned"] == true&&row["product_summary"]["check_count"] > 0, "Missing nonempty Foreman verification plan")
         }
         verified[id] = true
     }

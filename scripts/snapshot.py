@@ -29,6 +29,7 @@ LOCAL_PACK = {
 }
 
 MCP_CORE = {"kujo.mcp.manifest.validate", "kujo.mcp.repository.profile"}
+FOREMAN_READ = {"kujo.foreman.change.analyze", "kujo.foreman.release.judge", "kujo.foreman.verification.plan"}
 
 CURATED_AGENTS = {
     "context-packager": ("Prepare scoped repository context and source references.", True),
@@ -181,10 +182,14 @@ def main():
                "kujo_watchdog": "kujo.watchdog.service.health"}
     evidence_path = HERE / "demos/local-evidence.json"
     recorded = json.loads(evidence_path.read_text())["evidence"] if evidence_path.exists() else []
+    delegated_path = HERE / "demos/provider-evidence.json"
+    delegated = json.loads(delegated_path.read_text())["receipt_export_verified"] if delegated_path.exists() else []
     entries, index = [], []
     for identifier, (definition, dependency, source) in sorted(abilities.items()):
         catalog_surface = identifier in {"kujo.ability.catalog.list", "kujo.ability.receipts.list"}
-        surface = "gateway" if catalog_surface else "repository_review" if identifier in LOCAL_PACK else "mcp_core" if identifier in MCP_CORE else "inventory"
+        surface = "gateway" if catalog_surface else "repository_review" if identifier in LOCAL_PACK else "mcp_core" if identifier in MCP_CORE else "foreman" if identifier in FOREMAN_READ else "inventory"
+        provider_candidates = sorted({v["repository"] for v in variants[identifier]
+                                      if v["repository"] in {"kujo-hermes", "kujo-opencode"}}) if surface in {"inventory", "gateway"} else []
         profiles = set()
         for catalog, selections in profile_sets.items():
             if any(v["repository"] == catalog for v in variants[identifier]):
@@ -192,17 +197,18 @@ def main():
         profiles.update(["full", "custom"])
         if surface == "gateway" or identifier in LOCAL_PACK and definition["id"] != "kujo.shipcheck.repository.scan":
             profiles.update(["essentials", "review", "build", "ship"])
-        if surface == "mcp_core":
+        if surface in {"mcp_core", "foreman"}:
             profiles.update(["review", "build", "ship"])
         if identifier == "kujo.shipcheck.repository.scan":
             profiles.update(["ship"])
         if "review" in profiles:
             profiles.add("build")
         receipts = [receipt for receipt in recorded if receipt["ability_id"] == identifier]
-        verified = surface in {"repository_review", "mcp_core"} and any(r["status"] == "succeeded" for r in receipts)
+        verified = surface in {"repository_review", "mcp_core", "foreman"} and any(r["status"] == "succeeded" for r in receipts)
+        provider_receipts = [r for r in delegated if r["ability_id"] == identifier and r.get("gateway_invocation_id")]
         status = "Supported and verified" if verified else "Supported but not yet verified"
         if surface == "inventory":
-            status = "Supported with external configuration" if dependency == "watchdog" else "Blocked by a canonical dependency"
+            status = "Supported with external configuration" if provider_candidates else "Blocked by a canonical dependency"
         row = {
             "id": identifier, "kind": "ability", "title": definition.get("title", identifier),
             "category": identifier.split(".")[1], "owner": dependency or (source if not catalog_surface else "ability"),
@@ -214,21 +220,36 @@ def main():
         index.append(row)
         entries.append({
             **row, "version": definition["version"],
+            "provider_candidates": provider_candidates,
             "input_schema": definition["input_schema"], "output_schema": definition["output_schema"],
             "effects": definition["effects"],
-            "permissions": ["operator-selected local repository", "Grok Build MCP approval"] if surface in {"repository_review", "mcp_core"} else [],
-            "approval": "canonical effectful execution unavailable" if any(e["kind"] != "read" for e in definition["effects"]) else "Grok Build host permission and local policy apply to executable calls",
+            "permissions": ["operator-selected local repository", "Grok Build MCP approval"] if surface in {"repository_review", "mcp_core", "foreman"} else [],
+            "approval": (
+                ("independent canonical provider approval required" if provider_candidates else "canonical effectful execution unavailable")
+                if any(e["kind"] != "read" for e in definition["effects"])
+                else "Grok Build host permission and local policy apply to executable calls"
+            ),
             "platforms": ["macOS", "Linux"] if surface != "inventory" else [],
-            "grok_build_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface in {"repository_review", "mcp_core"} else "catalog",
-            "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface in {"repository_review", "mcp_core"} else
-                "Host source contracts differ in binding and schema. No local dispatch binding admitted." if surface == "inventory" else
+            "grok_build_mechanism": "gateway alias" if catalog_surface else "operator-bound Ability pack" if surface in {"repository_review", "mcp_core", "foreman"} else "operator-configured canonical provider" if provider_candidates else "catalog",
+            "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect" if surface in {"repository_review", "mcp_core", "foreman"} else
+                "Provider must expose an exact audited variant and preserve its independent approval and dependencies." if provider_candidates else
+                "A canonical Workcell or isolated worktree executor has not been admitted." if surface == "inventory" else
                 "Gateway operation, standalone canonical Ability invocation unavailable.",
             "dependencies": [dependency] if dependency else [],
-            "verification_scope": "Local MCP contract client on macOS x64" if verified else "No canonical execution evidence",
-            "test_evidence": ["tests/integration.test.mjs", "demos/local-evidence.json"] if verified else [],
+            "verification_scope": (
+                "Local MCP contract client on macOS x64" if verified else
+                "Configured canonical provider executed through local MCP on macOS x64" if provider_receipts else
+                "No canonical execution evidence"
+            ),
+            "test_evidence": (["tests/integration.test.mjs", "demos/local-evidence.json"] if verified else
+                              ["demos/provider-evidence.json"] if provider_receipts else []),
             "receipt_references": [
                 {"receipt_id": r["receipt_id"], "invocation_id": r["invocation_id"], "status": r["status"],
                  "sha256": r["sha256"], "artifact": "demos/local-evidence.json"} for r in receipts
+            ] + [
+                {"receipt_id": r["receipt_id"], "invocation_id": r["invocation_id"], "status": r["status"],
+                 "gateway_invocation_id": r["gateway_invocation_id"], "sha256": r["sha256"],
+                 "artifact": "demos/provider-evidence.json"} for r in provider_receipts
             ],
             "source_variants": variants[identifier],
         })

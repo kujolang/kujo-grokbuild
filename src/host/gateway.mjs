@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  artifactDirectory, base, gitUsesCheckout, lock, localIds, mcpCoreIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
+  artifactDirectory, base, foremanIds, gitUsesCheckout, lock, localIds, mcpCoreIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
   safePath, sourceEntries, sourceState, target, trustedGitDirectory, workspaceConfig, workspaceUnchanged,
 } from './platform.mjs';
 
@@ -25,14 +25,17 @@ async function workspace(roots) {
   }
 }
 
-export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, timeout = 40000, maxOutput = 524288 } = {}) {
+export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, isolatedGit = false, timeout = 40000, maxOutput = 524288 } = {}) {
   const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
     '--untrusted', '--allow-fs-read'];
   if (write) argv.push('--allow-fs-write', '--allow-clock');
   if (processAccess) argv.push('--allow-process-exec', '--allow-env-read');
   return new Promise(resolve => {
     const child = spawn(binary, argv, {
-      cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}) },
+      cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}),
+        ...(isolatedGit ? { GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_COUNT: '3',
+          GIT_CONFIG_KEY_0: 'core.fsmonitor', GIT_CONFIG_VALUE_0: 'false', GIT_CONFIG_KEY_1: 'core.hooksPath',
+          GIT_CONFIG_VALUE_1: '/dev/null', GIT_CONFIG_KEY_2: 'diff.external', GIT_CONFIG_VALUE_2: '' } : {}) },
       stdio: ['pipe', 'pipe', 'ignore'], detached: true,
     });
     let bytes = 0;
@@ -101,33 +104,39 @@ export function createGateway() {
     const config = context.config;
     const localRequest = Boolean(config.repository) && localIds.includes(input.id);
     const mcpCore = mcpCoreIds.includes(input.id);
+    const foreman = foremanIds.includes(input.id);
     const reviewRequired = ['ability', 'patchbrief', 'changebucket', ...(input.id === 'kujo.shipcheck.repository.scan' ? ['shipcheck'] : [])];
-    const required = mcpCore ? ['ability', 'mcp'] : reviewRequired;
+    const required = mcpCore ? ['ability', 'mcp'] : foreman ? ['ability', 'kujo-foreman'] : reviewRequired;
     const operatorStatus = tool === 'kujo_doctor' || tool === 'kujo_status';
+    const configured_providers = operatorStatus && config.repository
+      ? (await (await import('./provider.mjs')).readProviders(config)).map(provider => ({
+        name: provider.name, approval_path_enabled: provider.approvals,
+      })) : [];
     const checkInvocation = localRequest && (tool === 'kujo_execute' || tool === 'kujo_inspect');
     const source_states = Object.fromEntries(await Promise.all(Object.entries(sourceEntries).map(async ([name, path]) =>
       [name, await sourceState(name, path, (operatorStatus || checkInvocation && required.includes(name)) &&
-        (name !== 'shipcheck' || config.ship === true) && (name !== 'mcp' || config.mcp_core === true))])));
+        (name !== 'shipcheck' || config.ship === true) && (name !== 'mcp' || config.mcp_core === true) && (name !== 'kujo-foreman' || config.foreman === true))])));
     const dependency_probes = Object.fromEntries(Object.entries(source_states).map(([name, state]) => [name, state === 'present']));
     const installed = dependency_probes.ability && dependency_probes.patchbrief && dependency_probes.changebucket;
     const ship_ready = config.ship === true && dependency_probes.shipcheck;
     const mcp_core_ready = config.mcp_core === true && dependency_probes.ability && dependency_probes.mcp;
+    const foreman_ready = config.foreman === true && dependency_probes.ability && dependency_probes['kujo-foreman'];
     const invocation_id = `${Date.now()}-${randomUUID()}`;
     const request = { tool, input, plugin, config, session_id, invocation_id,
-      runtime: { installed, ship_ready, mcp_core_ready, dependency_probes, source_states, workspace_state: context.workspace_state } };
+      runtime: { installed, ship_ready, mcp_core_ready, foreman_ready, configured_providers, dependency_probes, source_states, workspace_state: context.workspace_state } };
 
     if (staleRoots()) return rootsChanged();
     if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
-    const live = localRequest && (mcpCore ? mcp_core_ready : installed &&
+    const live = localRequest && (mcpCore ? mcp_core_ready : foreman ? foreman_ready : installed &&
       (input.id !== 'kujo.shipcheck.repository.scan' || ship_ready));
     if ((tool === 'kujo_inspect' || tool === 'kujo_execute') && live) {
       await privateDirectory(base);
       const pack = { repository: config.repository, kujo: binary, git: '/usr/bin/git',
         path: safePath, home: join(config.state, 'home'), revisions: {} };
-      for (const name of mcpCore ? ['mcp'] : ['patchbrief', 'changebucket', ...(input.id === 'kujo.shipcheck.repository.scan' ? ['shipcheck'] : [])]) {
+      for (const name of mcpCore ? ['mcp'] : foreman ? ['kujo-foreman'] : ['patchbrief', 'changebucket', ...(input.id === 'kujo.shipcheck.repository.scan' ? ['shipcheck'] : [])]) {
         const pin = lock.sources[name];
         pack[name] = artifactDirectory(pin);
-        pack.revisions[mcpCore ? 'mcp' : `${name}.kujo`] = pin.revision;
+        pack.revisions[mcpCore || foreman ? name : `${name}.kujo`] = pin.revision;
       }
       pack.revisions.ability = lock.sources.ability.revision;
       request.pack = pack;
@@ -145,9 +154,33 @@ export function createGateway() {
       if (staleRoots()) return rootsChanged();
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
       const abilityRoot = artifactDirectory(lock.sources.ability);
+      if (foreman) {
+        return worker(binary, 'foreman.kujo', request, { moduleRoot: [abilityRoot, pack['kujo-foreman']].join(delimiter),
+          write: true, processAccess: input.id === 'kujo.foreman.change.analyze', isolatedGit: true });
+      }
       return mcpCore
         ? worker(binary, 'mcp_core.kujo', request, { moduleRoot: [abilityRoot, pack.mcp].join(delimiter), write: true })
         : worker(binary, 'review.kujo', request, { moduleRoot: abilityRoot, write: true, processAccess: true });
+    }
+    if (config.repository && !localRequest && (tool === 'kujo_inspect' || tool === 'kujo_execute')) {
+      const { readProviders, providerInvocation } = await import('./provider.mjs');
+      const providers = await readProviders(config);
+      if (providers.length) {
+        const admission = await worker(binary, 'gateway.kujo', { ...request, tool: 'provider_admit',
+          input: { id: input.id, check_profile: tool === 'kujo_execute' } });
+        if (admission.ok) {
+          if (!await workspaceUnchanged(config) || !await runtimeUnchanged(verified) || staleRoots() || cancelled()) {
+            return fail('provider_admission_changed', 'Workspace or request changed before provider admission.');
+          }
+          for (const provider of providers) {
+            if (staleRoots() || cancelled()) return rootsChanged();
+            const result = await providerInvocation(provider, config, admission.capability, request, cancelled, staleRoots,
+              receipt => worker(binary, 'provider_receipt.kujo', { invocation_id, config, receipt,
+                provider: { name: provider.name, sha256: provider.sha256 }, input: input.input }, { write: true }));
+            if (result.code !== 'provider_contract_unavailable') return result;
+          }
+        } else if (admission.code !== 'provider_nonability') return admission;
+      }
     }
     if (tool === 'kujo_execute' && localRequest) {
       const modified = required.filter(name => source_states[name] === 'modified');

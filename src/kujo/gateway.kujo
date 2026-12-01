@@ -1,4 +1,4 @@
-from catalog import configured, discover, failure, find, load_json, public_ability, request, value
+from catalog import configured, discover, failure, find, load_json, permitted, public_ability, request, value
 from receipts import receipts
 
 func status(data, config, runtime) {
@@ -14,7 +14,8 @@ func status(data, config, runtime) {
         "ok": true, "profile": profile, "mode": value(config, "mode", "passive"),
         "execution": "local", "provider": "Grok Build-managed", "catalog_entries": len(data),
         "runtime_installed": true, "review_dependencies_installed": runtime["installed"], "workspace_bound": configured(config),
-        "ready_local_abilities": len(ready), "ready_ability_ids": ready, "workspace": value(config, "repository", null),
+        "ready_local_abilities": len(ready), "ready_ability_ids": ready,
+        "configured_providers": value(runtime, "configured_providers", []), "workspace": value(config, "repository", null),
         "workspace_state": runtime["workspace_state"]
     }
 }
@@ -57,6 +58,16 @@ func dispatch(req) {
     }
     entry := find(data, input["id"])
     if len(entry) == 0 {return failure("capability_unknown", "Use kujo_discover to find an exact ID.")}
+    if tool == "provider_admit" {
+        if entry["kind"] != "ability" {
+            return failure("provider_nonability", "Only an audited canonical Ability can be delegated.")
+        }
+        if input["check_profile"]&&permitted(entry, config, config["profile"]) == false {
+            return failure("profile_disabled", "Enable this Ability in the operator's workspace profile.")
+        }
+        parity := load_json(root, "manifests/parity.json", 2097152)
+        return {"ok": true, "capability": find(parity["abilities"], entry["id"])}
+    }
     if tool == "kujo_inspect" {
         if entry["kind"] != "ability" {
             return {"ok": true, "capability": find(load_json(root, "manifests/catalog.json", 1048576), entry["id"])}
@@ -65,7 +76,7 @@ func dispatch(req) {
         return {"ok": true, "capability": find(parity["abilities"], entry["id"]),
             "availability": public_ability(entry, value(config, "profile", "essentials"), config, runtime)}
     }
-    if entry["execution"] != "repository_review"&&entry["execution"] != "mcp_core" {
+    if entry["execution"] != "repository_review"&&entry["execution"] != "mcp_core"&&entry["execution"] != "foreman" {
         return failure("binding_unavailable", "This capability has no admitted local execution binding. Inspect its canonical source.")
     }
     return failure("workspace_unbound", "Select a trusted local workspace and verify dependencies using kujo_doctor.")

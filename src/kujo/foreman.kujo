@@ -1,0 +1,73 @@
+from ability_pack import invoke_pack
+from catalog import failure, load_json, request
+from packs.repository_review.runtime import repository_review_policy
+from src.engine import analyze_change, plan_verification
+from src.judge import decide
+from src.model import validate_run
+from src.registry import create_ability_registry, register_ability_binding, register_ability_definition, register_ability_exposure
+
+func bound_repository(input, repo) {
+    return input["repository"] == "."||input["repository"] == repo
+}
+
+func handler(id, repo) {
+    return func(input, context) {
+        if id == "kujo.foreman.release.judge" {
+            run := input["run"]
+            if validate_run(run)["ok"] == false {return failure("invalid_foreman_run", "Provide a valid Foreman run document.")}
+            return {"ok": true, "result": decide(run)}
+        }
+        if bound_repository(input, repo) == false {
+            return failure("foreman_workspace_mismatch", "Choose the operator-bound checkout.")
+        }
+        if id == "kujo.foreman.verification.plan" {return {"ok": true, "result": plan_verification(repo)}}
+        base := input["base_ref"]
+        head := input["head_ref"]
+        // Use exact commits to avoid Git revision/path ambiguity.
+        for ref in [base, head] {
+            if regex_match(ref, "^([a-fA-F0-9]{40}|[a-fA-F0-9]{64})$") == false {
+                return failure("foreman_ref_required", "Supply full commit hashes for the selected checkout.")
+            }
+        }
+        git := spawn_process(["/usr/bin/git", "-C", repo, "config", "--null", "--list", "--includes"],
+        {"timeout_ms": 5000, "max_output_bytes": 65536})
+        if git.success == false||git.stdout_truncated||git.stderr_truncated||git.timed_out {
+            return failure("foreman_git_configuration", "Unable to inspect the checkout Git configuration safely.")
+        }
+        for entry in split(git.stdout, parse_json("\"\\u0000\"")) {
+            key := to_lower(split(entry, "\n")[0])
+            if starts_with(key, "filter.")||(starts_with(key, "diff.")&&(ends_with(key, ".command")||ends_with(key, ".textconv"))) {
+                return failure("foreman_git_configuration", "Executable Git repository filters require an isolated provider.")
+            }
+        }
+        return {"ok": true, "result": analyze_change(repo, base, head)}
+    }
+}
+
+func registry(req) {
+    repo := req["config"]["repository"]
+    definitions := load_json(req["pack"]["kujo-foreman"], "abilities/catalog.json", 65536)
+    result := create_ability_registry()
+    for definition in definitions {
+        id := definition["id"]
+        if contains(["kujo.foreman.change.analyze", "kujo.foreman.release.judge", "kujo.foreman.verification.plan"], id) == 0 {continue}
+        step := register_ability_definition(result, definition)
+        if step["ok"] == false {return step}
+        step = register_ability_binding(step["registry"], {
+            "schema": "kujo.ability.binding/v1", "ability_id": id, "ability_version": definition["version"],
+            "handler_id": id + ".local", "handler_version": "1.0.0", "handler": handler(id, repo),
+            "result_mode": "kujo.result/v1", "timeout_ms": 30000, "metadata": {}
+        })
+        if step["ok"] == false {return step}
+        step = register_ability_exposure(step["registry"], {
+            "schema": "kujo.ability.exposure/v1", "ability_id": id, "ability_version": definition["version"],
+            "surface": "sdk", "name": id, "enabled": true, "public": false, "metadata": {}
+        })
+        if step["ok"] == false {return step}
+        result = step["registry"]
+    }
+    return {"ok": true, "registry": result}
+}
+
+req := request()
+print(to_json(invoke_pack(req, "foreman", registry(req), repository_review_policy)))

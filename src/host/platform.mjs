@@ -15,16 +15,20 @@ export const target = `${process.platform === 'darwin' ? 'macos' : process.platf
 export const base = process.env.KUJO_GROKBUILD_STATE || join(homedir(), '.local', 'share', 'kujo-grokbuild');
 export { modes, profiles };
 export const mcpCoreIds = ['kujo.mcp.manifest.validate', 'kujo.mcp.repository.profile'];
-export const localIds = [...mcpCoreIds, 'kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
+export const foremanIds = ['kujo.foreman.change.analyze', 'kujo.foreman.release.judge', 'kujo.foreman.verification.plan'];
+export const reviewIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
+export const localIds = [...reviewIds, ...mcpCoreIds, ...foremanIds];
 export const sourceEntries = {
   ability: 'packs/repository_review/runtime.kujo',
   patchbrief: 'patchbrief.kujo',
   changebucket: 'changebucket.kujo',
   shipcheck: 'shipcheck.kujo',
   mcp: 'packs/mcp_core/runtime.kujo',
+  'kujo-foreman': 'src/engine.kujo',
 };
 export const workspaceConfigLimit = 4096;
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
+let abilityIds;
 const run = promisify(execFile);
 export const sha = data => createHash('sha256').update(data).digest('hex');
 
@@ -128,14 +132,18 @@ export async function workspaceConfig({ root, identity }) {
     error.code = 'workspace_rebind_required';
     throw error;
   }
+  if (!abilityIds && Array.isArray(data.custom) && data.custom.length) {
+    const catalog = JSON.parse(await readFile(join(plugin, 'manifests/discovery.json'), 'utf8'));
+    abilityIds = new Set(catalog.filter(row => row.kind === 'ability').map(row => row.id));
+  }
   if (data.schema !== 'kujo.grokbuild.workspace/v2' || data.repository !== root ||
       !profiles.includes(data.profile) || !modes.includes(data.mode) ||
-      typeof data.ship !== 'boolean' || (data.mcp_core !== undefined && typeof data.mcp_core !== 'boolean') || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
-      !data.custom.every(id => localIds.includes(id))) {
+      typeof data.ship !== 'boolean' || (data.foreman !== undefined && typeof data.foreman !== 'boolean') || (data.mcp_core !== undefined && typeof data.mcp_core !== 'boolean') || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
+      !data.custom.every(id => abilityIds?.has(id))) {
     throw new Error('Review the workspace configuration or rerun setup.');
   }
   for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
-  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, mcp_core: data.mcp_core === true, observe: data.observe, custom: data.custom };
+  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, foreman: data.foreman === true, mcp_core: data.mcp_core === true, observe: data.observe, custom: data.custom };
 }
 
 export async function workspaceUnchanged(snapshot) {

@@ -30,6 +30,9 @@ export func public_ability(entry, profile, config, runtime) {
     selected := permitted(entry, config, profile)
     local := entry["execution"] == "repository_review"
     installed := configured(config)&&local&&runtime["installed"]
+    if entry["execution"] == "foreman" {
+        installed = configured(config)&&value(runtime, "foreman_ready", false)
+    }
     if entry["execution"] == "mcp_core" {
         installed = configured(config)&&value(runtime, "mcp_core_ready", false)
     }

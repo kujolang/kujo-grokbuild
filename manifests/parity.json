@@ -29,6 +29,10 @@
       "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -51,11 +55,22 @@
         "Linux"
       ],
       "grok_build_mechanism": "gateway alias",
-      "limitations": "Gateway operation, standalone canonical Ability invocation unavailable.",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-c5e3f68f-776a-4331-8a9d-ddfe8b8e790f",
+          "invocation_id": "50dd379b-3c4e-4fbc-ae40-d2b32c96a979",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796138896792-749b971c-dc68-4855-9544-329fe41c0b1d",
+          "sha256": "33e0eac3be6a095179eab1b359a22d1846a5960361971682a821c60d4ec2f10e",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -174,6 +189,10 @@
       "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -206,11 +225,22 @@
         "Linux"
       ],
       "grok_build_mechanism": "gateway alias",
-      "limitations": "Gateway operation, standalone canonical Ability invocation unavailable.",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-48b6a390-22b1-4cff-9792-ad7545ae9692",
+          "invocation_id": "8ba800c6-b2df-480d-9e4c-d0fb53b392e0",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796138897927-4357bc4e-9048-44b0-b1ef-8d411c6e9cf4",
+          "sha256": "1b96734372ecbcf9d1bf1a96cad3d85ea284593277e834a70c20d16b597b2e0d",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -352,10 +382,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "casefile",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -404,10 +438,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "casefile"
       ],
@@ -628,6 +662,7 @@
       "dependency": "changebucket",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -860,10 +895,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "concord",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -888,14 +927,25 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "concord"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-4ed9d490-e154-4193-855a-ef64578d6430",
+          "invocation_id": "f62d3a9b-a585-4239-a80b-9c235bf0c64c",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796138899144-10a7ebaf-450f-4634-bb6c-671da8bad9f1",
+          "sha256": "8514039d17238ca040f7f7f6c8ec6b40c549032390835cf6dde76ff8593a5995",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -1024,10 +1074,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -1108,10 +1161,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dispatch"
       ],
@@ -1228,10 +1281,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -1272,10 +1328,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dispatch"
       ],
@@ -1352,10 +1408,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -1399,10 +1458,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dispatch"
       ],
@@ -1482,10 +1541,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dispatch",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -1536,10 +1599,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dispatch"
       ],
@@ -1758,10 +1821,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dispatch",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -1794,8 +1861,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dispatch"
       ],
@@ -1957,10 +2024,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dossier",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -1996,8 +2067,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dossier"
       ],
@@ -2168,10 +2239,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "dossier",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -2201,8 +2276,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "dossier"
       ],
@@ -2353,10 +2428,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "eval",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -2396,10 +2475,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "eval"
       ],
@@ -2588,10 +2667,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "fence",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -2624,8 +2707,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "fence"
       ],
@@ -2780,14 +2863,18 @@
       "category": "foreman",
       "owner": "kujo-foreman",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "foreman",
+      "status": "Supported and verified",
       "dependency": "kujo-foreman",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "required": [
@@ -2832,17 +2919,34 @@
           "resource": "kujo.repository.git"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "kujo-foreman"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "tests/integration.test.mjs",
+        "demos/local-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-727549fdf650cd4787bef304",
+          "invocation_id": "1796138889371-c7c31257-2c37-4935-8fcf-b49a08748cda",
+          "status": "succeeded",
+          "sha256": "9984bfede9a43f467d3397e3a711ad767772584810b0e5a318b49c7b0dad5e19",
+          "artifact": "demos/local-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-foreman",
@@ -2912,14 +3016,18 @@
       "category": "foreman",
       "owner": "kujo-foreman",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "foreman",
+      "status": "Supported and verified",
       "dependency": "kujo-foreman",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "required": [
@@ -2964,17 +3072,34 @@
           "resource": "kujo.foreman.evidence"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "kujo-foreman"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "tests/integration.test.mjs",
+        "demos/local-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-a06f6e329d4ffd92ef04eb0b",
+          "invocation_id": "1796138891861-af90593f-3789-44ef-9354-9916ededf30c",
+          "status": "succeeded",
+          "sha256": "55cca220cf8fc7aad14d758438d681f76b36aaa0dd431fc4688559b743bb23d3",
+          "artifact": "demos/local-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-foreman",
@@ -3052,6 +3177,7 @@
       "dependency": "kujo-foreman",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "required": [
@@ -3101,7 +3227,7 @@
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
       "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "limitations": "A canonical Workcell or isolated worktree executor has not been admitted.",
       "dependencies": [
         "kujo-foreman"
       ],
@@ -3186,6 +3312,7 @@
       "dependency": "kujo-foreman",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "required": [
@@ -3246,7 +3373,7 @@
       "approval": "canonical effectful execution unavailable",
       "platforms": [],
       "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "limitations": "A canonical Workcell or isolated worktree executor has not been admitted.",
       "dependencies": [
         "kujo-foreman"
       ],
@@ -3334,14 +3461,18 @@
       "category": "foreman",
       "owner": "kujo-foreman",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "foreman",
+      "status": "Supported and verified",
       "dependency": "kujo-foreman",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "required": [
@@ -3378,17 +3509,34 @@
           "resource": "kujo.repository.files"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "kujo-foreman"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "tests/integration.test.mjs",
+        "demos/local-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-ec412a34ebf78e7880880b82",
+          "invocation_id": "1796138890805-861bd8ca-f852-4899-b006-670edc3298b8",
+          "status": "succeeded",
+          "sha256": "a84cdd1a98dd6f2eda3c4e66b697c3f2a53c0df982fc2e98c8994a0126b521fa",
+          "artifact": "demos/local-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-foreman",
@@ -3454,10 +3602,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -3480,10 +3631,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
@@ -3542,10 +3693,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -3570,8 +3724,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
@@ -3630,10 +3784,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -3668,8 +3825,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
@@ -3738,10 +3895,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -3766,8 +3926,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
@@ -3826,10 +3986,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "mcp",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -3851,10 +4014,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "mcp"
       ],
@@ -3913,10 +4076,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "howl",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -3963,10 +4130,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "howl"
       ],
@@ -4176,10 +4343,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "howl",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4209,8 +4380,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "howl"
       ],
@@ -4360,10 +4531,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kennel",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4394,10 +4569,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kennel"
       ],
@@ -4557,10 +4732,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kennel",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4585,8 +4764,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kennel"
       ],
@@ -4724,10 +4903,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "lens",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -4760,8 +4943,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "lens"
       ],
@@ -4921,10 +5104,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "lens",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -4982,10 +5169,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "lens"
       ],
@@ -5232,6 +5419,7 @@
       "dependency": "mcp",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "required": [
@@ -5405,6 +5593,7 @@
       "dependency": "mcp",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -5573,10 +5762,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "muzzle",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -5624,10 +5817,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "muzzle"
       ],
@@ -5838,10 +6031,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -5858,10 +6054,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -5912,10 +6108,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "gateway",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -5970,10 +6169,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "gateway"
       ],
@@ -6064,10 +6263,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "gateway",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -6087,8 +6289,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "gateway"
       ],
@@ -6142,10 +6344,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6181,10 +6386,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -6256,10 +6461,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6291,8 +6499,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -6358,10 +6566,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6394,8 +6605,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -6462,10 +6673,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6489,10 +6703,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -6552,10 +6766,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6581,8 +6798,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -6642,10 +6859,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "leash",
       "hermes_baseline": false,
       "version": "1.0.1",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6694,10 +6914,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "leash"
       ],
@@ -6782,10 +7002,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "leash",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -6805,8 +7028,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "leash"
       ],
@@ -6861,10 +7084,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6892,10 +7118,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -6958,10 +7184,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -6991,12 +7220,23 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-60e024e8-9a46-43ca-ad07-ce98fad5bc04",
+          "invocation_id": "56e7e3c4-36d6-4594-9611-a6ff84806999",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796138902966-84193ec8-00f3-4eab-8f6e-d1da2c298c11",
+          "sha256": "6c73ed0d9543b75fdeb636e30945bdb282fe5f32dd766d2d830d58b81f865c07",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7055,10 +7295,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "runledger",
       "hermes_baseline": false,
       "version": "1.1.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -7109,10 +7352,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "runledger"
       ],
@@ -7200,10 +7443,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -7277,10 +7523,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -7389,10 +7635,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -7420,8 +7669,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -7482,10 +7731,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -7513,12 +7765,23 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-ec9a7928-1295-4216-aeb2-85d3a6b0c2e3",
+          "invocation_id": "7d5a8805-3d01-4dbc-9d8b-1688700fa00e",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796138900481-6375a4b1-b9ad-40a7-8ff6-cecb379263d6",
+          "sha256": "5d253eca55e3aa587e2fb39de64bb3bd996f3cf0b07847f28d1862634891ec3e",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7575,10 +7838,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -7631,12 +7897,23 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-9d16768a-6e18-440f-8ec5-7d938d4aedd4",
+          "invocation_id": "100564ef-9c88-4b67-8e2e-e3ef33a1e53f",
+          "status": "succeeded",
+          "gateway_invocation_id": "1796138901624-4afd68fd-3065-4bd5-b2c8-17fb39b7096e",
+          "sha256": "94c4014b4ff33356370f1ee685f0bcda523bdeb667dd09f9a9f5e2eaa2887ce9",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7718,10 +7995,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -7766,10 +8046,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -7849,10 +8129,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -7899,8 +8182,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -7980,10 +8263,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -8025,8 +8311,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
@@ -8104,6 +8390,9 @@
       "dependency": "watchdog",
       "hermes_baseline": false,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -8130,8 +8419,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "watchdog"
       ],
@@ -8192,10 +8481,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "packwrite",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -8258,10 +8551,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "packwrite"
       ],
@@ -8519,10 +8812,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "packwrite",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -8556,8 +8853,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "packwrite"
       ],
@@ -8722,10 +9019,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "packwrite",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -8759,8 +9060,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "packwrite"
       ],
@@ -8930,6 +9231,7 @@
       "dependency": "patchbrief",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -9146,10 +9448,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -9193,10 +9499,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -9394,10 +9700,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "rag",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -9435,8 +9745,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "rag"
       ],
@@ -9611,10 +9921,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "redact",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -9678,10 +9992,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "redact"
       ],
@@ -9940,10 +10254,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "redact",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -9989,10 +10307,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "redact"
       ],
@@ -10197,10 +10515,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -10261,10 +10583,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "runledger"
       ],
@@ -10514,10 +10836,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -10546,8 +10872,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "runledger"
       ],
@@ -10695,10 +11021,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -10754,10 +11084,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "runledger"
       ],
@@ -10991,10 +11321,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -11021,14 +11354,25 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "a97d924d-d2b5-4ed1-877e-e708c0fa4e95",
+          "invocation_id": "a97d924d-d2b5-4ed1-877e-e708c0fa4e95",
+          "status": "completed",
+          "gateway_invocation_id": "1796138894902-b816a183-b868-46b6-b709-c1041fe2a695",
+          "sha256": "0a154addaae2c7a5fde1d6bf481262b14400a120acff17507cf0eb2cec1a4f83",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11083,10 +11427,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -11111,10 +11458,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
@@ -11175,10 +11522,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -11197,14 +11547,25 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Configured canonical provider executed through local MCP on macOS x64",
+      "test_evidence": [
+        "demos/provider-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "d00be270-175d-4316-8957-2b8a7e305a01",
+          "invocation_id": "d00be270-175d-4316-8957-2b8a7e305a01",
+          "status": "completed",
+          "gateway_invocation_id": "1796138892891-64da85aa-0021-4858-bd78-7f356a00cce3",
+          "sha256": "fb796b914028ca7a38c8325b5bc8b5bcb854a6a121ee0931307d8776a3cc1811",
+          "artifact": "demos/provider-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11254,10 +11615,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "scent",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -11302,10 +11667,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "scent"
       ],
@@ -11510,10 +11875,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "scout",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -11549,10 +11918,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "scout"
       ],
@@ -11734,6 +12103,7 @@
       "dependency": "shipcheck",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -11914,10 +12284,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "spec",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -11954,8 +12328,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "spec"
       ],
@@ -12129,10 +12503,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "tribunal",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -12165,8 +12543,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "tribunal"
       ],
@@ -12326,10 +12704,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "tribunal",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -12378,10 +12760,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "tribunal"
       ],
@@ -12597,10 +12979,14 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "versionseal",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -12634,8 +13020,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "versionseal"
       ],
@@ -12801,6 +13187,10 @@
       "dependency": "watchdog",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -12825,8 +13215,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "watchdog"
       ],
@@ -12966,6 +13356,10 @@
       "dependency": "watchdog",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes",
+        "kujo-opencode"
+      ],
       "input_schema": {
         "type": "object",
         "required": [
@@ -13024,10 +13418,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "watchdog"
       ],
@@ -13270,10 +13664,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "workcell",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -13300,8 +13697,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "workcell"
       ],
@@ -13362,10 +13759,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "workcell",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -13390,10 +13790,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "workcell"
       ],
@@ -13454,10 +13854,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "workcell",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -13484,8 +13887,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "workcell"
       ],
@@ -13546,10 +13949,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "workcell",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {},
@@ -13568,8 +13974,8 @@
       "permissions": [],
       "approval": "Grok Build host permission and local policy apply to executable calls",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "workcell"
       ],
@@ -13622,10 +14028,13 @@
         "custom"
       ],
       "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "status": "Supported with external configuration",
       "dependency": "kujo-workflows",
       "hermes_baseline": true,
       "version": "1.0.0",
+      "provider_candidates": [
+        "kujo-hermes"
+      ],
       "input_schema": {
         "type": "object",
         "properties": {
@@ -13650,10 +14059,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "independent canonical provider approval required",
       "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Host source contracts differ in binding and schema. No local dispatch binding admitted.",
+      "grok_build_mechanism": "operator-configured canonical provider",
+      "limitations": "Provider must expose an exact audited variant and preserve its independent approval and dependencies.",
       "dependencies": [
         "kujo-workflows"
       ],

@@ -163,6 +163,82 @@
       "receipt_id": "receipt-cf295089a25ab6b82abd0f9d",
       "sha256": "c4784e5a634fc7af216bf415d091805f3c2916b6c3018d78e34091afccb99224",
       "status": "succeeded"
+    },
+    {
+      "ability_id": "kujo.foreman.change.analyze",
+      "ability_version": "1.0.0",
+      "definition_digest": "dd3be05ba61a14c0066ce067c2c40bf03ed418b9b4b13b501fefde983ba5d950",
+      "duration_ms": 396,
+      "error_code": "",
+      "invocation_id": "1796138889371-c7c31257-2c37-4935-8fcf-b49a08748cda",
+      "metadata": {
+        "checkout_identity_digest": "115b34a155075178fa840beffe01627c95851da8e3972c107f2985c9de5e1c55",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f"
+        },
+        "input_digest": "526864f6f3332eb3a7024fd6b843ba6191a4c1f8c6686330c45c75e7db28cc2f",
+        "workspace_digest": "456b78cc1552b63a63e6584334ceae686291db6e6be5214f97aadbd7833e8985"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "analyzed": true,
+        "files_changed": 0
+      },
+      "receipt_id": "receipt-727549fdf650cd4787bef304",
+      "sha256": "9984bfede9a43f467d3397e3a711ad767772584810b0e5a318b49c7b0dad5e19",
+      "status": "succeeded"
+    },
+    {
+      "ability_id": "kujo.foreman.verification.plan",
+      "ability_version": "1.0.0",
+      "definition_digest": "3ad21cb93bfd2b83d0bc35c715768ced9710767e8d714cd6271d45e45480a3a3",
+      "duration_ms": 24,
+      "error_code": "",
+      "invocation_id": "1796138890805-861bd8ca-f852-4899-b006-670edc3298b8",
+      "metadata": {
+        "checkout_identity_digest": "115b34a155075178fa840beffe01627c95851da8e3972c107f2985c9de5e1c55",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f"
+        },
+        "input_digest": "c0477a47c1cfa9f479e13751a712157fce4303e6c2d0165fc1dfd19e5897d06b",
+        "workspace_digest": "456b78cc1552b63a63e6584334ceae686291db6e6be5214f97aadbd7833e8985"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "check_count": 3,
+        "planned": true
+      },
+      "receipt_id": "receipt-ec412a34ebf78e7880880b82",
+      "sha256": "a84cdd1a98dd6f2eda3c4e66b697c3f2a53c0df982fc2e98c8994a0126b521fa",
+      "status": "succeeded"
+    },
+    {
+      "ability_id": "kujo.foreman.release.judge",
+      "ability_version": "1.0.0",
+      "definition_digest": "c224f09d292301af2a919948599e51ed2b8f00f4cc19b2eb43062758a3f95d01",
+      "duration_ms": 25,
+      "error_code": "",
+      "invocation_id": "1796138891861-af90593f-3789-44ef-9354-9916ededf30c",
+      "metadata": {
+        "checkout_identity_digest": "115b34a155075178fa840beffe01627c95851da8e3972c107f2985c9de5e1c55",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f"
+        },
+        "input_digest": "f17b586f1bb35383e1bf25fb47e4801c457e85ef36d641ca2f0c5673120c4769",
+        "workspace_digest": "456b78cc1552b63a63e6584334ceae686291db6e6be5214f97aadbd7833e8985"
+      },
+      "policy": "allow",
+      "product_summary": {
+        "blocker_count": 2,
+        "disposition": "BLOCKED",
+        "evidence_complete": false
+      },
+      "receipt_id": "receipt-a06f6e329d4ffd92ef04eb0b",
+      "sha256": "55cca220cf8fc7aad14d758438d681f76b36aaa0dd431fc4688559b743bb23d3",
+      "status": "succeeded"
     }
   ]
 }

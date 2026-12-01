@@ -1,0 +1,5 @@
+from catalog import request
+from receipts import receipt_envelope
+
+req := request()
+print(to_json(receipt_envelope(req["config"], req["receipt"], {}, req["input"], req["provider"], req["invocation_id"])))

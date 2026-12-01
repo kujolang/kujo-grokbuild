@@ -84,6 +84,16 @@
       "tree_sha256": "51b3e7f752fbb03a626585e36035adee38539f0bba12c5cc7efdcd385559708a",
       "tree_files": 174,
       "tree_bytes": 747063
+    },
+    "kujo-foreman": {
+      "revision": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+      "url": "https://codeload.github.com/robertdevore/kujo-foreman/tar.gz/f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+      "sha256": "143e160a058ed8c27925ea2ab17cd6a71b84cfc91489dda80aebe7cd1720b69b",
+      "asset": "kujo-foreman.tar.gz",
+      "bytes": 5005089,
+      "tree_sha256": "e5c694f022b2008bf3be6862eaf6fc68e64067a40b022a9bca159726b03c6f1c",
+      "tree_files": 170,
+      "tree_bytes": 5839772
     }
   }
 }

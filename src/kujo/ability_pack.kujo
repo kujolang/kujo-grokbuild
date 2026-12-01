@@ -57,7 +57,7 @@ export func invoke_pack(req, binding, registry, policy) {
             "message": "Canonical Ability returned no receipt. Check local evidence before retrying.",
             "invocation_id": req["invocation_id"]}
     }
-    retained := receipt_envelope(config, result["receipt"], req["pack"]["revisions"], input)
+    retained := receipt_envelope(config, result["receipt"], req["pack"]["revisions"], input, {}, "")
     if retained["ok"] == false {return retained}
     return {"ok": result["ok"], "evidence": retained["evidence"]}
 }
