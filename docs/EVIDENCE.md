@@ -25,4 +25,4 @@ New receipts record the bound checkout identity digest alongside the workspace p
 
 When the canonical runtime returns a failure without a receipt, Kujo reports the failure code and invocation ID for audit lookup.
 
-MCP receipt lookup and listing are scoped to the currently bound checkout when an envelope carries a checkout identity digest. An explicit lookup for a previous checkout returns `receipt_checkout_mismatch`. The operator can still use the terminal receipt export for that invocation. Older envelopes with only a workspace path digest remain readable for compatibility.
+MCP receipt lookup and listing are scoped to the currently bound checkout when an envelope carries a checkout identity digest. An explicit lookup without a matching checkout identity returns `receipt_checkout_mismatch`. The operator can still use the terminal receipt export for that invocation. Older envelopes with only a workspace path digest are excluded from MCP listings and lookup. They remain available through verified terminal export.

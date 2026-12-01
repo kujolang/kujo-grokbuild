@@ -104,8 +104,8 @@ export func read_receipt(config, key, include_bytes) {
         return failure("receipt_integrity", "Receipt metadata or workspace digest verification failed.")
     }
     checkout := value(metadata, "checkout_identity_digest", "")
-    if include_bytes == false&&checkout != ""&&checkout != sha256(config["workspace_identity"]) {
-        return failure("receipt_checkout_mismatch", "This invocation belongs to a previous checkout. The operator can export its receipt locally.")
+    if include_bytes == false&&checkout != sha256(config["workspace_identity"]) {
+        return failure("receipt_checkout_mismatch", "This invocation has no evidence binding it to the current checkout. The operator can export its receipt locally.")
     }
     try {
         receipt := parse_json(raw)

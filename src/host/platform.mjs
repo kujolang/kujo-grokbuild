@@ -1,9 +1,11 @@
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
 import { lstat, mkdir, open, readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { verifySourceTree } from './source-integrity.mjs';
 import { modes, profiles } from './profiles.mjs';
 
@@ -19,8 +21,34 @@ export const sourceEntries = {
   changebucket: 'changebucket.kujo',
   shipcheck: 'shipcheck.kujo',
 };
+export const workspaceConfigLimit = 4096;
 export const safePath = '/usr/bin:/bin:/usr/sbin:/sbin';
+const run = promisify(execFile);
 export const sha = data => createHash('sha256').update(data).digest('hex');
+
+export async function readOwnedFile(path, limit, forbiddenMode, description) {
+  const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const before = await handle.stat({ bigint: true });
+    if (!before.isFile() || before.uid !== BigInt(process.getuid()) ||
+        (before.mode & BigInt(forbiddenMode)) || before.size > BigInt(limit)) {
+      throw new Error(description + ' is unsafe to read or exceeds its byte limit.');
+    }
+    const bytes = Buffer.alloc(Number(before.size));
+    let size = 0;
+    while (size < bytes.length) {
+      const { bytesRead } = await handle.read(bytes, size, bytes.length - size);
+      if (!bytesRead) break;
+      size += bytesRead;
+    }
+    if (size !== bytes.length || fileIdentity(before) !== fileIdentity(await handle.stat({ bigint: true }))) {
+      throw new Error(description + ' changed during the read.');
+    }
+    return bytes;
+  } finally {
+    await handle.close();
+  }
+}
 
 export async function verifiedFile(file, bytes, digest, accept = () => true) {
   const fd = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
@@ -72,38 +100,40 @@ export async function trustedGitDirectory(path) {
   return { root, identity: [stat.dev, stat.ino, metadata.dev, metadata.ino].join(':') };
 }
 
+export async function gitUsesCheckout(repository) {
+  try {
+    const { stdout } = await run('/usr/bin/git', ['-C', repository, 'rev-parse', '--show-toplevel'], {
+      env: { PATH: safePath, LANG: 'C', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' },
+      timeout: 5000,
+      maxBuffer: 16384,
+    });
+    return stdout === repository + '\n';
+  } catch {
+    return false;
+  }
+}
+
 export async function workspaceConfig({ root, identity }) {
   await privateDirectory(base);
   await privateDirectory(join(base, 'workspaces'));
   const paths = workspacePaths(root);
   await privateDirectory(paths.state);
-  const handle = await open(paths.config, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
-  try {
-    const stat = await handle.stat();
-    if (!stat.isFile() || stat.uid !== process.getuid?.() || stat.mode & 0o077 || stat.size > 4096) {
-      throw new Error('Invalid private workspace configuration.');
-    }
-    const bytes = Buffer.alloc(4097);
-    const { bytesRead } = await handle.read(bytes);
-    if (bytesRead > 4096) throw new Error('Oversized config');
-    const data = JSON.parse(bytes.subarray(0, bytesRead));
-    if (data.schema === 'kujo.cursor.workspace/v1' ||
-        data.schema === 'kujo.cursor.workspace/v2' && data.workspace_identity !== identity) {
-      const error = new Error('Confirm this checkout by rerunning setup.');
-      error.code = 'workspace_rebind_required';
-      throw error;
-    }
-    if (data.schema !== 'kujo.cursor.workspace/v2' || data.repository !== root ||
-        !profiles.includes(data.profile) || !modes.includes(data.mode) ||
-        typeof data.ship !== 'boolean' || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
-        !data.custom.every(id => localIds.includes(id))) {
-      throw new Error('Review the workspace configuration or rerun setup.');
-    }
-    for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
-    return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, observe: data.observe, custom: data.custom };
-  } finally {
-    await handle.close();
+  const bytes = await readOwnedFile(paths.config, workspaceConfigLimit, 0o077, 'Private workspace configuration');
+  const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  if (data.schema === 'kujo.cursor.workspace/v1' ||
+      data.schema === 'kujo.cursor.workspace/v2' && data.workspace_identity !== identity) {
+    const error = new Error('Confirm this checkout by rerunning setup.');
+    error.code = 'workspace_rebind_required';
+    throw error;
   }
+  if (data.schema !== 'kujo.cursor.workspace/v2' || data.repository !== root ||
+      !profiles.includes(data.profile) || !modes.includes(data.mode) ||
+      typeof data.ship !== 'boolean' || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
+      !data.custom.every(id => localIds.includes(id))) {
+    throw new Error('Review the workspace configuration or rerun setup.');
+  }
+  for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
+  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, observe: data.observe, custom: data.custom };
 }
 
 export async function workspaceUnchanged(snapshot) {

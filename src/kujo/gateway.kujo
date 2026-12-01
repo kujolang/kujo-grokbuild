@@ -4,9 +4,12 @@ from cursor_receipts import receipts
 func status(data, config, runtime) {
     ready := []
     profile := value(config, "profile", "essentials")
-    for row in data {
-        item := public_ability(row, profile, config, runtime)
-        if item["ready"] {ready = push(ready, row["id"])}
+    if configured(config)&&runtime["installed"] {
+        for row in data {
+            if row["execution"] != "repository_review" {continue}
+            item := public_ability(row, profile, config, runtime)
+            if item["ready"] {ready = push(ready, row["id"])}
+        }
     }
     return {
         "ok": true, "profile": profile, "mode": value(config, "mode", "passive"),

@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  artifactDirectory, base, lock, localIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
+  artifactDirectory, base, gitUsesCheckout, lock, localIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
   safePath, sourceEntries, sourceState, target, trustedGitDirectory, workspaceConfig, workspaceUnchanged,
 } from './platform.mjs';
 
@@ -54,7 +54,15 @@ export function worker(binary, entry, request, { moduleRoot, write = false, time
     child.on('close', status => {
       clearTimeout(deadline);
       if (status === 0 && !error) {
-        try { resolve(JSON.parse(Buffer.concat(chunks))); return; } catch { error = 'worker_invalid_result'; }
+        try {
+          const result = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)));
+          if (result && typeof result === 'object' && !Array.isArray(result) &&
+              (entry === 'observe.kujo' || typeof result.ok === 'boolean')) {
+            resolve(result);
+            return;
+          }
+        } catch { /* Non-JSON output is an unconfirmed result. */ }
+        error = 'worker_invalid_result';
       }
       resolve({ ...fail(error || 'worker_failed', 'Kujo did not return a confirmed result. Check receipts before retrying.'), invocation_id: request.invocation_id });
     });
@@ -122,9 +130,12 @@ export function createGateway() {
         if (!await workspaceUnchanged(config)) {
           return fail('workspace_changed', 'The workspace binding changed before execution. Check Status and confirm the intended workspace.');
         }
-        if (!await runtimeUnchanged(verified)) {
-          return fail('runtime_changed', 'The Kujo executable changed before execution. Check Doctor before retrying.');
+        if (!await gitUsesCheckout(config.repository)) {
+          return fail('repository_root_mismatch', 'Git does not resolve the operator-bound directory as its checkout root. Check repository configuration before retrying.');
         }
+      }
+      if (!await runtimeUnchanged(verified)) {
+        return fail('runtime_changed', 'The Kujo executable changed before execution. Check Doctor before retrying.');
       }
       if (staleRoots()) return rootsChanged();
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
@@ -138,6 +149,10 @@ export function createGateway() {
     }
     if (tool === 'kujo_receipts' && config.repository && !await workspaceUnchanged(config)) {
       return fail('workspace_changed', 'The workspace binding changed before receipt lookup. Check Status before retrying.');
+    }
+    if (staleRoots()) return rootsChanged();
+    if (!await runtimeUnchanged(verified)) {
+      return fail('runtime_changed', 'The Kujo executable changed before dispatch. Check Doctor before retrying.');
     }
     if (staleRoots()) return rootsChanged();
     if (cancelled()) return fail('request_cancelled', 'The request ended before dispatch.');

@@ -84,6 +84,23 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       await changing.close();
     }
   });
+  await t.test('only a well-formed response can settle MCP roots negotiation', async () => {
+    let requests = 0;
+    const client = await mcpClient(plugin, env, (id, send) => {
+      if (++requests === 1) {
+        send({ id, method: 42, result: { roots: [] } });
+        send({ id, result: { roots: [] }, error: { code: -32603, message: 'Mixed response' } });
+        send({ id, result: { roots: [root] } });
+      } else {
+        send({ id, error: { code: -32603, message: 'Roots unavailable' } });
+      }
+    });
+    try {
+      assert.equal((await client.call('kujo_status')).workspace_state, 'operator_bound');
+      assert.equal((await client.call('kujo_status')).workspace_state, 'host_roots_unavailable');
+      assert.equal(requests, 2);
+    } finally { await client.close(); }
+  });
   await t.test('all factories and canonical workflow catalog are discoverable', async () => {
     assert.equal((await mcp.call('kujo_discover', { kind: 'factory' })).total, 5);
     const workflows = await mcp.call('kujo_discover', { kind: 'workflow' });
@@ -148,6 +165,14 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     await assert.rejects(cli('receipt', '--workspace', workspace, '--invocation-id', id), /digest verification failed/);
     await writeFile(receiptFile, '{');
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).code, 'receipt_format');
+    const legacy = JSON.parse(raw);
+    delete legacy.metadata.checkout_identity_digest;
+    legacy.envelope_sha256 = sha(legacy.sha256 + ':' + JSON.stringify(legacy.metadata));
+    await writeFile(receiptFile, JSON.stringify(legacy));
+    assert.equal((await mcp.call('kujo_receipts', { invocation_id: id })).code, 'receipt_checkout_mismatch');
+    const legacyPage = await mcp.call('kujo_receipts', { limit: 25 });
+    assert.equal(legacyPage.items.some(item => item.evidence?.invocation_id === id), false);
+    assert.equal((await cli('receipt', '--workspace', workspace, '--invocation-id', id)).stdout, parsed.receipt_bytes);
     await writeFile(receiptFile, raw);
     assert.equal((await mcp.call('kujo_receipts', { invocation_id: '../config' })).code, 'invalid_receipt_id');
     await writeFile(join(state, 'receipts', '0-not-a-receipt.json'), '{}');
@@ -177,6 +202,17 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(await readFile(audit, 'utf8'), 'Existing preflight record.');
     await assert.rejects(readFile(join(state, 'receipts', invocation_id + '.json')), { code: 'ENOENT' });
   });
+  await t.test('invalid worker output retains the invocation ID for recovery', async () => {
+    const binary = join(dir, 'worker-output-fixture');
+    const invocation_id = `${Date.now()}-${randomUUID()}`;
+    for (const output of ['null', '[]', '{}', '{"ok":"true"}']) {
+      await writeFile(binary, `#!/bin/sh\nprintf '%s' '${output}'\n`, { mode: 0o700 });
+      const result = await worker(binary, 'review.kujo', { invocation_id });
+      assert.equal(result.ok, false);
+      assert.equal(result.code, 'worker_invalid_result');
+      assert.equal(result.invocation_id, invocation_id);
+    }
+  });
   await t.test('scope, effect and approval injection attempts fail closed', async () => {
     assert.equal((await mcp.call('kujo_execute', { id: patchbrief, input: {}, approved: true })).code, -32602);
     const injected = await execute(mcp, patchbrief, { path: '/etc', approval: true });
@@ -191,6 +227,20 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const noRoots = await mcpClient(plugin, env, [], false);
     try { assert.equal((await execute(noRoots, patchbrief)).code, 'workspace_unbound'); }
     finally { await noRoots.close(); }
+  });
+  await t.test('setup and dispatch require Git to resolve the bound checkout root', async () => {
+    const invalid = join(dir, 'not-a-repository');
+    await mkdir(join(invalid, '.git'), { recursive: true });
+    await assert.rejects(cli('setup', '--workspace', invalid), /Git must resolve/);
+    const other = join(dir, 'unbound-working-tree');
+    await mkdir(other);
+    await git(workspace, 'config', 'core.worktree', other);
+    try {
+      assert.equal((await execute(mcp, patchbrief)).code, 'repository_root_mismatch');
+    } finally {
+      await git(workspace, 'config', '--unset', 'core.worktree');
+    }
+    assert.equal((await execute(mcp, patchbrief)).ok, true);
   });
   await t.test('canonical git filter guards preserve failure evidence', async () => {
     const canary = join(workspace, 'executed.marker');
@@ -359,6 +409,37 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     assert.equal(JSON.parse((await command('unregister-cli')).stdout).changed, true);
     assert.deepEqual(JSON.parse(await readFile(server)), unrelated);
     assert.match(await readFile(join(cursor, 'plugins', 'local', 'kujo-specialists', 'agents', 'code-reviewer.md'), 'utf8'), /readonly: true/);
+  });
+  await t.test('CLI registration preserves invalid or oversized configurations and compacts when safe', async () => {
+    const isolated = { ...env, HOME: pid };
+    const command = name => run(process.execPath, ['src/bootstrap/setup.mjs', name], { cwd: plugin, env: isolated });
+    const file = join(pid, '.cursor', 'mcp.json');
+    const original = await readFile(file);
+    try {
+      const malformed = Buffer.concat([Buffer.from('{"unrelated":"'), Buffer.from([0xff]), Buffer.from('"}')]);
+      await writeFile(file, malformed);
+      await assert.rejects(command('register-cli'), /valid UTF-8 JSON/);
+      assert.deepEqual(await readFile(file), malformed);
+
+      const limit = 1048576;
+      const tooLargeAfterMerge = JSON.stringify({ keep: 'x'.repeat(limit - 16) });
+      await writeFile(file, tooLargeAfterMerge);
+      await assert.rejects(command('register-cli'), /exceeds 1 MiB/);
+      assert.equal(await readFile(file, 'utf8'), tooLargeAfterMerge);
+
+      const config = { keep: '', values: Array(3000).fill('') };
+      config.keep = 'x'.repeat(limit - 2048 - Buffer.byteLength(JSON.stringify(config)));
+      assert.ok(Buffer.byteLength(JSON.stringify(config, null, 2)) > limit);
+      await writeFile(file, JSON.stringify(config));
+      await command('register-cli');
+      const updated = await readFile(file);
+      assert.ok(updated.length <= limit);
+      assert.ok(JSON.parse(updated).mcpServers['kujo-local']);
+      await command('unregister-cli');
+      assert.deepEqual(JSON.parse(await readFile(file)), { ...config, mcpServers: {} });
+    } finally {
+      await writeFile(file, original);
+    }
   });
   await t.test('optional lifecycle observer records bounded metadata, with passive mode silent', async () => {
     const workspaces = join(env.KUJO_CURSOR_STATE, 'workspaces');

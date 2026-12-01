@@ -2,14 +2,14 @@ import { verifySourceTree } from '../host/source-integrity.mjs';
 import { configureCli, configureWorkspaceMcp } from './cli-config.mjs';
 import { constants } from 'node:fs';
 import { execFile } from 'node:child_process';
-import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, mkdtemp, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
-  artifactDirectory, base, localIds, lock, modes, plugin, privateDirectory,
-  profiles, readRuntime, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspacePaths,
+  artifactDirectory, base, gitUsesCheckout, localIds, lock, modes, plugin, privateDirectory,
+  profiles, readOwnedFile, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspaceConfigLimit, workspacePaths,
 } from '../host/platform.mjs';
 
 const run = promisify(execFile);
@@ -100,7 +100,9 @@ async function configure({ root, identity }, values, custom) {
     const config = { schema: 'kujo.cursor.workspace/v2', repository: root, workspace_identity: identity,
       profile: values.profile, mode: values.mode, ship: values.ship, observe: values.observe, custom };
     const file = join(staged, 'config.json');
-    await writeFile(file, JSON.stringify(config, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
+    const encoded = JSON.stringify(config, null, 2) + '\n';
+    if (Buffer.byteLength(encoded) > workspaceConfigLimit) throw new Error('Workspace configuration exceeds 4 KiB.');
+    await writeFile(file, encoded, { mode: 0o600, flag: 'wx' });
     await rename(file, paths.config);
   } finally {
     await rm(staged, { recursive: true, force: true });
@@ -172,9 +174,8 @@ async function installedManifest(path, name) {
   await ownerDirectory(path);
   const manifestPath = join(path, '.cursor-plugin', 'plugin.json');
   await ownerDirectory(dirname(manifestPath));
-  const stat = await lstat(manifestPath);
-  if (!stat.isFile() || stat.size > 32768) throw new Error('Cannot identify the existing local plugin.');
-  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  const bytes = await readOwnedFile(manifestPath, 32768, 0o022, 'Local plugin manifest');
+  const manifest = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   if (manifest.name !== name) throw new Error('Cannot update an independently managed plugin.');
 }
 
@@ -289,10 +290,11 @@ async function main() {
     if (!values.workspace || !values['invocation-id']) throw new Error('Specify --workspace and --invocation-id.');
     const { root, state, hasState } = await historicalWorkspace(values.workspace);
     if (!hasState) throw new Error('No retained state exists for that workspace path.');
-    const binary = await readRuntime();
-    if (!binary) throw new Error('The pinned Kujo runtime is required to verify a receipt.');
+    const runtime = await verifyRuntime();
+    if (!runtime) throw new Error('The pinned Kujo runtime is required to verify a receipt.');
     const { worker } = await import('../host/gateway.mjs');
-    const result = await worker(binary, 'export_receipt.kujo', { state, repository: root, id: values['invocation-id'] }, { maxOutput: 2097152 });
+    if (!await runtimeUnchanged(runtime)) throw new Error('The Kujo executable changed before receipt export. Rerun Doctor.');
+    const result = await worker(runtime.path, 'export_receipt.kujo', { state, repository: root, id: values['invocation-id'] }, { maxOutput: 2097152 });
     if (!result.ok) throw new Error(result.message);
     process.stdout.write(result.receipt_bytes);
     return;
@@ -320,6 +322,9 @@ async function main() {
   if (command === 'setup') {
     if (!values.workspace) throw new Error('Setup requires an operator-selected --workspace.');
     repository = await trustedGitDirectory(resolve(values.workspace));
+    if (!await gitUsesCheckout(repository.root)) {
+      throw new Error('Git must resolve the selected directory as the checkout root.');
+    }
   }
   const { reuse, steps } = await plan(values.ship);
   const summary = { target, runtime: lock.runtime_version, pinned_runtime_reused: Boolean(reuse),
@@ -327,7 +332,6 @@ async function main() {
     artifacts: steps.map(({ pin }) => ({ asset: pin.asset, sha256: pin.sha256 })), os_git: '/usr/bin/git',
     kennel: 'Independent and optional for local review' };
   if (command === 'plan') return summary;
-  await run('/usr/bin/git', ['--version'], { env: upstream, timeout: 5000 });
   await privateDirectory(base, true);
   for (const { pin, entry, runtime } of steps) await installArtifact(pin, entry, runtime);
   if ((!reuse || !await runtimeUnchanged(reuse)) && !await verifyRuntime()) {

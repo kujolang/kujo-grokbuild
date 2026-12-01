@@ -129,9 +129,12 @@ function accept(frame) {
   catch { return error(null, -32700, 'Malformed JSON'); }
   if (!object(msg) || msg.jsonrpc !== '2.0') return error(null, -32600, 'Invalid JSON-RPC envelope');
   if (typeof msg.method !== 'string') {
-    if (pendingRoots && msg.id === pendingRoots.id) {
-      const roots = Object.hasOwn(msg, 'error') ? null : msg.result?.roots;
-      pendingRoots.resolve(Array.isArray(roots) ? roots : null);
+    if (pendingRoots && msg.id === pendingRoots.id && !Object.hasOwn(msg, 'method')) {
+      const hasResult = Object.hasOwn(msg, 'result');
+      const hasError = Object.hasOwn(msg, 'error');
+      if (hasResult && !hasError && Array.isArray(msg.result?.roots)) pendingRoots.resolve(msg.result.roots);
+      if (hasError && !hasResult && object(msg.error) &&
+          Number.isSafeInteger(msg.error.code) && typeof msg.error.message === 'string') pendingRoots.resolve(null);
     }
     return;
   }

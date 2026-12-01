@@ -1,30 +1,14 @@
-import { constants } from 'node:fs';
-import { link, lstat, mkdir, mkdtemp, open, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { link, lstat, mkdir, mkdtemp, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, isAbsolute, join } from 'node:path';
+import { readOwnedFile } from '../host/platform.mjs';
 
 const maxConfig = 1048576;
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 async function snapshot(path) {
-  let handle;
-  try { handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK); }
+  try { return await readOwnedFile(path, maxConfig, 0o022, 'Cursor MCP configuration'); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; }
-  try {
-    const stat = await handle.stat();
-    if (!stat.isFile() || stat.uid !== process.getuid?.() || (stat.mode & 0o022) || stat.size > maxConfig) {
-      throw new Error('The Cursor MCP configuration is unsafe to edit.');
-    }
-    const buffer = Buffer.alloc(maxConfig + 1);
-    let size = 0;
-    while (size < buffer.length) {
-      const { bytesRead } = await handle.read(buffer, size, buffer.length - size);
-      if (!bytesRead) break;
-      size += bytesRead;
-    }
-    if (size > maxConfig) throw new Error('The Cursor user MCP configuration is too large.');
-    return buffer.subarray(0, size);
-  } finally { await handle.close(); }
 }
 
 function ownsRegistration(entry, expected) {
@@ -63,7 +47,12 @@ async function configureMcp(plugin, parent, name, args, remove) {
   let stage;
   try {
     const initial = await snapshot(file);
-    const config = initial ? JSON.parse(initial) : { mcpServers: {} };
+    let config;
+    try {
+      config = initial ? JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(initial)) : { mcpServers: {} };
+    } catch {
+      throw new Error('Expected valid UTF-8 JSON in the Cursor MCP configuration.');
+    }
     if (!object(config) || config.mcpServers !== undefined && !object(config.mcpServers)) {
       throw new Error('Expected an object in the Cursor user MCP configuration.');
     }
@@ -78,9 +67,12 @@ async function configureMcp(plugin, parent, name, args, remove) {
     if (remove ? !exists : exists && existing.command === entry.command) return { path: file, changed: false };
     if (remove) delete config.mcpServers[name];
     else config.mcpServers[name] = entry;
+    let encoded = JSON.stringify(config, null, 2) + '\n';
+    if (Buffer.byteLength(encoded) > maxConfig) encoded = JSON.stringify(config) + '\n';
+    if (Buffer.byteLength(encoded) > maxConfig) throw new Error('Updated Cursor MCP configuration exceeds 1 MiB.');
     stage = await mkdtemp(join(dir, '.kujo-cursor-mcp-'));
     const temporary = join(stage, 'mcp.json');
-    await writeFile(temporary, JSON.stringify(config, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
+    await writeFile(temporary, encoded, { mode: 0o600, flag: 'wx' });
     const current = await snapshot(file);
     if ((current === null) !== (initial === null) || current && !current.equals(initial)) {
       throw new Error('Cursor MCP settings changed during setup. Rerun the command.');

@@ -33,23 +33,24 @@ export async function verifySourceTree(root, pin) {
   const records = [];
   let entries = 0;
   let bytes = 0;
-  async function scan(folder, prefix) {
-    if (!(await lstat(folder)).isDirectory()) throw new Error('Unpinned source directory type');
-    const directory = await opendir(folder, { encoding: 'utf8' });
-    for await (const entry of directory) {
-      if (++entries > pin.tree_files * 4 || entry.name.includes('\ufffd')) throw new Error('Unpinned source entries');
-      const path = join(folder, entry.name);
-      const relative = prefix + entry.name;
-      if (entry.isDirectory()) {
-        await scan(path, relative + '/');
-      } else {
-        if (!entry.isFile() || files.length >= pin.tree_files) throw new Error('Unpinned source entry');
-        files.push({ name: Buffer.from(relative), path });
+  const folders = [{ path: root, prefix: '' }];
+  try {
+    while (folders.length) {
+      const { path: folder, prefix } = folders.pop();
+      if (!(await lstat(folder)).isDirectory()) return false;
+      const directory = await opendir(folder, { encoding: 'utf8' });
+      for await (const entry of directory) {
+        if (++entries > pin.tree_files * 4 || entry.name.includes('\ufffd')) return false;
+        const path = join(folder, entry.name);
+        const relative = prefix + entry.name;
+        if (entry.isDirectory()) {
+          folders.push({ path, prefix: relative + '/' });
+        } else {
+          if (!entry.isFile() || files.length >= pin.tree_files) return false;
+          files.push({ name: Buffer.from(relative), path });
+        }
       }
     }
-  }
-  try {
-    await scan(root, '');
     if (files.length !== pin.tree_files) return false;
     // Limit file descriptors and read buffers even when several trees are checked in parallel.
     for (let start = 0; start < files.length; start += 4) {
