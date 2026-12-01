@@ -16,6 +16,14 @@ Use `kujo_status` for installation readiness and the [parity manifest](../manife
 ./bin/kujo-grokbuild receipt --workspace /absolute/path/to/repo --invocation-id ID
 ```
 
-The current standalone pack admits read operations. Some canonical Abilities still require a local implementation, independently managed approvals, or isolated execution. Those IDs remain discoverable with a blocked status.
+Effectful routes return an approval request. Review it in the local terminal using the command in [Approvals](APPROVALS.md). Local source execution for the preview/execute contract admits the bounded run mode. Managed knowledge uses the canonical offline RAG engine. Starter generation uses pinned canonical components or the Kujo generator.
 
-The clean-host MCP probe verified 34 of 82 audited Abilities end to end. This includes 26 new standalone invocations and eight previously verified built-in reads. The remaining 48 are outside the executable set. The probe records product verdicts separately from invocation success. [Standalone probe evidence](../demos/standalone-evidence.json)
+The Full profile resolves 79 standalone routes from 82 audited IDs, including 50 of the 51 Hermes reference IDs. Two external Ability-gateway contracts remain catalog-only because they address a separately managed service. The Loop Engineering run contract remains catalog-only pending a qualified isolated executor for its shell commands.
+
+Local receipt evidence covers 53 of the 82 audited IDs, including 32 of the 51 baseline IDs. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [baseline probe](../demos/standalone-evidence.json) and [effect probe](../demos/standalone-effect-evidence.json) recorded local MCP traffic with no other harness installed or called. The effect probe used a fixture operator. Its results do not establish interactive Desktop approval, a live Leash or Watchdog service, or a passing Workcell run. Scout failed to load on the pinned runtime. RunLedger start requires a shell capability that this plugin leaves disabled.
+
+Reproduce the effect probe in a disposable checkout with the pinned Kujo runtime and product packages.
+
+```sh
+node scripts/probe-standalone-effects.mjs /absolute/path/to/new-proof.json
+```

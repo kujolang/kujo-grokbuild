@@ -1,0 +1,101 @@
+from catalog import failure, load_json, value
+
+func git(req, argv, cwd) {
+    return spawn_process(concat([req["pack"]["git"]], argv), {
+        "cwd": cwd, "inherit_env": false, "timeout_ms": 18000, "max_output_bytes": 32768,
+        "env": {"PATH": req["pack"]["path"], "LANG": "C", "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_COUNT": "3",
+            "GIT_CONFIG_KEY_0": "core.hooksPath", "GIT_CONFIG_VALUE_0": "/dev/null",
+            "GIT_CONFIG_KEY_1": "core.fsmonitor", "GIT_CONFIG_VALUE_1": "false",
+            "GIT_CONFIG_KEY_2": "core.attributesFile", "GIT_CONFIG_VALUE_2": "/dev/null"}
+    })
+}
+
+func repopath(req, input) {
+    root := req["config"]["repository"]
+    if input["repository"] == "."||input["repository"] == root {return root}
+    return ""
+}
+
+export func foreman_plan(req, input, method) {
+    root := repopath(req, input)
+    if root == "" {return failure("foreman_workspace_mismatch", "Choose the operator-bound checkout.")}
+    if method == "foreman_verify" {
+        check := input["check_id"]
+        if contains(["verify-kujo-check", "verify-kujo-tests"], check) == 0 {
+            return failure("foreman_workcell_check", "The packaged Workcell definition covers only canonical Kujo check and test.")
+        }
+        revision := git(req, ["rev-parse", "--verify", "HEAD"], root)
+        if revision.success == false {return failure("foreman_workcell_checkout", "Workcell needs a committed checkout.")}
+        return {"ok": true, "execution": "workcell", "check_id": check, "commit": trim(revision.stdout)}
+    }
+    if has_key(input, "approval") {return failure("foreman_model_approval", "Use the operator terminal; an input field cannot approve a repair.")}
+    proposal := input["proposal"]
+    path := value(proposal, "path", "")
+    if regex_match(path, "^[A-Za-z0-9_][A-Za-z0-9_./-]*[.](md|txt)$") == false {
+        return failure("foreman_repair_path", "Choose a contained Markdown or text repair target.")
+    }
+    if contains(path, "..") {return failure("foreman_repair_path", "Choose a contained repair target.")}
+    try {
+        current := read_file_beneath(root, path, 1048576)
+        expected := value(proposal, "expected_digest", "")
+        before := value(proposal, "find", "")
+        after := value(proposal, "replace", "")
+        if sha256(current) != expected||before == ""||len(split(current, before)) != 2||
+        contains(before, "\n")||contains(after, "\n")||byte_length(before) > 1024||byte_length(after) > 1024 {
+            return failure("foreman_repair_scope", "Verify one exact, digest-bound text replacement.")
+        }
+        head := git(req, ["rev-parse", "--verify", "HEAD"], root)
+        if head.success == false {return failure("foreman_repair_head", "An isolated repair requires a committed checkout.")}
+        return {"ok": true, "execution": "private-git-checkout", "commit": trim(head.stdout), "path": path, "digest": expected}
+    } except error {return failure("foreman_repair_path", "Could not fingerprint the contained repair input.")}
+}
+
+export func foreman_run(req, binding, input, invoke_child) {
+    config := req["config"]
+    root := config["repository"]
+    method := binding["method"]
+    plan := foreman_plan(req, input, method)
+    if plan["ok"] == false {return plan}
+    if to_json(plan) != to_json(req["plan"]) {return failure("foreman_plan_changed", "The reviewed Foreman inputs changed.")}
+    id := req["invocation_id"]
+    if method == "foreman_verify" {
+        definition := load_json(req["pack"]["kujo-foreman"], "workcell/golden.json", 65536)
+        definition["verification"]["commands"] = []
+        if plan["check_id"] == "verify-kujo-check" {definition["command"] = ["kujo", "check", "main.kujo"]}
+        else {definition["command"] = ["kujo", "test", "-v"]}
+        relative := "home/foreman-workcell-" + id + ".json"
+        state := config["state"]
+        if write_file_atomic_beneath(state, relative, to_json(definition), false) != true {
+            return failure("foreman_workcell_definition", "Could not retain the approved Workcell definition.")
+        }
+        tried := invoke_child(req, binding, root, ["run", "--file", state + "/" + relative, "--repo", root,
+        "--no-pull", "--output", state + "/home/workcell-" + id, "--summary"])
+        outcome := value(tried, "data", {})
+        if type(outcome) != "dict"||len(outcome) == 0 {
+            return failure("foreman_workcell_unavailable", "The canonical Workcell engine returned no receipt.")
+        }
+        status := value(outcome, "status", "blocked")
+        if contains(["passed", "failed", "blocked"], status) == 0 {status = "blocked"}
+        return {"ok": true, "result": {"status": status, "receipt": outcome, "executor": "workcell"}}
+    }
+    private := config["state"] + "/home/foreman-repair-" + id
+    cloned := git(req, ["clone", "--quiet", "--local", "--no-hardlinks", "--no-checkout", "--", root, private], root)
+    if cloned.success == false {return failure("foreman_repair_isolation", "The private Git checkout could not be established.")}
+    checked := git(req, ["checkout", "--quiet", "--detach", plan["commit"]], private)
+    if checked.success == false {return failure("foreman_repair_checkout", "Could not check out the approved commit in isolation.")}
+    content := read_file_beneath(private, plan["path"], 1048576)
+    if sha256(content) != plan["digest"] {return failure("foreman_repair_uncommitted", "The approved bytes differ from the committed copy.")}
+    state := config["state"]
+    relative := "home/foreman-proposal-" + id + ".json"
+    if write_file_atomic_beneath(state, relative, to_json(input["proposal"]), false) != true {
+        return failure("foreman_repair_evidence", "The approved proposal could not be retained.")
+    }
+    applied := invoke_child(req, binding, private, ["repair-apply", "--repo", private, "--proposal", state + "/" + relative])
+    data := value(applied, "data", {})
+    if type(data) != "dict"||value(data, "ok", false) == false {
+        return failure("foreman_repair_rejected", "Canonical Foreman rejected the repair; inspect the retained private checkout.")
+    }
+    data["isolated_checkout"] = private
+    return {"ok": true, "result": data}
+}

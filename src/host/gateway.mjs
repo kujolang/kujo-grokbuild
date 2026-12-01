@@ -1,10 +1,10 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { delimiter, join } from 'node:path';
+import { delimiter, isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   artifactDirectory, base, foremanIds, gitUsesCheckout, lock, localIds, mcpCoreIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
-  safePath, sourceEntries, standaloneBindings, standaloneSources, sourceState, target, trustedGitDirectory, workspaceConfig, workspaceUnchanged,
+  readOwnedFile, safePath, sha, sourceEntries, standaloneBindings, standaloneSources, sourceState, target, trustedGitDirectory, workspaceConfig, workspaceUnchanged,
 } from './platform.mjs';
 
 const fail = (code, message) => ({ ok: false, code, message });
@@ -25,11 +25,12 @@ async function workspace(roots) {
   }
 }
 
-export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, isolatedGit = false, timeout = 40000, maxOutput = 524288 } = {}) {
+export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, networkAccess = false, isolatedGit = false, timeout = 40000, maxOutput = 524288 } = {}) {
   const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
     '--untrusted', '--allow-fs-read'];
   if (write) argv.push('--allow-fs-write', '--allow-clock');
   if (processAccess) argv.push('--allow-process-exec', '--allow-env-read');
+  if (networkAccess) argv.push('--allow-net-client');
   return new Promise(resolve => {
     const child = spawn(binary, argv, {
       cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}),
@@ -77,7 +78,7 @@ export function createGateway() {
   const session_id = randomUUID();
   let runtime;
   const rootsChanged = () => fail('workspace_roots_changed', 'Grok Build changed the workspace roots. Confirm the active checkout before retrying.');
-  return async (tool, input, roots, cancelled, staleRoots = () => false) => {
+  return async (tool, input, roots, cancelled, staleRoots = () => false, operator) => {
     if (staleRoots()) return rootsChanged();
     let pending = (runtime ||= verifyRuntime());
     let verified;
@@ -108,22 +109,22 @@ export function createGateway() {
     const standalone = Object.hasOwn(standaloneBindings, input.id) ? standaloneBindings[input.id] : null;
     const reviewRequired = ['ability', 'patchbrief', 'changebucket', ...(input.id === 'kujo.shipcheck.repository.scan' ? ['shipcheck'] : [])];
     const required = mcpCore ? ['ability', 'mcp'] : foreman ? ['ability', 'kujo-foreman']
-      : standalone ? ['ability', ...(standalone.product ? [standalone.product] : [])] : reviewRequired;
+      : standalone ? ['ability', ...(standalone.product ? [standalone.product] : []), ...(standalone.components || [])] : reviewRequired;
     const operatorStatus = tool === 'kujo_doctor' || tool === 'kujo_status';
     const checkInvocation = localRequest && (tool === 'kujo_execute' || tool === 'kujo_inspect');
     const source_states = Object.fromEntries(await Promise.all(Object.entries(sourceEntries).map(async ([name, path]) =>
       [name, await sourceState(name, path, (operatorStatus || checkInvocation && required.includes(name)) &&
-        (name !== 'shipcheck' || config.ship === true) && (name !== 'mcp' || config.mcp_core === true) && (name !== 'kujo-foreman' || config.foreman === true) && (!Object.hasOwn(standaloneSources, name) || config.tools === true))])));
+        (name !== 'shipcheck' || config.ship === true) && (name !== 'mcp' || config.mcp_core === true || config.tools === true) && (name !== 'kujo-foreman' || config.foreman === true || config.tools === true) && (!Object.hasOwn(standaloneSources, name) || config.tools === true))])));
     const dependency_probes = Object.fromEntries(Object.entries(source_states).map(([name, state]) => [name, state === 'present']));
     const installed = dependency_probes.ability && dependency_probes.patchbrief && dependency_probes.changebucket;
     const ship_ready = config.ship === true && dependency_probes.shipcheck;
     const mcp_core_ready = config.mcp_core === true && dependency_probes.ability && dependency_probes.mcp;
     const foreman_ready = config.foreman === true && dependency_probes.ability && dependency_probes['kujo-foreman'];
     const standalone_ready = config.tools === true && dependency_probes.ability
-      ? Object.entries(standaloneBindings).filter(([, item]) => !item.product || dependency_probes[item.product]).map(([id]) => id)
+      ? Object.entries(standaloneBindings).filter(([, item]) => (!item.product || dependency_probes[item.product]) && (item.components || []).every(name => dependency_probes[name])).map(([id]) => id)
       : [];
     const invocation_id = `${Date.now()}-${randomUUID()}`;
-    const request = { tool, input, plugin, config, session_id, invocation_id,
+    const request = { tool, input, plugin, config, session_id, invocation_id, ...(operator ? { operator } : {}),
       runtime: { installed, ship_ready, mcp_core_ready, foreman_ready, standalone_ready, dependency_probes, source_states, workspace_state: context.workspace_state } };
 
     if (staleRoots()) return rootsChanged();
@@ -156,10 +157,27 @@ export function createGateway() {
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
       const abilityRoot = artifactDirectory(lock.sources.ability);
       if (standalone) {
-        if (!standalone.product) pack.revisions.kujo = lock.runtime_version;
+        if (standalone.method.startsWith('leash_')) {
+          const origin = process.env.KUJO_GROKBUILD_LEASH_ORIGIN;
+          const file = process.env.KUJO_GROKBUILD_LEASH_TOKEN_FILE;
+          if (/^http:\/\/127[.]0[.]0[.]1:[1-9][0-9]{0,4}$/.test(origin || '') && file && isAbsolute(file)) {
+            const outside = relative(config.repository, file);
+            if (outside.startsWith('..' + sep) || isAbsolute(outside)) {
+              try {
+                const token = (await readOwnedFile(file, 8192, 0o077, 'Private Leash token')).toString('utf8').trim();
+                if (/^[A-Za-z0-9_.-]{16,4096}$/.test(token)) pack.leash = { origin, token, authority: sha(token) };
+              } catch { /* Configuration remains unavailable. */ }
+            }
+          }
+        }
+        if (standalone.approval && tool === 'kujo_execute') {
+          for (const folder of ['approvals', 'consumed']) await privateDirectory(join(config.state, folder), true);
+        }
+        pack.revisions.kujo = lock.runtime_version;
         pack.runtime_sha256 = lock.runtimes[target].binary_sha256;
         return worker(binary, 'local_tools.kujo', request, { moduleRoot: abilityRoot, write: true,
-          processAccess: !['catalog', 'receipts', 'preview_execution'].includes(standalone.method) });
+          networkAccess: standalone.method.startsWith('watchdog_') || standalone.method === 'leash_deliver',
+          processAccess: !standalone.method.startsWith('watchdog_') && !standalone.method.startsWith('leash_') && !['catalog', 'receipts', 'preview_execution'].includes(standalone.method) });
       }
       if (foreman) {
         return worker(binary, 'foreman.kujo', request, { moduleRoot: [abilityRoot, pack['kujo-foreman']].join(delimiter),

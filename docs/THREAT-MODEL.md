@@ -10,3 +10,10 @@ Untrusted inputs include model arguments, protocol messages, workspace files, Gi
 - A cancellation suppresses the MCP reply. A previously admitted read-only worker can finish, retain evidence or time out. Check receipts before repeating the call. No exactly-once or process-tree cancellation guarantee is implied.
 
 The binding records the device and inode of the checkout and Git directory. This detects a directory replaced between calls. There is still a race between the last host filesystem check and a product process opening a path. The integration continues to require a trusted local operator and checkout.
+
+
+## Standalone effectful routes
+
+The local operator reviews the declared canonical effects and prepared plan. The terminal handshake is outside the MCP interface. Checkout and dependency identities, approved file digests and time limits are rechecked on admission. The approval file is single-use and the original audit and receipt survive rejected retries.
+
+Product workers receive only the capability flags needed by their pinned entry points. Those flags are runtime permissions. The positive Workcell isolation gate requires a separately verified container execution. The worker model does not protect against another process already running as the local account or every possible concurrent filesystem change. Use disposable or controlled checkouts for qualification of new effectful routes.

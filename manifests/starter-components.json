@@ -1,0 +1,44 @@
+{
+  "crud-api": {
+    "files": [
+      "LICENSE",
+      "main.kujo",
+      "README.md",
+      "docs/api-examples.md",
+      "docs/openapi.yaml",
+      "src/auth.kujo",
+      "src/config.kujo",
+      "src/db.kujo",
+      "src/handlers.kujo",
+      "src/logging.kujo",
+      "src/rate_limit.kujo",
+      "src/request_context.kujo",
+      "src/response.kujo",
+      "src/server/runtime.kujo",
+      "src/validation.kujo",
+      "data/.gitkeep"
+    ],
+    "revision": "e96eea1d17d7984f4013815a1f901f9eb6e8feac"
+  },
+  "mcp": {
+    "files": [
+      "LICENSE",
+      "server.kujo",
+      "mcp-server.json",
+      "README.md",
+      "src/server/runtime.kujo",
+      "src/core/framework.kujo",
+      "src/tools/registry.kujo",
+      "src/resources/registry.kujo",
+      "docs/mcp-reference.md",
+      "docs/security-model.md",
+      "demo/README.md",
+      "demo/docs/README.md",
+      "demo/docs/guide.md",
+      "demo/docs/scenarios.md",
+      "demo/docs/walkthrough.md",
+      "demo/patches/sample_patch.kujo"
+    ],
+    "revision": "0a9c18f0ab902936b3363853fa45f6384c24316f"
+  }
+}

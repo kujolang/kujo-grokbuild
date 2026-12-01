@@ -1,6 +1,9 @@
 from ability_pack import invoke_pack
 from catalog import discover, failure, find, load_json, request, value
-from packs.repository_review.runtime import repository_review_policy
+from local_approval import local_policy
+from local_foreman_effects import foreman_plan, foreman_run
+from local_knowledge import knowledge_run
+from local_starters import run_starter
 from receipts import receipts
 from src.registry import create_ability_registry, register_ability_binding, register_ability_definition, register_ability_exposure
 
@@ -22,6 +25,25 @@ func contained(root, path, file) {
     return cursor
 }
 
+func output_path(root, path) {
+    if type(path) != "string"||path == ""||byte_length(path) > 4096||starts_with(path, "/")||
+    contains(path, "\\")||contains(path, parse_json("\"\\u0000\"")) {return ""}
+    cursor := root
+    missing := false
+    try {
+        for part in split(path, "/") {
+            if part == ""||part == "."||part == ".."||starts_with(part, "-") {return ""}
+            if missing == false {
+                if path_is_dir(cursor) == false {return ""}
+                missing = contains(list_dir(cursor), part) == false
+            }
+            cursor = cursor + "/" + part
+            if missing == false&&path_is_symlink(cursor) {return ""}
+        }
+    } except error {return ""}
+    return cursor
+}
+
 func render(spec, input, cwd) {
     argv := []
     for token in spec {
@@ -34,10 +56,25 @@ func render(spec, input, cwd) {
             if data == true {argv = push(argv, flag)}
             continue
         }
+        if has_key(token, "choose") {
+            choice := 1
+            if data == true {choice = 0}
+            argv = concat(argv, token["choose"][choice])
+            continue
+        }
         if type(data) == "null" {continue}
+        if value(token, "array", false) {
+            argv = concat(argv, data)
+            continue
+        }
         scope := value(token, "path", "")
         if scope != "" {
-            selected := contained(cwd, data, ends_with(scope, "file"))
+            selected := ""
+            if ends_with(scope, "output") {selected = output_path(cwd, data)}
+            else if scope == "existing" {
+                selected = contained(cwd, data, false)
+                if selected == "" {selected = contained(cwd, data, true)}
+            } else {selected = contained(cwd, data, ends_with(scope, "file"))}
             if selected == "" {return failure("local_tool_path", "Select a contained regular file or directory for " + field + ".")}
             if starts_with(scope, "relative_") == false {data = selected}
         }
@@ -55,15 +92,27 @@ func child(req, binding, cwd, arguments) {
         argv = concat(argv, ["run", path_join(pack[product], binding["entry"]), "--interpreter",
         "--isolated-imports", "--untrusted", "--allow-fs-read", "--allow-clock", "--allow-env-read"])
         if binding["process"] {argv = push(argv, "--allow-process-exec")}
+        if value(binding, "write", false) {argv = push(argv, "--allow-fs-write")}
+        if value(binding, "delete", false) {argv = push(argv, "--allow-fs-delete")}
         if value(binding, "random", false) {argv = push(argv, "--allow-random")}
         argv = push(argv, "--")
     }
+    environment := {"PATH": pack["path"], "HOME": pack["home"], "LANG": "C", "KUJO_MODULE_PATH": value(pack, product, ""),
+        "KUJO_ISOLATED_IMPORTS": "1", "DISPATCH_ROOT": value(pack, product, ""), "MUZZLE_ROOT": value(pack, product, ""), "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "core.fsmonitor", "GIT_CONFIG_VALUE_0": "false",
+        "GIT_CONFIG_KEY_1": "core.hooksPath", "GIT_CONFIG_VALUE_1": "/dev/null"}
+    if product == "rag" {
+        environment["KUJO_RAG_EMBEDDING_PROVIDER"] = "hash"
+        environment["KUJO_RAG_VECTOR_BACKEND"] = "local_json"
+        environment["KUJO_RAG_EMBEDDING_CACHE_ENABLED"] = "false"
+        if starts_with(binding["method"], "knowledge_") {
+            environment["KUJO_RAG_INDEX_PATH"] = "./index.json"
+            environment["KUJO_RAG_NAMESPACE_INDEX_ISOLATION"] = "false"
+        }
+    }
     result := spawn_process(concat(argv, arguments), {
         "cwd": cwd, "inherit_env": false, "timeout_ms": 22000, "max_output_bytes": 262144,
-        "env": {"PATH": pack["path"], "HOME": pack["home"], "LANG": "C", "KUJO_MODULE_PATH": value(pack, product, ""),
-            "KUJO_ISOLATED_IMPORTS": "1", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
-            "GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "core.fsmonitor", "GIT_CONFIG_VALUE_0": "false",
-            "GIT_CONFIG_KEY_1": "core.hooksPath", "GIT_CONFIG_VALUE_1": "/dev/null"}
+        "env": environment
     })
     if result.timed_out||result.stdout_truncated||result.stderr_truncated {
         return failure("local_tool_limit", "Canonical command exceeded the time or output budget.")
@@ -155,6 +204,220 @@ func preview_execution(req, input, cwd) {
             "execution_input": execution, "notice": "Preview only. No program was run and no approval was issued."}}
 }
 
+func spec_validate(req, binding, cwd, input) {
+    file := input["file"]
+    if contained(cwd, file, true) == "" {return failure("local_tool_path", "Select a contained Spec file.")}
+    text := read_file_beneath(cwd, file, 1048576)
+    spec := {}
+    try {
+        if ends_with(file, ".json") {spec = parse_json(text)}
+        else if ends_with(file, ".toml") {spec = parse_toml(text)}
+        else if ends_with(file, ".yaml")||ends_with(file, ".yml") {spec = parse_yaml(text)}
+        else {return failure("local_spec_format", "Spec supports JSON, TOML and YAML.")}
+    } except error {return failure("local_spec_parse", "Could not parse the Spec file.")}
+    if type(spec) != "dict" {return failure("local_spec_shape", "A Spec must be an object.")}
+    state := req["config"]["state"]
+    path := "home/spec-" + req["invocation_id"] + ".json"
+    if write_file_atomic_beneath(state, path, to_json(spec), false) != true {
+        return failure("local_spec_snapshot", "Could not retain the exact Spec input for validation.")
+    }
+    parsed := child(req, binding, cwd, ["--json", state + "/" + path])
+    if parsed["ok"] == false||type(parsed["data"]) != "dict" {
+        return failure("local_spec_validation", "The canonical Spec validator did not return a result.")
+    }
+    result := parsed["data"]
+    warnings := value(result, "warnings", [])
+    allowed := ["name", "goal", "id", "status", "version", "created_at",
+    "updated_at", "completed_at", "estimated_hours", "children", "metadata", "background", "scope", "non_goals",
+    "relevant_systems", "likely_files", "acceptance_criteria", "eval_requirements", "risks", "dependencies",
+    "review_expectations", "human_approval_points", "estimated_effort", "priority", "assignee", "tags", "parent_id"]
+    for key in keys(spec) {
+        warning := "Unknown top-level field: " + key
+        if contains(allowed, key) == 0&&contains(warnings, warning) == 0 {warnings = push(warnings, warning)}
+    }
+    result["warnings"] = warnings
+    if value(input, "strict", false)&&len(warnings) > 0 {result["valid"] = false}
+    return {"ok": true, "result": result}
+}
+
+func mcp_plan(req, binding, cwd, input) {
+    root := req["config"]["repository"]
+    target := output_path(root, value(input, "output_dir", ".kujo/mcp-generated"))
+    if target == ""||path_exists(target) {return failure("local_mcp_output", "Choose a new contained scaffold destination.")}
+    args := ["make", cwd, "--out", target + "/server", "--artifacts", target + "/artifacts", "--no-ai"]
+    if binding["method"] == "mcp_preview" {args = push(args, "--dry-run")}
+    return {"ok": true, "target": target, "argv": args}
+}
+
+func watchdog(req, binding, input) {
+    origin := "http://127.0.0.1:7700"
+    if value(input, "url", origin) != origin {
+        return failure("watchdog_origin", "This binding accepts the default local Kujo Watchdog origin.")
+    }
+    path := value(input, "path", "/healthz")
+    if regex_match(path, "^(/healthz|/readyz|/api(/[A-Za-z0-9_-]+)+)$") == false {
+        return failure("watchdog_path", "Choose a Watchdog health or read-only API path.")
+    }
+    specified := {"method": "GET", "timeout": 5, "redirects": "none", "max_response_bytes": 65536,
+        "headers": {"Accept": "application/json"}}
+    if binding["method"] == "watchdog_record" {
+        path = "/telemetry/v2/batches"
+        id := req["invocation_id"]
+        stamp := format_date_tz(to_float(current_timestamp()) / 1000.0, "YYYY-MM-DDTHH:mm:ss", "UTC") + "Z"
+        event := {"record_id": id, "record_type": "event", "trace_id": substring(sha256(value(input, "run_id", id)), 0, 32),
+            "observed_at": stamp, "kind": "internal", "name": input["name"], "status": value(input, "status", "ok"),
+            "source": {"application.name": "kujo-grokbuild", "harness.name": "grok-build"},
+            "references": [], "attributes": {}, "content": [],
+            "privacy": {"content_mode": "off", "policy_version": "watchdog.privacy.v1", "transformations": ["metadata_only"]}}
+        specified["method"] = "POST"
+        specified["headers"]["Content-Type"] = "application/json"
+        specified["body"] = to_json({"schema_version": "watchdog.telemetry.v2", "batch_id": "kujo-grokbuild:" + id,
+            "sent_at": stamp, "producer": {"name": "kujo-grokbuild", "version": "0.1.0", "adapter_id": "kujo.grokbuild.local",
+                "adapter_version": "0.1.0", "original_schema": "kujo.ability/v1"}, "records": [event]})
+    }
+    try {
+        response := http_request(origin + path, specified)
+        if response["status"] < 200||response["status"] >= 300 {
+            return failure("watchdog_http_status", "The configured Watchdog service did not accept the request.")
+        }
+        return {"ok": true, "result": {"origin": origin, "path": path, "http_status": response["status"],
+                "status": response["status"], "body": parse_json(response["body"])}}
+    } except error {return failure("watchdog_unavailable", "Start or check the local Kujo Watchdog service.")}
+}
+
+func snapshot_plan(req, input, cwd) {
+    if input["runtime_sha256"] != req["pack"]["runtime_sha256"] {
+        return failure("local_snapshot_runtime", "The runtime changed; obtain a new execution preview.")
+    }
+    if input["mode"] != "run" {
+        return failure("local_snapshot_test_unavailable", "The runtime test command lacks a restricted execution switch.")
+    }
+    paths := []
+    for item in input["files"] {paths = push(paths, item["path"])}
+    proposed := preview_execution(req, {"mode": input["mode"], "entry": value(input, "entry", ""),
+        "args": value(input, "args", []), "files": paths}, cwd)
+    if proposed["ok"] == false {return proposed}
+    if to_json(proposed["result"]["files"]) != to_json(input["files"]) {
+        return failure("local_snapshot_changed", "The selected source changed; obtain a new execution preview.")
+    }
+    return {"ok": true, "argv": proposed["result"]["command"], "files": proposed["result"]["files"]}
+}
+
+func execute_snapshot(req, binding, cwd, input) {
+    plan := snapshot_plan(req, input, cwd)
+    if plan["ok"] == false {return plan}
+    state := req["config"]["state"]
+    name := "home/source-" + req["invocation_id"]
+    root := state + "/" + name
+    if create_dir(root) == false {return failure("local_snapshot_create", "Could not prepare the retained private snapshot.")}
+    for item in plan["files"] {
+        selected := item["path"]
+        data := read_file_beneath(cwd, selected, 1048576)
+        if sha256(data) != item["sha256"] {return failure("local_snapshot_changed", "The reviewed source changed while preparing the snapshot.")}
+        parts := split(selected, "/")
+        parent := root
+        i := 0
+        while i < len(parts) - 1 {
+            parent = parent + "/" + parts[i]
+            if path_is_dir(parent) == false {create_dir(parent)}
+            i = i + 1
+        }
+        if write_file_atomic_beneath(root, selected, data, false) != true {
+            return failure("local_snapshot_write", "The private source snapshot could not be retained.")
+        }
+    }
+    arguments := concat(["run", "--interpreter", "--isolated-imports", "--untrusted", input["entry"], "--"], value(input, "args", []))
+    result := child(req, binding, root, arguments)
+    if result["ok"] == false||result["exit_code"] != 0 {return failure("local_snapshot_execution", "The restricted snapshot did not complete successfully.")}
+    return {"ok": true, "result": {"mode": "run", "runtime_sha256": input["runtime_sha256"], "command": arguments,
+            "passed": true, "exit_code": 0, "stdout": result["stdout"], "files": plan["files"], "artifacts": [root]}}
+}
+
+func dispatch_decision(req, binding, cwd, input) {
+    for field in ["run_id", "step_id", "event_id", "decision_id"] {
+        if regex_match(input[field], "^[A-Za-z0-9][A-Za-z0-9_-]{0,255}$") == false {
+            return failure("dispatch_identifier", "Use the canonical checkpoint identifiers.")
+        }
+    }
+    folder := value(input, "output_dir", ".kujo/dispatch")
+    if contained(cwd, folder, false) == "" {return failure("dispatch_path", "Choose the existing Dispatch output directory.")}
+    if contained(cwd, folder + "/" + input["run_id"] + "/state.json", true) == "" {
+        return failure("dispatch_state", "The exact canonical run state is unavailable.")
+    }
+    for entry in ["state.db", "state.db-wal", "state.db-shm", "state.db-journal"] {
+        if output_path(cwd, folder + "/.dispatch/" + entry) == "" {
+            return failure("dispatch_state_path", "Dispatch state paths must remain inside the checkout.")
+        }
+    }
+    response := child(req, binding, cwd, ["inspect", input["run_id"], "--output-root", folder, "--json"])
+    if response["ok"] == false||type(response["data"]) != "dict" {return failure("dispatch_control_missing", "Canonical Dispatch control view unavailable.")}
+    control := value(response["data"], "control", {})
+    event := value(control, "human_intervention", {})
+    run := value(event, "run", {})
+    security := value(event, "security", {})
+    if value(control, "schema", "") != "kujo.control-view/v1"||value(control, "available", false) == false||
+    value(control, "state_revision", 0) != input["expected_revision"]||value(control, "run_id", "") != input["run_id"]||
+    contains(["paused", "needs_changes"], value(control, "run_status", "")) == 0||
+    value(event, "event_id", "") != input["event_id"]||value(run, "run_id", "") != input["run_id"]||
+    value(run, "step_id", "") != input["step_id"]||value(security, "decision_id", "") != input["decision_id"]||
+    contains(value(event, "allowed_actions", []), input["decision"]) == 0 {
+        return failure("dispatch_checkpoint_changed", "The checkpoint changed or does not allow the requested decision.")
+    }
+    packet := {"run_id": input["run_id"], "step_id": input["step_id"], "event_id": input["event_id"],
+        "decision_id": input["decision_id"], "expected_state_revision": input["expected_revision"],
+        "decision": input["decision"], "response": input["response"]}
+    name := "home/decision-" + req["invocation_id"] + ".json"
+    if write_file_atomic_beneath(req["config"]["state"], name, to_json(packet), false) != true {
+        return failure("dispatch_checkpoint_evidence", "Could not retain the approved decision.")
+    }
+    result := child(req, binding, cwd, ["resume-decision", req["config"]["state"] + "/" + name,
+    "--output-root", folder, "--non-interactive"])
+    if result["ok"] == false||result["exit_code"] != 0 {return failure("dispatch_decision_failed", "Canonical Dispatch did not confirm the decision. Inspect its state.")}
+    return {"ok": true, "result": {"decision": input["decision"], "run_id": input["run_id"], "exit_code": result["exit_code"], "stdout": result["stdout"]}}
+}
+
+func leash_plan(req, input) {
+    config := value(req["pack"], "leash", {})
+    if len(config) == 0 {return failure("leash_not_configured", "Configure the operator-owned local Leash origin and device token.")}
+    if input["origin"] != config["origin"] {
+        return failure("leash_origin_changed", "The exact approved origin must match the configured local Leash service.")
+    }
+    event := input["event"]
+    id := value(event, "event_id", "")
+    if value(event, "schema", "") == "kujo.intervention-request/v2" {id = value(event, "request_id", "")}
+    if type(id) != "string"||trim(id) == ""||byte_length(to_json(event)) > 65536 {
+        return failure("leash_event", "Supply a bounded canonical intervention with a stable identity.")
+    }
+    return {"ok": true, "origin": config["origin"], "event_id": id, "credential_digest": config["authority"]}
+}
+
+func leash(req, binding, input) {
+    config := value(req["pack"], "leash", {})
+    if binding["method"] == "leash_status" {
+        return {"ok": true, "result": {"configured": len(config) > 0, "origin": value(config, "origin", ""),
+                "network_requested": false}}
+    }
+    plan := leash_plan(req, input)
+    if plan["ok"] == false {return plan}
+    try {
+        response := http_request(plan["origin"] + "/v1/intervention-events", {"method": "POST", "timeout": 15,
+            "redirects": "none", "max_response_bytes": 65536,
+            "headers": {"Authorization": "Bearer " + config["token"], "Content-Type": "application/json"},
+            "body": to_json(input["event"])})
+        if response["status"] < 200||response["status"] >= 300 {
+            return failure("leash_remote_rejected", "Leash rejected the intervention. Inspect its event ID before resubmitting.")
+        }
+        acknowledgement := parse_json(response["body"])
+        status := value(acknowledgement, "status", "")
+        if value(acknowledgement, "event_id", "") != plan["event_id"]||
+        contains(["awaiting_decision", "delivered", "delivery_failed", "partially_delivered", "duplicate"], status) == 0 {
+            return failure("leash_delivery_unknown", "Leash did not confirm the exact event identity.")
+        }
+        return {"ok": true, "result": {"origin": plan["origin"], "event_id": plan["event_id"], "status": status,
+                "http_status": response["status"], "human_decision": "not_observed"}}
+    } except error {return failure("leash_delivery_unknown", "Inspect the event ID before resubmitting.")}
+}
+
 func handler(req, binding) {
     return func(input, context) {
         method := binding["method"]
@@ -167,10 +430,61 @@ func handler(req, binding) {
             if value(input, "include_result", false) {return failure("local_receipt_export", "Export full receipts from the operator CLI.")}
             return {"ok": true, "result": receipts(config, {"limit": value(input, "limit", 20)})}
         }
+        if starts_with(method, "foreman_") {return foreman_run(req, binding, input, child)}
+        if starts_with(method, "starter_") {
+            destination := output_path(config["repository"], value(input, "output_dir", input["name"]))
+            return run_starter(req, binding, input, destination, child)
+        }
+        if starts_with(method, "knowledge_") {
+            root := contained(config["repository"], value(input, "path", "docs"), false)
+            return knowledge_run(req, binding, input, root, child)
+        }
+        if starts_with(method, "leash_") {return leash(req, binding, input)}
+        if starts_with(method, "watchdog_") {return watchdog(req, binding, input)}
         cwd := contained(config["repository"], value(input, "path", "."), false)
         if cwd == "" {return failure("local_tool_workspace", "Select a directory inside the operator-bound repository.")}
+        if method == "execute_snapshot" {return execute_snapshot(req, binding, cwd, input)}
+        if method == "dispatch_decision" {return dispatch_decision(req, binding, cwd, input)}
+        if method == "agents_smoke" {
+            snapshot := req["config"]["state"] + "/home/agents-" + req["invocation_id"]
+            if create_dir(snapshot) == false {return failure("agents_smoke_state", "Unable to prepare private fixture state.")}
+            trial := child(req, binding, snapshot, [])
+            if trial["ok"] == false||trial["exit_code"] != 0||type(trial["data"]) != "dict" {
+                return failure("agents_smoke_failed", "Canonical offline Agents SDK fixtures did not complete.")
+            }
+            for name in ["hello_agent", "tool_agent", "approval_agent", "retrieval_agent", "handoff_agent", "traced_agent", "artifact_agent"] {
+                item := value(trial["data"], name, {})
+                if value(item, "ok", false) == false||value(item, "requires_network", true) {
+                    return failure("agents_smoke_verdict", "Canonical fixture evidence did not confirm offline success.")
+                }
+            }
+            return {"ok": true, "result": {"examples": trial["data"]}}
+        }
+        if method == "spec_validate" {return spec_validate(req, binding, cwd, input)}
+        if method == "mcp_preview"||method == "mcp_generate" {
+            plan := mcp_plan(req, binding, cwd, input)
+            if plan["ok"] == false {return plan}
+            generated := child(req, binding, cwd, plan["argv"])
+            if generated["ok"] == false||generated["exit_code"] != 0 {
+                return failure("local_mcp_scaffold", "The canonical MCP scaffold command failed.")
+            }
+            return {"ok": true, "result": {"exit_code": generated["exit_code"], "stdout": generated["stdout"],
+                    "output_dir": plan["target"], "preview": method == "mcp_preview"}}
+        }
         if method == "preview_execution" {return preview_execution(req, input, cwd)}
         if method == "inspect_source"||method == "format_source" {return source_preview(req, binding, cwd, input)}
+        for field in value(binding, "deny_true", []) {
+            if value(input, field, false) {return failure("local_guard", "This standalone binding forbids " + field + ".")}
+        }
+        if value(binding, "local_url", false)&&regex_match(value(input, "url", ""), "^http://127[.]0[.]0[.]1:[0-9]{1,5}(/[^\r\n]*)?$") == false {
+            return failure("local_url_required", "The standalone browser route requires a literal loopback HTTP URL.")
+        }
+        if has_key(input, "run_id")&&regex_match(input["run_id"], "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$") == false {
+            return failure("local_run_id", "Use a single canonical run identifier.")
+        }
+        if binding["product"] == "scent"&& ! value(input, "dry_run", false)&&output_path(cwd, ".kujo/scent") == "" {
+            return failure("local_tool_path", "The Scent output must stay within the checkout.")
+        }
         rendered := render(binding["args"], input, cwd)
         if rendered["ok"] == false {return rendered}
         result := child(req, binding, cwd, rendered["argv"])
@@ -185,14 +499,47 @@ func handler(req, binding) {
     }
 }
 
+func prepare_effect(req, binding) {
+    input := req["input"]["input"]
+    if binding["method"] == "leash_deliver" {return leash_plan(req, input)}
+    if starts_with(binding["method"], "foreman_") {return foreman_plan(req, input, binding["method"])}
+    if binding["method"] == "starter_create" {
+        destination := output_path(req["config"]["repository"], value(input, "output_dir", value(input, "name", "")))
+        if destination == ""||path_exists(destination) {return failure("starter_destination", "Choose a new contained starter directory.")}
+        return {"ok": true, "destination": destination, "preview_digest": value(input, "digest", "")}
+    }
+    if type(input) != "dict" {return failure("local_tool_input", "Expected an Ability input object.")}
+    cwd := contained(req["config"]["repository"], value(input, "path", "."), false)
+    if cwd == "" {return failure("local_tool_workspace", "Select a directory inside the operator-bound repository.")}
+    rendered := render(binding["args"], input, cwd)
+    if binding["method"] == "mcp_generate" {rendered = mcp_plan(req, binding, cwd, input)}
+    if binding["method"] == "execute_snapshot" {rendered = snapshot_plan(req, input, cwd)}
+    if rendered["ok"] == false {return rendered}
+    files := {}
+    for token in binding["args"] {
+        if type(token) != "dict"||has_key(token, "field") == 0 {continue}
+        field := token["field"]
+        scope := value(token, "path", "")
+        path := value(input, field, value(token, "default", null))
+        if ends_with(scope, "file")&&type(path) == "string" {
+            try {files[path] = sha256(read_file_beneath(cwd, path, 1048576))}
+            except error {return failure("local_approval_input", "Could not fingerprint the approved input file.")}
+        }
+    }
+    return {"ok": true, "cwd": cwd, "argv": rendered["argv"], "file_digests": files}
+}
+
 func registry(req) {
     id := req["input"]["id"]
     bindings := load_json(req["plugin"], "manifests/local-tools.json", 65536)
     if has_key(bindings, id) == 0 {return failure("binding_unavailable", "No standalone binding is installed.")}
     parity := load_json(req["plugin"], "manifests/parity.json", 2097152)
-    definition := find(parity["abilities"], id)["source_variants"][0]["definition"]
+    row := find(parity["abilities"], id)
+    definition := value(row, "binding_definition", row["source_variants"][0]["definition"])
     for effect in definition["effects"] {
-        if effect["kind"] != "read" {return failure("local_effect_forbidden", "The standalone read pack rejects effectful definitions.")}
+        if effect["kind"] != "read"&&value(bindings[id], "approval", false) == false {
+            return failure("local_effect_forbidden", "This standalone binding cannot admit the declared effects.")
+        }
     }
     step := register_ability_definition(create_ability_registry(), definition)
     if step["ok"] == false {return step}
@@ -208,5 +555,15 @@ func registry(req) {
     })
 }
 
-req := request()
-print(to_json(invoke_pack(req, "standalone", registry(req), repository_review_policy)))
+func dispatch(req) {
+    bindings := load_json(req["plugin"], "manifests/local-tools.json", 65536)
+    id := req["input"]["id"]
+    if has_key(bindings, id)&&req["tool"] == "kujo_execute"&&value(bindings[id], "approval", false) {
+        prepared := prepare_effect(req, bindings[id])
+        if prepared["ok"] == false {return prepared}
+        req["plan"] = prepared
+    }
+    return invoke_pack(req, "standalone", registry(req), local_policy)
+}
+
+print(to_json(dispatch(request())))

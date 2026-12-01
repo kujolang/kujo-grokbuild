@@ -373,12 +373,14 @@
       "category": "casefile",
       "owner": "casefile",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "casefile",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -429,17 +431,40 @@
           "resource": "kujo.casefile.artifacts"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "casefile"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-7a76ad11bb64913f553539a0",
+          "invocation_id": "1796142647169-820961fe-1451-46c1-aab7-bdb8d3d3745e",
+          "status": "approval_required",
+          "sha256": "44a393cb06b0181e42d1e22260755fcb89ab71006ae3da6627cf6d0677f80954",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-ca32a359cdbbf8b909bfd20e",
+          "invocation_id": "1796142647951-8e22208e-2438-4979-8424-36b6611d777a",
+          "status": "succeeded",
+          "sha256": "2d9b2de7183b56a74a3fcb6ca162a473b90262f1bd44e9c52a062fa6f7a0a492",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -1061,11 +1086,14 @@
       "category": "dispatch",
       "owner": "dispatch",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -1148,11 +1176,17 @@
           "resource": "kujo.dispatch.runs"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "dispatch"
       ],
@@ -1265,11 +1299,14 @@
       "category": "dispatch",
       "owner": "dispatch",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -1312,11 +1349,17 @@
           "resource": "kujo.dispatch.storage"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "dispatch"
       ],
@@ -1389,11 +1432,14 @@
       "category": "dispatch",
       "owner": "dispatch",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "dispatch",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -1439,11 +1485,17 @@
           "resource": "kujo.dispatch.index"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "dispatch"
       ],
@@ -1519,11 +1571,14 @@
       "category": "dispatch",
       "owner": "dispatch",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "dispatch",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -1576,11 +1631,17 @@
           "resource": "kujo.dispatch.runs"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "dispatch"
       ],
@@ -2440,12 +2501,14 @@
       "category": "eval",
       "owner": "eval",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "eval",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -2487,11 +2550,17 @@
           "resource": "kujo.eval.artifacts"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "eval"
       ],
@@ -3190,11 +3259,14 @@
       "category": "foreman",
       "owner": "kujo-foreman",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "kujo-foreman",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -3243,17 +3315,40 @@
           "resource": "kujo.repository.worktree"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Canonical Workcell or isolated-worktree executor unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "kujo-foreman"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-3ecf3e9df96ec05fc4626338",
+          "invocation_id": "1796142683415-b1da5ca8-6d1a-4c19-825b-89a6c511d4ee",
+          "status": "approval_required",
+          "sha256": "0fc15094dbf6d76f82641eca2a981d231a09f2123cd7b8c3d6f59036625f7622",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-c10c3fd27dd431a6c75b2216",
+          "invocation_id": "1796142684213-4d14bc8f-a024-4f9a-b626-c5a5f7ad3d00",
+          "status": "succeeded",
+          "sha256": "546ad25af4083e52bb88f7d88e2a63b091fb3e71c97509d3fde81288910a75b1",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-foreman",
@@ -3322,14 +3417,17 @@
       "kind": "ability",
       "title": "Execute a verification check",
       "category": "foreman",
-      "owner": "kujo-foreman",
+      "owner": "workcell",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "kujo-foreman",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
+      "dependency": "workcell",
       "hermes_baseline": false,
       "version": "1.0.0",
       "input_schema": {
@@ -3388,17 +3486,31 @@
           "resource": "kujo.foreman.evidence"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Canonical Workcell or isolated-worktree executor unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
-        "kujo-foreman"
+        "workcell"
       ],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
-      "receipt_references": [],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-4fde378a40f5a6940c22b034",
+          "invocation_id": "1796142685455-fb39f062-1b2b-4ca5-a447-738c89101d3f",
+          "status": "approval_required",
+          "sha256": "7a80e9eff1274ec78d00b3ea58801a9f8805b9310fb9ad9e4c1b2d534c86afae",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-foreman",
@@ -3613,14 +3725,17 @@
       "kind": "ability",
       "title": "Format Kujo source",
       "category": "hermes",
-      "owner": "kujo",
+      "owner": "kujo-hermes",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "kujo",
+      "execution": "standalone",
+      "status": "Supported and verified",
+      "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
       "input_schema": {
@@ -3644,17 +3759,38 @@
           "resource": "kujo.kujo.files"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
-      "dependencies": [
-        "kujo"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-0de78c77ea16267ed41fe85b",
+          "invocation_id": "1796142642660-502b8b7e-5ef3-4f8d-b3cc-5207275ae637",
+          "status": "approval_required",
+          "sha256": "28f467e504e150b4a6b2f91045011e494454175faee6264ce83d6cf31ae78b64",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-855fe79d147dcc063224fd9b",
+          "invocation_id": "1796142644248-fb61921b-eca5-4ca7-bd3f-7253173a7b3c",
+          "status": "succeeded",
+          "sha256": "d35cb3fa450459d74e952afe25d242ed99bd99f4ced2b71718a3ad3fe1e11d23",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -4038,11 +4174,14 @@
       "category": "hermes",
       "owner": "mcp",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "mcp",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -4066,11 +4205,17 @@
           "resource": "kujo.mcp.files"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "mcp"
       ],
@@ -4124,12 +4269,14 @@
       "category": "howl",
       "owner": "howl",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "howl",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -4178,11 +4325,17 @@
           "resource": "kujo.howl.artifacts"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "howl"
       ],
@@ -4588,11 +4741,14 @@
       "category": "kennel",
       "owner": "kennel",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "kennel",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -4625,11 +4781,17 @@
           "resource": "kujo.kennel.dependencies"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "kennel"
       ],
@@ -5182,12 +5344,14 @@
       "category": "lens",
       "owner": "lens",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "lens",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -5247,11 +5411,17 @@
           "resource": "kujo.lens.artifacts"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "lens"
       ],
@@ -5833,11 +6003,14 @@
       "category": "muzzle",
       "owner": "muzzle",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "muzzle",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -5887,11 +6060,17 @@
           "resource": "kujo.muzzle.logs"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "muzzle"
       ],
@@ -6095,15 +6274,17 @@
       "kind": "ability",
       "title": "Run Agents SDK offline examples",
       "category": "opencode",
-      "owner": "kujo-opencode",
+      "owner": "agents-sdk",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": null,
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
+      "dependency": "agents-sdk",
       "hermes_baseline": false,
       "version": "1.0.0",
       "input_schema": {
@@ -6121,12 +6302,20 @@
           "resource": "kujo.agents.offline-process"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
-      "dependencies": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [
+        "agents-sdk"
+      ],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
       "receipt_references": [],
@@ -6234,10 +6423,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "Standalone execution unavailable",
       "platforms": [],
       "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "limitations": "The contract addresses an external Ability gateway service.",
       "dependencies": [
         "gateway"
       ],
@@ -6349,10 +6538,10 @@
         }
       ],
       "permissions": [],
-      "approval": "Grok Build host permission and local policy apply to executable calls",
+      "approval": "Standalone execution unavailable",
       "platforms": [],
       "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "limitations": "The contract addresses an external Ability gateway service.",
       "dependencies": [
         "gateway"
       ],
@@ -6402,11 +6591,14 @@
       "category": "opencode",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -6444,17 +6636,40 @@
           "resource": "kujo.opencode.knowledge"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-66e9302d7c3e34bd822782ae",
+          "invocation_id": "1796142659554-f6bcbbfe-36f5-4c71-8699-dd25b92cedd7",
+          "status": "approval_required",
+          "sha256": "46628eb89b62d95b05ff2ceda5f635dee8ece8cb34a57fd4524ee0958fc57cc9",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-5749daab4f43642cd7b7e448",
+          "invocation_id": "1796142660643-42728353-869a-441c-8257-7431c672b472",
+          "status": "succeeded",
+          "sha256": "c6fcc13e92b240ab476b569e7cb12072ac7a1244cde04abdcf5cfe6140abaf74",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -6516,11 +6731,14 @@
       "category": "opencode",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -6552,17 +6770,33 @@
           "resource": "kujo.opencode.knowledge"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-3b62744c161290a88320dd81",
+          "invocation_id": "1796142658759-96ad03e1-669f-4ff4-857e-156624dd98a2",
+          "status": "succeeded",
+          "sha256": "d0f9d3332aa2ddd44e08c9009b0937ff43b07439f98a72b41664315317b83e86",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -6618,11 +6852,14 @@
       "category": "opencode",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -6655,17 +6892,33 @@
           "resource": "kujo.opencode.knowledge"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-78a81bc40569bc9b03d11f5d",
+          "invocation_id": "1796142662306-e19919a4-5312-4e9f-8c33-ee3be76f7425",
+          "status": "succeeded",
+          "sha256": "2c90ac3341d7c20497fd9a8565a519d09de83cadef5a37b4dbc7247fd90ae65e",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -6722,11 +6975,14 @@
       "category": "opencode",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -6752,17 +7008,40 @@
           "resource": "kujo.opencode.knowledge"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-798b2e932c0824a5638e5937",
+          "invocation_id": "1796142663985-14821b26-7f11-4925-ac7a-03fb55cdaaf1",
+          "status": "approval_required",
+          "sha256": "604b680a9f757c54527bd82f20f9de7a8d875dd2219db47366550c0e77824cfa",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-f0583075a551440a5ece2bce",
+          "invocation_id": "1796142665335-515e074c-4a69-4901-bd9c-84b45b7476b4",
+          "status": "succeeded",
+          "sha256": "f5204325f75e4d1992436a6c26bfd48fdb2b48e6fe95398731c9e283be49d2dd",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -6812,11 +7091,14 @@
       "category": "opencode",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "rag",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -6842,17 +7124,33 @@
           "resource": "kujo.opencode.knowledge"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-9f8d0bb7fe41cc301da0b49b",
+          "invocation_id": "1796142668265-4a629338-8cfd-4614-b872-da2f7bbc025a",
+          "status": "succeeded",
+          "sha256": "dca71e9395bd919c2904fd56dd779e212efce2a2aac5668042b1c390bd309973",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -6900,14 +7198,17 @@
       "kind": "ability",
       "title": "Submit a Leash intervention",
       "category": "opencode",
-      "owner": "leash",
+      "owner": "kujo-opencode",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "leash",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
+      "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.1",
       "input_schema": {
@@ -6957,14 +7258,18 @@
           "resource": "kujo.leash.interventions"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
-      "dependencies": [
-        "leash"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
       "receipt_references": [],
@@ -7040,14 +7345,17 @@
       "kind": "ability",
       "title": "Inspect Leash configuration",
       "category": "opencode",
-      "owner": "leash",
+      "owner": "kujo-opencode",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "leash",
+      "execution": "standalone",
+      "status": "Supported and verified",
+      "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
       "input_schema": {
@@ -7066,17 +7374,31 @@
           "resource": "kujo.leash.configuration"
         }
       ],
-      "permissions": [],
-      "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
-      "dependencies": [
-        "leash"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "approval": "Grok Build host permission and local policy apply to executable calls",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-1f0c33cf5570918d99c768c6",
+          "invocation_id": "1796142655930-aa2a524a-1458-4193-8923-d068cf91d501",
+          "status": "succeeded",
+          "sha256": "d8283b66750bbbea7d5019d375a9865067a4fa5b2d62c0f3b83038e0a25a8aa7",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7118,15 +7440,17 @@
       "kind": "ability",
       "title": "Generate guarded repository MCP scaffold",
       "category": "opencode",
-      "owner": "kujo-opencode",
+      "owner": "mcp",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": null,
+      "execution": "standalone",
+      "status": "Supported and verified",
+      "dependency": "mcp",
       "hermes_baseline": false,
       "version": "1.0.0",
       "input_schema": {
@@ -7155,15 +7479,40 @@
           "resource": "kujo.mcp.generated-scaffold"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
-      "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [
+        "mcp"
+      ],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-c2982039a95cbe7c899531a1",
+          "invocation_id": "1796142653839-4c0385f9-0207-4bb7-bef9-dc6f6198aec5",
+          "status": "approval_required",
+          "sha256": "6420a419416ab308aed5987f93bd2252b7cd0a86fc0635c5456a710948202285",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-4a8b57c9207e760a27023d9b",
+          "invocation_id": "1796142654832-999136e4-23ae-4db3-a2df-f53837f6a21c",
+          "status": "succeeded",
+          "sha256": "c5ed7bbd380dc7e18776b0f912cd4343e70748c44216be1541c7d2cdd67611b6",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7211,19 +7560,57 @@
       ]
     },
     {
+      "binding_definition": {
+        "schema": "kujo.ability/v1",
+        "id": "kujo.opencode.mcp.preview",
+        "version": "1.0.0",
+        "title": "Preview repository MCP generation",
+        "description": "Classify the current repository and preview output paths with the canonical offline MCP generator; no generated files or discovered commands are executed.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "output_dir": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "effects": [
+          {
+            "kind": "read",
+            "resource": "kujo.repository.metadata"
+          }
+        ],
+        "idempotency": {
+          "mode": "intrinsic"
+        }
+      },
       "id": "kujo.opencode.mcp.preview",
       "kind": "ability",
       "title": "Preview repository MCP generation",
       "category": "opencode",
-      "owner": "kujo-opencode",
+      "owner": "mcp",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": null,
+      "execution": "standalone",
+      "status": "Supported and verified",
+      "dependency": "mcp",
       "hermes_baseline": false,
       "version": "1.0.0",
       "input_schema": {
@@ -7252,15 +7639,33 @@
           "resource": "kujo.repository"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
-      "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [
+        "mcp"
+      ],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-0ad6d9c9db89b37b752cc1d2",
+          "invocation_id": "1796142652425-ce790476-b205-4176-b1b7-239b0fc7ac9f",
+          "status": "succeeded",
+          "sha256": "3f1405361f1cabfb798cd799ee2fb811a429f1b72532cb9322b0f9756370ab4e",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7314,12 +7719,14 @@
       "category": "opencode",
       "owner": "runledger",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "runledger",
       "hermes_baseline": false,
       "version": "1.1.0",
@@ -7372,11 +7779,17 @@
           "resource": "kujo.runledger.records"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "runledger"
       ],
@@ -7459,12 +7872,14 @@
       "category": "opencode",
       "owner": "kujo-opencode",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -7540,15 +7955,38 @@
           "resource": "kujo.source.execution-snapshot"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-30612cfcec9e0e091a675f05",
+          "invocation_id": "1796142670631-5713c016-4404-4581-ab79-7d2ee2d21cb4",
+          "status": "approval_required",
+          "sha256": "2fab781f9f1949ca21979598cb869f7a6afd3c0b60b59be8de8cd42851dac67d",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-208d9aea56b8f66d8fbd1a94",
+          "invocation_id": "1796142671480-57225c81-2051-40f1-81c6-77cce8c6383b",
+          "status": "succeeded",
+          "sha256": "71a7d466c5f0d8bcf0ad6b727fb25b502e9627516f964a7c6849b12087e9bd1d",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -7944,6 +8382,7 @@
       "dependencies": [],
       "verification_scope": "Local MCP contract client on macOS x64",
       "test_evidence": [
+        "demos/standalone-effect-evidence.json",
         "demos/standalone-evidence.json"
       ],
       "receipt_references": [
@@ -7953,6 +8392,13 @@
           "status": "succeeded",
           "sha256": "34e7aea247c27cfa5b108c85fd91af9e36b3e0ba48539c39b8229b49af655037",
           "artifact": "demos/standalone-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-d624c2d74c1dab8f81acdac0",
+          "invocation_id": "1796142669285-082b4db7-8c14-4af6-854a-14a02864a64a",
+          "status": "succeeded",
+          "sha256": "19b1fec2cf25a9caad27f4e8a2e939bf28a5c22ef50abe25fdd1c5dc34d50275",
+          "artifact": "demos/standalone-effect-evidence.json"
         }
       ],
       "source_variants": [
@@ -8031,12 +8477,14 @@
       "category": "opencode",
       "owner": "kujo-opencode",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -8083,15 +8531,38 @@
           "resource": "kujo.starter.files"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-fed40a20c6fe7b8b7c4ef4cd",
+          "invocation_id": "1796142673630-4b3a0f3d-30d8-450a-bae4-1608e5bb1356",
+          "status": "approval_required",
+          "sha256": "4f1ec4cce652bd72139ce9b35253a30cec7bfa5368664a803765a4e5b1fefc31",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-fa38cbb482b1bdd515c9b505",
+          "invocation_id": "1796142674567-e1ae9366-7c94-4be3-9b96-a9aac2835336",
+          "status": "succeeded",
+          "sha256": "6f5a6edbb9ec9392e680e065dc0a386e0b8688d952e96b3ce107802ed81cdf12",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -8162,12 +8633,14 @@
       "category": "opencode",
       "owner": "kujo-opencode",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -8214,15 +8687,31 @@
           "resource": "kujo.starter.files"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-d96758edced537474929695f",
+          "invocation_id": "1796142675544-9c3c6358-cb93-4a3b-8928-7f1961280441",
+          "status": "succeeded",
+          "sha256": "43f86a8bd20e560af7dff77775aa16cc596fb509ef7ab20e33544f19246900d9",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -8293,12 +8782,14 @@
       "category": "opencode",
       "owner": "kujo-opencode",
       "profiles": [
+        "review",
         "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -8340,15 +8831,31 @@
           "resource": "kujo.starter.files"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-ec4b5a72ddba15b2a7153d16",
+          "invocation_id": "1796142672727-d54ec9e8-675d-423c-9cd5-d8245db47308",
+          "status": "succeeded",
+          "sha256": "e3542a163b24168030dfcaaf6ee5678bc81b1e2b1ab887c576b4aedb3cd9eb0c",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-opencode",
@@ -8412,14 +8919,17 @@
       "kind": "ability",
       "title": "Read configured Watchdog telemetry",
       "category": "opencode",
-      "owner": "watchdog",
+      "owner": "kujo-opencode",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "watchdog",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
+      "dependency": null,
       "hermes_baseline": false,
       "version": "1.0.0",
       "input_schema": {
@@ -8445,14 +8955,18 @@
           "resource": "kujo.watchdog.telemetry"
         }
       ],
-      "permissions": [],
-      "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
-      "dependencies": [
-        "watchdog"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
+      "approval": "Grok Build host permission and local policy apply to executable calls",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
       "receipt_references": [],
@@ -8506,11 +9020,14 @@
       "category": "packwrite",
       "owner": "packwrite",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "packwrite",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -8575,11 +9092,17 @@
           "resource": "kujo.packwrite.pack"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "packwrite"
       ],
@@ -9491,11 +10014,14 @@
       "category": "rag",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "rag",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -9541,11 +10067,17 @@
           "resource": "kujo.rag.index"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
@@ -9739,11 +10271,14 @@
       "category": "rag",
       "owner": "rag",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "rag",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -9781,11 +10316,17 @@
           "resource": "kujo.rag.index"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "rag"
       ],
@@ -9955,12 +10496,14 @@
       "category": "redact",
       "owner": "redact",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "redact",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10026,11 +10569,17 @@
           "resource": "kujo.redact.audit"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "redact"
       ],
@@ -10284,12 +10833,14 @@
       "category": "redact",
       "owner": "redact",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "redact",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10337,11 +10888,17 @@
           "resource": "kujo.redact.audit"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "redact"
       ],
@@ -10541,12 +11098,14 @@
       "category": "runledger",
       "owner": "runledger",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -10609,11 +11168,17 @@
           "resource": "kujo.runledger.records"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "runledger"
       ],
@@ -11057,12 +11622,14 @@
       "category": "runledger",
       "owner": "runledger",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "runledger",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -11120,17 +11687,38 @@
           "resource": "kujo.runledger.records"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "runledger"
       ],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
-      "receipt_references": [],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-769de45d48c3310d916ab5a9",
+          "invocation_id": "1796142649910-10b8515f-9617-4139-961d-0e6ae448c2e7",
+          "status": "approval_required",
+          "sha256": "bb18448dab83c045d8dbf6f03a3b6509cbd39970230877a2bea93eeb4489d79a",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-ece81b685b79409ca2808b83",
+          "invocation_id": "1796142650690-19c1ad76-1290-4703-b332-c956ba34d687",
+          "status": "failed",
+          "sha256": "37bd349012b8bb0a237fbf037ef581480163576c8232793c1bbbe379e9669a17",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11461,14 +12049,17 @@
       "kind": "ability",
       "title": "Run Kujo source",
       "category": "runtime",
-      "owner": "kujo",
+      "owner": "kujo-hermes",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "kujo",
+      "execution": "standalone",
+      "status": "Supported and verified",
+      "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
       "input_schema": {
@@ -11494,17 +12085,38 @@
           "resource": "kujo.kujo.execution"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
-      "dependencies": [
-        "kujo"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-0ab7fe918e7e0246277db0e1",
+          "invocation_id": "1796142645518-1939f8c5-670e-4019-a8b2-80742e66e7f4",
+          "status": "approval_required",
+          "sha256": "102a8aeb60efc7290f3e42ede63510d1e631591fc106d7119ead326d882a66f4",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-706f2a8d0bbd617bba23ed37",
+          "invocation_id": "1796142646302-e82937b8-0f94-498f-aad6-bbf0936256a5",
+          "status": "succeeded",
+          "sha256": "e276c980b8923ec6c1506ea85c9079a49adafe7d148f9392f821bfe4c0cb5f23",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11654,8 +12266,8 @@
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "scent",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -11702,17 +12314,40 @@
           "resource": "kujo.scent.artifacts"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "scent"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-923b317cec3e7996def2041e",
+          "invocation_id": "1796142676380-42a19892-40e5-42ab-a408-e0edf863fca0",
+          "status": "approval_required",
+          "sha256": "91b62435c33bc74760cab6ca7336f3c931e69c5ee34d901ea0ebc2b1d8c3e98f",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-4032690e09f50802d50827b5",
+          "invocation_id": "1796142677137-9d185dbc-ce0c-48c7-9756-581efa746002",
+          "status": "succeeded",
+          "sha256": "5d0c2f543134ce043ba764dbd8082530f31a1be0a13b328b82dddc96005371e7",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -11910,8 +12545,8 @@
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "scout",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -11949,17 +12584,38 @@
           "resource": "kujo.scout.artifacts"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "scout"
       ],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
-      "receipt_references": [],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-ce59e43905770d8d0b126664",
+          "invocation_id": "1796142678566-cc59b842-2837-4045-9fba-9de04e09815a",
+          "status": "approval_required",
+          "sha256": "f16a558e970c624747897989bfdcbab1475cbc0fa7efa05d07a21c62c5bca3e1",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-27b70068168c181a08133265",
+          "invocation_id": "1796142679449-bbd41e72-b4ea-4833-8e48-6f9bbc339077",
+          "status": "failed",
+          "sha256": "df29584c78aeac4ddd9508ce7dbd2b0af310137ee123de447b002711e9227134",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -12313,8 +12969,8 @@
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "spec",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -12351,17 +13007,33 @@
           "resource": "kujo.spec.contract"
         }
       ],
-      "permissions": [],
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
       "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "spec"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-f69a0f8be19dc6b16b145313",
+          "invocation_id": "1796142651563-4f388a5d-e993-4e1b-920a-044a738b8d52",
+          "status": "succeeded",
+          "sha256": "6f9f396faea04cb8b7927283e9650816f425f8afc7fe438798da93cfda68e9f3",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -12737,12 +13409,14 @@
       "category": "tribunal",
       "owner": "tribunal",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported and verified",
       "dependency": "tribunal",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -12793,17 +13467,40 @@
           "resource": "kujo.tribunal.evidence"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "tribunal"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
-      "receipt_references": [],
+      "verification_scope": "Local MCP contract client on macOS x64",
+      "test_evidence": [
+        "demos/standalone-effect-evidence.json"
+      ],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-fa5295a597acce14cedb5adc",
+          "invocation_id": "1796142680707-47cf38f4-1b4a-4582-8319-3630b2b2beaf",
+          "status": "approval_required",
+          "sha256": "c1d84b39dddaf487ded1e30a77b627a464d57e4bc6e98155280aa4fdcd227937",
+          "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-7c82ba2c23d9aeeae2853230",
+          "invocation_id": "1796142681462-2ece2927-7903-4736-a24e-a26090cde8f9",
+          "status": "succeeded",
+          "sha256": "395cc2c7c63135a43f8a67fddf10a683a688a6b3a61948c20610bec302ad85a1",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -13223,14 +13920,17 @@
       "kind": "ability",
       "title": "Check local Watchdog",
       "category": "watchdog",
-      "owner": "watchdog",
+      "owner": "kujo-hermes",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "watchdog",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
+      "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
       "input_schema": {
@@ -13254,17 +13954,29 @@
           "resource": "kujo.watchdog.telemetry"
         }
       ],
-      "permissions": [],
-      "approval": "Grok Build host permission and local policy apply to executable calls",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone implementation unavailable.",
-      "dependencies": [
-        "watchdog"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
+      "approval": "Grok Build host permission and local policy apply to executable calls",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
-      "receipt_references": [],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-6829ecf4831195b48cae2f28",
+          "invocation_id": "1796142656713-fff83105-1079-4347-98f9-5b1449b19fc9",
+          "status": "failed",
+          "sha256": "113011c7573b71609ff49ec20b1127c472e3507958e4144b6c4a2a3095b99d04",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -13387,15 +14099,17 @@
       "kind": "ability",
       "title": "Record Watchdog telemetry",
       "category": "watchdog",
-      "owner": "watchdog",
+      "owner": "kujo-hermes",
       "profiles": [
+        "review",
+        "build",
         "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
-      "dependency": "watchdog",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
+      "dependency": null,
       "hermes_baseline": true,
       "version": "1.0.0",
       "input_schema": {
@@ -13455,14 +14169,18 @@
           "resource": "kujo.watchdog.telemetry"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
-      "dependencies": [
-        "watchdog"
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
       ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
+      "dependencies": [],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
       "receipt_references": [],
@@ -13809,11 +14527,14 @@
       "category": "workcell",
       "owner": "workcell",
       "profiles": [
+        "review",
+        "build",
+        "ship",
         "full",
         "custom"
       ],
-      "execution": "inventory",
-      "status": "Blocked by a canonical dependency",
+      "execution": "standalone",
+      "status": "Supported but not yet verified",
       "dependency": "workcell",
       "hermes_baseline": true,
       "version": "1.0.0",
@@ -13840,17 +14561,31 @@
           "resource": "kujo.workcell.execution"
         }
       ],
-      "permissions": [],
-      "approval": "canonical effectful execution unavailable",
-      "platforms": [],
-      "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "permissions": [
+        "operator-selected local repository",
+        "Grok Build MCP approval"
+      ],
+      "approval": "Grok Build host permission plus independent local terminal approval",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "grok_build_mechanism": "operator-bound Ability pack",
+      "limitations": "Installed wrapper uses canonical pack schemas, returned by Inspect",
       "dependencies": [
         "workcell"
       ],
       "verification_scope": "No canonical execution evidence",
       "test_evidence": [],
-      "receipt_references": [],
+      "receipt_references": [
+        {
+          "receipt_id": "receipt-f38ea69d47d3e63facb93a71",
+          "invocation_id": "1796142657637-f79ba890-2c85-43db-b476-5ae54b59d5d2",
+          "status": "rejected",
+          "sha256": "757a8f5002d394289a0b9ba0d40b4207fc344022b3624e2b6001efe8918432b3",
+          "artifact": "demos/standalone-effect-evidence.json"
+        }
+      ],
       "source_variants": [
         {
           "repository": "kujo-hermes",
@@ -14139,10 +14874,10 @@
         }
       ],
       "permissions": [],
-      "approval": "canonical effectful execution unavailable",
+      "approval": "Standalone execution unavailable",
       "platforms": [],
       "grok_build_mechanism": "catalog",
-      "limitations": "Standalone executor and independent local approval are unavailable.",
+      "limitations": "The canonical runner accepts shell command text and needs an isolated executor.",
       "dependencies": [
         "kujo-workflows"
       ],

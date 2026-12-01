@@ -15,6 +15,41 @@
     "text": false,
     "method": "receipts"
   },
+  "kujo.casefile.failure.capture": {
+    "product": "casefile",
+    "entry": "casefile.kujo",
+    "args": [
+      "capture",
+      {
+        "field": "name",
+        "flag": "--name",
+        "default": "kujo-failure"
+      },
+      {
+        "field": "log_file",
+        "flag": "--from-log",
+        "path": "file"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--output-dir",
+        "default": ".casefile/cases",
+        "path": "relative_output"
+      },
+      "--format",
+      "json",
+      {
+        "field": "notes",
+        "flag": "--notes"
+      }
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
   "kujo.concord.artifacts.scan": {
     "product": "concord",
     "entry": "concord.kujo",
@@ -30,6 +65,103 @@
     "process": false,
     "text": false,
     "method": "cli"
+  },
+  "kujo.dispatch.checkpoint.decide": {
+    "product": "dispatch",
+    "entry": "dispatch.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "dispatch_decision",
+    "approval": true,
+    "write": true
+  },
+  "kujo.dispatch.run.inspect": {
+    "product": "dispatch",
+    "entry": "dispatch.kujo",
+    "args": [
+      "inspect",
+      {
+        "field": "run_id"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--output-root",
+        "default": ".kujo/dispatch",
+        "path": "relative_directory"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.dispatch.runs.list": {
+    "product": "dispatch",
+    "entry": "dispatch.kujo",
+    "args": [
+      "runs",
+      {
+        "field": "output_dir",
+        "flag": "--output-root",
+        "default": ".kujo/dispatch",
+        "path": "relative_directory"
+      },
+      {
+        "field": "limit",
+        "flag": "--limit",
+        "default": 50
+      },
+      {
+        "field": "offset",
+        "flag": "--offset",
+        "default": 0
+      },
+      "--json",
+      "--diagnostics"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.dispatch.workflow.run": {
+    "product": "dispatch",
+    "entry": "dispatch.kujo",
+    "args": [
+      "run",
+      {
+        "field": "topic"
+      },
+      {
+        "field": "workflow_file",
+        "flag": "--workflow-file",
+        "path": "relative_file"
+      },
+      {
+        "field": "input_json",
+        "flag": "--input-json",
+        "default": "{}"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--output-root",
+        "default": ".kujo/dispatch",
+        "path": "relative_output"
+      },
+      "--non-interactive"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
   },
   "kujo.dispatch.workflow.validate": {
     "product": "dispatch",
@@ -86,6 +218,30 @@
     "text": false,
     "method": "cli"
   },
+  "kujo.eval.suite.run": {
+    "product": "eval",
+    "entry": "main.kujo",
+    "args": [
+      "run",
+      {
+        "field": "config",
+        "path": "file"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--output-dir",
+        "default": ".kujo/eval",
+        "path": "output"
+      },
+      "--json"
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
   "kujo.fence.architecture.check": {
     "product": "fence",
     "entry": "fence.kujo",
@@ -107,6 +263,48 @@
     "process": true,
     "text": false,
     "method": "cli"
+  },
+  "kujo.foreman.repair.apply-bounded": {
+    "product": "kujo-foreman",
+    "entry": "main.kujo",
+    "args": [],
+    "process": true,
+    "text": false,
+    "method": "foreman_repair",
+    "approval": true,
+    "write": true
+  },
+  "kujo.foreman.verification.execute": {
+    "product": "workcell",
+    "entry": "main.kujo",
+    "components": [
+      "kujo-foreman"
+    ],
+    "args": [],
+    "process": true,
+    "text": false,
+    "method": "foreman_verify",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.hermes.format.execute": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "format",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--write",
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true
   },
   "kujo.hermes.lint.execute": {
     "product": "",
@@ -161,6 +359,58 @@
     "text": false,
     "method": "cli"
   },
+  "kujo.hermes.mcp.make.execute": {
+    "product": "mcp",
+    "entry": "mcp.kujo",
+    "args": [
+      "make",
+      {
+        "workspace": true
+      },
+      {
+        "field": "output_dir",
+        "flag": "--out",
+        "default": ".mcp",
+        "path": "output"
+      },
+      "--profile-only",
+      "--no-ai"
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true
+  },
+  "kujo.howl.showcase.render": {
+    "product": "howl",
+    "entry": "howl.kujo",
+    "args": [
+      "render",
+      {
+        "field": "manifest",
+        "flag": "--manifest",
+        "default": "howl.json",
+        "path": "file"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--out",
+        "default": "dist/howl",
+        "path": "output"
+      },
+      {
+        "field": "format",
+        "flag": "--format",
+        "default": "all"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true
+  },
   "kujo.howl.showcase.validate": {
     "product": "howl",
     "entry": "howl.kujo",
@@ -176,6 +426,25 @@
     "process": false,
     "text": true,
     "method": "cli"
+  },
+  "kujo.kennel.dependencies.install": {
+    "product": "kennel",
+    "entry": "kennel.kujo",
+    "args": [
+      "install",
+      "--project-dir",
+      {
+        "workspace": true
+      }
+    ],
+    "process": true,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "deny_true": [
+      "allow_mutable_ref"
+    ]
   },
   "kujo.kennel.project.validate": {
     "product": "kennel",
@@ -207,6 +476,223 @@
     "text": false,
     "method": "cli"
   },
+  "kujo.lens.page.check": {
+    "product": "lens",
+    "entry": "lens.kujo",
+    "args": [
+      "check",
+      {
+        "field": "url"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--out",
+        "default": ".lens/runs/grokbuild",
+        "path": "output"
+      },
+      "--json",
+      {
+        "field": "timeout_seconds",
+        "flag": "--timeout",
+        "default": 30
+      },
+      {
+        "field": "quick",
+        "flag": "--quick",
+        "default": true,
+        "toggle": true
+      },
+      {
+        "field": "html",
+        "flag": "--html",
+        "default": true,
+        "toggle": true
+      }
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true,
+    "deny_true": [
+      "allow_external"
+    ],
+    "local_url": true
+  },
+  "kujo.muzzle.workflow.run": {
+    "product": "muzzle",
+    "entry": "muzzle.kujo",
+    "args": [
+      "run",
+      "--json",
+      "--policy",
+      "enforce",
+      "--validate-args",
+      "--",
+      {
+        "field": "workflow"
+      },
+      {
+        "field": "args",
+        "array": true
+      }
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true,
+    "deny_true": [
+      "approve_network"
+    ]
+  },
+  "kujo.opencode.agents.smoke": {
+    "product": "agents-sdk",
+    "entry": "examples/examples_smoke_runner.kujo",
+    "args": [],
+    "process": true,
+    "text": false,
+    "method": "agents_smoke",
+    "approval": true,
+    "write": true
+  },
+  "kujo.opencode.knowledge.index": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "knowledge_index",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.opencode.knowledge.preview": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "knowledge_preview",
+    "approval": false,
+    "write": false,
+    "random": false
+  },
+  "kujo.opencode.knowledge.query": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "knowledge_query",
+    "approval": false,
+    "write": false,
+    "random": false
+  },
+  "kujo.opencode.knowledge.recover": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "knowledge_recover",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.opencode.knowledge.status": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "knowledge_status",
+    "approval": false,
+    "write": false,
+    "random": false
+  },
+  "kujo.opencode.leash.deliver": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "leash_deliver",
+    "approval": true,
+    "write": false
+  },
+  "kujo.opencode.leash.status": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "leash_status",
+    "approval": false,
+    "write": false
+  },
+  "kujo.opencode.mcp.generate": {
+    "product": "mcp",
+    "entry": "mcp.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "mcp_generate",
+    "approval": true,
+    "write": true
+  },
+  "kujo.opencode.mcp.preview": {
+    "product": "mcp",
+    "entry": "mcp.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "mcp_preview",
+    "approval": false,
+    "write": false
+  },
+  "kujo.opencode.runledger.correlate": {
+    "product": "runledger",
+    "entry": "runledger.kujo",
+    "args": [
+      "correlate",
+      {
+        "field": "run_id"
+      },
+      {
+        "field": "watchdog_trace_id",
+        "flag": "--watchdog-trace"
+      },
+      {
+        "field": "eval_run_id",
+        "flag": "--eval-run"
+      },
+      {
+        "field": "ledger_dir",
+        "flag": "--ledger",
+        "default": ".runledger",
+        "path": "directory"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.opencode.source.execute": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "execute_snapshot",
+    "approval": true,
+    "write": false
+  },
   "kujo.opencode.source.format": {
     "product": "",
     "entry": "",
@@ -230,6 +716,111 @@
     "process": false,
     "text": false,
     "method": "preview_execution"
+  },
+  "kujo.opencode.starter.create": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "components": [
+      "crud-api",
+      "mcp"
+    ],
+    "process": false,
+    "component_entries": {
+      "crud-api": "main.kujo",
+      "mcp": "mcp.kujo"
+    },
+    "text": false,
+    "method": "starter_create",
+    "approval": true,
+    "write": true
+  },
+  "kujo.opencode.starter.inspect": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "components": [
+      "crud-api",
+      "mcp"
+    ],
+    "process": false,
+    "component_entries": {
+      "crud-api": "main.kujo",
+      "mcp": "mcp.kujo"
+    },
+    "text": false,
+    "method": "starter_inspect",
+    "approval": false,
+    "write": false
+  },
+  "kujo.opencode.starter.preview": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "components": [
+      "crud-api",
+      "mcp"
+    ],
+    "process": false,
+    "component_entries": {
+      "crud-api": "main.kujo",
+      "mcp": "mcp.kujo"
+    },
+    "text": false,
+    "method": "starter_preview",
+    "approval": false,
+    "write": false
+  },
+  "kujo.opencode.watchdog.read": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "watchdog_read",
+    "approval": false,
+    "write": false
+  },
+  "kujo.packwrite.pack.init": {
+    "product": "packwrite",
+    "entry": "packwrite.kujo",
+    "args": [
+      "init",
+      {
+        "field": "prompt_file",
+        "path": "file"
+      },
+      {
+        "field": "provider",
+        "flag": "--provider"
+      },
+      {
+        "field": "model",
+        "flag": "--model"
+      },
+      {
+        "field": "output_dir",
+        "flag": "--output",
+        "default": "agent",
+        "path": "relative_output"
+      },
+      {
+        "field": "config",
+        "flag": "--config",
+        "path": "file"
+      },
+      {
+        "field": "overwrite",
+        "flag": "--overwrite",
+        "toggle": true
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
   },
   "kujo.packwrite.pack.summary": {
     "product": "packwrite",
@@ -275,6 +866,159 @@
     "text": false,
     "method": "cli"
   },
+  "kujo.rag.knowledge.ingest": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [
+      "ingest",
+      {
+        "field": "ingest_path",
+        "flag": "--path",
+        "path": "existing"
+      },
+      {
+        "field": "namespace",
+        "flag": "--namespace",
+        "default": "default"
+      },
+      {
+        "field": "recursive",
+        "flag": "--recursive",
+        "default": true
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.rag.knowledge.query": {
+    "product": "rag",
+    "entry": "main.kujo",
+    "args": [
+      "query",
+      {
+        "field": "question",
+        "flag": "--question"
+      },
+      {
+        "field": "namespace",
+        "flag": "--namespace",
+        "default": "default"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": false,
+    "write": false
+  },
+  "kujo.redact.document.sanitize": {
+    "product": "redact",
+    "entry": "redact.kujo",
+    "args": [
+      "sanitize",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      {
+        "field": "policy",
+        "flag": "--policy",
+        "path": "file"
+      },
+      {
+        "field": "audit_dir",
+        "flag": "--audit-dir",
+        "default": ".redact",
+        "path": "output"
+      },
+      {
+        "field": "output_file",
+        "flag": "--out",
+        "path": "output"
+      },
+      {
+        "field": "fail_on_risk",
+        "flag": "--fail-on-risk",
+        "default": "high"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.redact.document.scan": {
+    "product": "redact",
+    "entry": "redact.kujo",
+    "args": [
+      "scan",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      {
+        "field": "policy",
+        "flag": "--policy",
+        "path": "file"
+      },
+      {
+        "field": "audit_dir",
+        "flag": "--audit-dir",
+        "default": ".redact",
+        "path": "output"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.runledger.runs.finish": {
+    "product": "runledger",
+    "entry": "runledger.kujo",
+    "args": [
+      "finish",
+      {
+        "field": "run_id"
+      },
+      {
+        "field": "status",
+        "flag": "--status"
+      },
+      {
+        "field": "verdict",
+        "flag": "--verdict"
+      },
+      "--repo",
+      {
+        "workspace": true
+      },
+      {
+        "field": "ledger_dir",
+        "flag": "--ledger",
+        "default": ".runledger",
+        "path": "directory"
+      },
+      {
+        "field": "notes",
+        "flag": "--notes"
+      }
+    ],
+    "process": true,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
   "kujo.runledger.runs.report": {
     "product": "runledger",
     "entry": "runledger.kujo",
@@ -288,6 +1032,46 @@
     "process": false,
     "text": true,
     "method": "cli"
+  },
+  "kujo.runledger.runs.start": {
+    "product": "runledger",
+    "entry": "runledger.kujo",
+    "args": [
+      "start",
+      {
+        "field": "provider",
+        "flag": "--provider"
+      },
+      {
+        "field": "model",
+        "flag": "--model"
+      },
+      {
+        "field": "task",
+        "flag": "--task"
+      },
+      "--repo",
+      {
+        "workspace": true
+      },
+      {
+        "field": "ledger_dir",
+        "flag": "--ledger",
+        "default": ".runledger",
+        "path": "output"
+      },
+      {
+        "field": "prompt_file",
+        "flag": "--prompt",
+        "path": "file"
+      }
+    ],
+    "process": true,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
   },
   "kujo.runtime.source.check": {
     "product": "",
@@ -304,6 +1088,25 @@
     "text": false,
     "method": "cli"
   },
+  "kujo.runtime.source.run": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "run",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--interpreter",
+      "--isolated-imports",
+      "--untrusted"
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true
+  },
   "kujo.runtime.version.inspect": {
     "product": "",
     "entry": "",
@@ -313,6 +1116,82 @@
     "process": false,
     "text": true,
     "method": "cli"
+  },
+  "kujo.scent.context.pack": {
+    "product": "scent",
+    "entry": "scent.kujo",
+    "args": [
+      "pack",
+      {
+        "field": "task",
+        "flag": "--task"
+      },
+      {
+        "field": "budget",
+        "flag": "--budget",
+        "default": 12000
+      },
+      "--target",
+      "generic",
+      "--json",
+      {
+        "field": "dry_run",
+        "choose": [
+          [
+            "--dry-run"
+          ],
+          [
+            "--out",
+            ".kujo/scent",
+            "--format",
+            "both"
+          ]
+        ]
+      }
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.scout.repository.inspect": {
+    "product": "scout",
+    "entry": "scout.kujo",
+    "args": [
+      {
+        "workspace": true
+      },
+      {
+        "field": "output_dir",
+        "flag": "-o",
+        "default": ".kujo/scout",
+        "path": "output"
+      },
+      {
+        "field": "quick",
+        "flag": "--quick",
+        "default": true,
+        "toggle": true
+      }
+    ],
+    "process": true,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
+  },
+  "kujo.spec.contract.validate": {
+    "product": "spec",
+    "entry": "src/validate.kujo",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "spec_validate",
+    "approval": false,
+    "write": false
   },
   "kujo.tribunal.proposal.validate": {
     "product": "tribunal",
@@ -328,6 +1207,36 @@
     "process": false,
     "text": false,
     "method": "cli"
+  },
+  "kujo.tribunal.review.mock": {
+    "product": "tribunal",
+    "entry": "tribunal.kujo",
+    "args": [
+      "review",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      {
+        "field": "panel",
+        "flag": "--panel",
+        "default": "fast-two-model"
+      },
+      "--mock",
+      {
+        "field": "storage_dir",
+        "flag": "--storage-dir",
+        "default": ".tribunal/runs",
+        "path": "output"
+      }
+    ],
+    "process": true,
+    "text": true,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true,
+    "delete": true
   },
   "kujo.versionseal.records.validate": {
     "product": "versionseal",
@@ -350,6 +1259,26 @@
     "text": false,
     "method": "cli"
   },
+  "kujo.watchdog.service.health": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "watchdog_health",
+    "approval": false,
+    "write": false
+  },
+  "kujo.watchdog.telemetry.record": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "watchdog_record",
+    "approval": true,
+    "write": false
+  },
   "kujo.workcell.definition.inspect": {
     "product": "workcell",
     "entry": "main.kujo",
@@ -369,6 +1298,30 @@
     "process": true,
     "text": false,
     "method": "cli"
+  },
+  "kujo.workcell.definition.run": {
+    "product": "workcell",
+    "entry": "main.kujo",
+    "args": [
+      "run",
+      {
+        "field": "file",
+        "flag": "--file",
+        "path": "file"
+      },
+      "--repo",
+      {
+        "workspace": true
+      },
+      "--no-pull",
+      "--summary"
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "approval": true,
+    "write": true,
+    "random": true
   },
   "kujo.workcell.definition.validate": {
     "product": "workcell",

@@ -12,7 +12,9 @@
 ### Standalone Ability integration
 
 - Provision pinned Kujo products through a single Full profile setup.
-- Run standalone canonical product and runtime bindings through the same gateway and receipt store.
+- Run 79 standalone canonical routes through the same gateway and receipt store.
+- Add request-bound terminal approvals for admitted effects, including single-use consumption and verified receipt export.
+- Add local RAG, pinned starter generation and bounded Foreman repair.
 - Add the pinned Foreman read pack for change analysis, verification planning and release judgment.
 
 ### Candidate hardening

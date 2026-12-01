@@ -19,7 +19,8 @@ export const foremanIds = ['kujo.foreman.change.analyze', 'kujo.foreman.release.
 export const reviewIds = ['kujo.patchbrief.changes.summarize', 'kujo.changebucket.changes.measure', 'kujo.shipcheck.repository.scan'];
 export const standaloneBindings = JSON.parse(await readFile(join(plugin, 'manifests/local-tools.json'), 'utf8'));
 export const standaloneSources = Object.fromEntries(Object.values(standaloneBindings)
-  .filter(binding => binding.product).map(binding => [binding.product, binding.entry]));
+  .flatMap(binding => [...(binding.product ? [[binding.product, binding.entry]] : []), ...Object.entries(binding.component_entries || {})])
+  .filter(([product]) => !['mcp', 'kujo-foreman'].includes(product)));
 export const localIds = [...reviewIds, ...mcpCoreIds, ...foremanIds, ...Object.keys(standaloneBindings)];
 export const sourceEntries = {
   ability: 'packs/repository_review/runtime.kujo',

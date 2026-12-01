@@ -39,9 +39,11 @@
     "kind": "ability",
     "category": "casefile",
     "owner": "casefile",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -86,9 +88,12 @@
     "kind": "ability",
     "category": "dispatch",
     "owner": "dispatch",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -99,9 +104,12 @@
     "kind": "ability",
     "category": "dispatch",
     "owner": "dispatch",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -112,9 +120,12 @@
     "kind": "ability",
     "category": "dispatch",
     "owner": "dispatch",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -125,9 +136,12 @@
     "kind": "ability",
     "category": "dispatch",
     "owner": "dispatch",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -186,9 +200,11 @@
     "kind": "ability",
     "category": "eval",
     "owner": "eval",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -248,9 +264,12 @@
     "kind": "ability",
     "category": "foreman",
     "owner": "kujo-foreman",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -260,10 +279,13 @@
     "title": "Execute a verification check",
     "kind": "ability",
     "category": "foreman",
-    "owner": "kujo-foreman",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "workcell",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -289,10 +311,13 @@
     "title": "Format Kujo source",
     "kind": "ability",
     "category": "hermes",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -351,9 +376,12 @@
     "kind": "ability",
     "category": "hermes",
     "owner": "mcp",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -364,9 +392,11 @@
     "kind": "ability",
     "category": "howl",
     "owner": "howl",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -394,9 +424,12 @@
     "kind": "ability",
     "category": "kennel",
     "owner": "kennel",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -439,9 +472,11 @@
     "kind": "ability",
     "category": "lens",
     "owner": "lens",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -485,9 +520,12 @@
     "kind": "ability",
     "category": "muzzle",
     "owner": "muzzle",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -497,11 +535,13 @@
     "title": "Run Agents SDK offline examples",
     "kind": "ability",
     "category": "opencode",
-    "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "agents-sdk",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -538,9 +578,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -551,9 +594,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -564,9 +610,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -577,9 +626,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -590,9 +642,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -602,10 +657,13 @@
     "title": "Submit a Leash intervention",
     "kind": "ability",
     "category": "opencode",
-    "owner": "leash",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-opencode",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -615,10 +673,13 @@
     "title": "Inspect Leash configuration",
     "kind": "ability",
     "category": "opencode",
-    "owner": "leash",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-opencode",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -628,11 +689,13 @@
     "title": "Generate guarded repository MCP scaffold",
     "kind": "ability",
     "category": "opencode",
-    "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "mcp",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -642,11 +705,13 @@
     "title": "Preview repository MCP generation",
     "kind": "ability",
     "category": "opencode",
-    "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "mcp",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -657,9 +722,11 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "runledger",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -671,10 +738,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -733,10 +802,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -747,10 +818,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -761,10 +834,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -774,10 +849,13 @@
     "title": "Read configured Watchdog telemetry",
     "kind": "ability",
     "category": "opencode",
-    "owner": "watchdog",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-opencode",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -788,9 +866,12 @@
     "kind": "ability",
     "category": "packwrite",
     "owner": "packwrite",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -850,9 +931,12 @@
     "kind": "ability",
     "category": "rag",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -863,9 +947,12 @@
     "kind": "ability",
     "category": "rag",
     "owner": "rag",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -876,9 +963,11 @@
     "kind": "ability",
     "category": "redact",
     "owner": "redact",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -890,9 +979,11 @@
     "kind": "ability",
     "category": "redact",
     "owner": "redact",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -904,9 +995,11 @@
     "kind": "ability",
     "category": "runledger",
     "owner": "runledger",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -934,9 +1027,11 @@
     "kind": "ability",
     "category": "runledger",
     "owner": "runledger",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -963,10 +1058,13 @@
     "title": "Run Kujo source",
     "kind": "ability",
     "category": "runtime",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -993,8 +1091,8 @@
     "kind": "ability",
     "category": "scent",
     "owner": "scent",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1009,8 +1107,8 @@
     "kind": "ability",
     "category": "scout",
     "owner": "scout",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
       "essentials",
       "review",
@@ -1043,8 +1141,8 @@
     "kind": "ability",
     "category": "spec",
     "owner": "spec",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1075,9 +1173,11 @@
     "kind": "ability",
     "category": "tribunal",
     "owner": "tribunal",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -1104,10 +1204,13 @@
     "title": "Check local Watchdog",
     "kind": "ability",
     "category": "watchdog",
-    "owner": "watchdog",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -1117,10 +1220,12 @@
     "title": "Record Watchdog telemetry",
     "kind": "ability",
     "category": "watchdog",
-    "owner": "watchdog",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -1148,9 +1253,12 @@
     "kind": "ability",
     "category": "workcell",
     "owner": "workcell",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]

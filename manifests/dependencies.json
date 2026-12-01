@@ -214,6 +214,106 @@
       "tree_sha256": "01ecc6d8be8a225e82f985e1e5471ea994c23943af55f8ebe152ef2db8a93574",
       "tree_files": 270,
       "tree_bytes": 1827908
+    },
+    "casefile": {
+      "revision": "92e1d9bee2faaba322476e82dcea7510850885e0",
+      "url": "https://codeload.github.com/kujolang/casefile/tar.gz/92e1d9bee2faaba322476e82dcea7510850885e0",
+      "sha256": "5d2c653c6e8756eb54102c01ef7ab23af09dbea461146085ac82528de6a94e72",
+      "asset": "casefile.tar.gz",
+      "bytes": 41537,
+      "tree_sha256": "dc1645fbf114abf9f773262c67a9a360769be82e3e39bfe72273983e763d2768",
+      "tree_files": 37,
+      "tree_bytes": 139426
+    },
+    "eval": {
+      "revision": "8b9647cbe359747779aaf8a23d6e75784dad5b6e",
+      "url": "https://codeload.github.com/kujolang/eval/tar.gz/8b9647cbe359747779aaf8a23d6e75784dad5b6e",
+      "sha256": "2b195da076733b2bbc97924d5ec02b4e29469a219693dc215bc429d469071384",
+      "asset": "eval.tar.gz",
+      "bytes": 231551,
+      "tree_sha256": "5ad3e82a15bc721fb49c202c5ce4968f71a9f7ddee50d11b37f293c2169102d8",
+      "tree_files": 157,
+      "tree_bytes": 1042517
+    },
+    "muzzle": {
+      "revision": "2d508d338537a25f000170c8bb4dc10ef3d75aeb",
+      "url": "https://codeload.github.com/kujolang/muzzle/tar.gz/2d508d338537a25f000170c8bb4dc10ef3d75aeb",
+      "sha256": "30c3b9c9fb2588c3edda059b371f174291855d81f44e1d53ba6e43e23ac10948",
+      "asset": "muzzle.tar.gz",
+      "bytes": 214105,
+      "tree_sha256": "631a5a13ad9077100664e85a17091ca95f7f483a3f58483345c7880198a0c5f1",
+      "tree_files": 130,
+      "tree_bytes": 1119096
+    },
+    "rag": {
+      "revision": "befd4cba7dc3071840a5324b3a6a950583d6f34c",
+      "url": "https://codeload.github.com/kujolang/rag/tar.gz/befd4cba7dc3071840a5324b3a6a950583d6f34c",
+      "sha256": "b8bc74e8f0a50dc91c5766e81a7a6a82a44162f2feaa11ee4b0878d5da9479a6",
+      "asset": "rag.tar.gz",
+      "bytes": 389432,
+      "tree_sha256": "3bd2795b98a15ec1d2b1605fd70b9c4aef4afc6e0385d83fe1395ff006202bbe",
+      "tree_files": 353,
+      "tree_bytes": 1763959
+    },
+    "redact": {
+      "revision": "8bb7a0c251a82044320b42654e22a5371b76a9f6",
+      "url": "https://codeload.github.com/kujolang/redact/tar.gz/8bb7a0c251a82044320b42654e22a5371b76a9f6",
+      "sha256": "10ecc2b88c14d60f843edb3dd91c8f2f5df9056f681f76be31627b7809dca1cd",
+      "asset": "redact.tar.gz",
+      "bytes": 78597,
+      "tree_sha256": "b76e7d74653b077b1ca1031b0ea3197b58dba07b914215d4a3f3e0f0d2bd6b89",
+      "tree_files": 86,
+      "tree_bytes": 268084
+    },
+    "scent": {
+      "revision": "d71da6cbb6f4a1fb9d438743a4ad9e00614da266",
+      "url": "https://codeload.github.com/kujolang/scent/tar.gz/d71da6cbb6f4a1fb9d438743a4ad9e00614da266",
+      "sha256": "54c27c7adec07d06f7c314fca9ef978ac24caca20a39025afd1f2859a618a1c7",
+      "asset": "scent.tar.gz",
+      "bytes": 58292,
+      "tree_sha256": "d48b469df4f5977dda7f9fbccb264ea0bb56c261b4cff15b640851373b8c2822",
+      "tree_files": 26,
+      "tree_bytes": 223654
+    },
+    "scout": {
+      "revision": "6c3bcc4efe44f42419ac55259c44b19eabfddf29",
+      "url": "https://codeload.github.com/kujolang/scout/tar.gz/6c3bcc4efe44f42419ac55259c44b19eabfddf29",
+      "sha256": "92255de71e5e1b63c2cafcf873951068f05e8f3b1674ebbc8b6eeda09788f5b3",
+      "asset": "scout.tar.gz",
+      "bytes": 123447,
+      "tree_sha256": "b974bec6eda545381083c5fb30d9545f32560999d235042fa67a750912b86832",
+      "tree_files": 205,
+      "tree_bytes": 500721
+    },
+    "spec": {
+      "revision": "cd548f629dfdb59089217955dc0f4fa9ce9abf72",
+      "url": "https://codeload.github.com/kujolang/spec/tar.gz/cd548f629dfdb59089217955dc0f4fa9ce9abf72",
+      "sha256": "9590edb0bc51750e660a7a610c91da4af23fd4874e470713378b6f4653f4d8d7",
+      "asset": "spec.tar.gz",
+      "bytes": 166050,
+      "tree_sha256": "2f1d60d28c0d22590998bf0f0bd0c3579e5a68285b4bc8c9b7283cbadd5d66e0",
+      "tree_files": 114,
+      "tree_bytes": 932198
+    },
+    "agents-sdk": {
+      "revision": "70cd1fb780cf102dd4d09d2d5ba4d24a85ce462c",
+      "url": "https://codeload.github.com/kujolang/agents-sdk/tar.gz/70cd1fb780cf102dd4d09d2d5ba4d24a85ce462c",
+      "sha256": "778ce21b6e838c67fe2d3418629029d35a098f48f0daf21209a402ffde2efbb6",
+      "asset": "agents-sdk.tar.gz",
+      "bytes": 250544,
+      "tree_sha256": "751325b46ee92d4933536b9569780d928bcda49dabb86911f1e821c441585846",
+      "tree_files": 161,
+      "tree_bytes": 1168011
+    },
+    "crud-api": {
+      "revision": "e96eea1d17d7984f4013815a1f901f9eb6e8feac",
+      "url": "https://codeload.github.com/kujolang/crud-api/tar.gz/e96eea1d17d7984f4013815a1f901f9eb6e8feac",
+      "sha256": "38fa1559f7fa27ba454848fe068c5d07ea83347a49425f6e6dae9ace03ff14a4",
+      "asset": "crud-api.tar.gz",
+      "bytes": 92784,
+      "tree_sha256": "7f1b349960242b47c25ca9b4b1461de2f435ff0346f9aaadee8d204d53c9ef68",
+      "tree_files": 66,
+      "tree_bytes": 397691
     }
   }
 }

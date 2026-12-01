@@ -6,10 +6,11 @@ import { copyFile, cp, lstat, mkdir, mkdtemp, realpath, rename, rm, rmdir, write
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createInterface } from 'node:readline/promises';
 import { parseArgs, promisify } from 'node:util';
 import {
   artifactDirectory, base, gitUsesCheckout, lock, modes, plugin, privateDirectory,
-  profiles, readOwnedFile, reviewIds, runtimeUnchanged, safePath, sourceEntries, standaloneSources, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspaceConfigLimit, workspacePaths,
+  profiles, readOwnedFile, reviewIds, runtimeUnchanged, safePath, sha, sourceEntries, standaloneSources, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspaceConfigLimit, workspacePaths,
 } from '../host/platform.mjs';
 
 const run = promisify(execFile);
@@ -72,7 +73,7 @@ async function installArtifact(pin, entry, runtime = false) {
 async function plan(ship, mcpCore, foreman, tools) {
   const pin = lock.runtimes[target];
   if (!pin) throw new Error(`Unsupported local execution target: ${target}.`);
-  const sources = Object.entries(sourceEntries).filter(([repo]) => (repo !== 'shipcheck' || ship) && (repo !== 'mcp' || mcpCore) && (repo !== 'kujo-foreman' || foreman) && (!Object.hasOwn(standaloneSources, repo) || tools));
+  const sources = Object.entries(sourceEntries).filter(([repo]) => (repo !== 'shipcheck' || ship) && (repo !== 'mcp' || mcpCore || tools) && (repo !== 'kujo-foreman' || foreman || tools) && (!Object.hasOwn(standaloneSources, repo) || tools));
   const [reuse, states] = await Promise.all([
     verifyRuntime(),
     Promise.all(sources.map(([repo, entry]) => sourceState(repo, entry, true))),
@@ -251,6 +252,7 @@ async function main() {
   if (!command || command === 'help') {
     return { commands: ['plan [--ship] [--mcp-core] [--foreman] [--tools]', 'setup --workspace /absolute/trusted/repo [--ship] [--mcp-core] [--foreman] [--tools] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin', 'update-plugin',
+      'approve --workspace /absolute/trusted/repo --invocation-id ID',
       'register-workspace --workspace /absolute/trusted/repo', 'unregister-workspace --workspace /absolute/trusted/repo',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
   }
@@ -267,6 +269,41 @@ async function main() {
     const remove = command === 'unregister-workspace';
     if (!remove) await workspaceConfig(checkout);
     return configureWorkspaceMcp(plugin, checkout.root, remove);
+  }
+  if (command === 'approve') {
+    if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error('Approval requires an operator terminal.');
+    if (!values.workspace || !/^[0-9]{13}-[a-f0-9-]{36}$/.test(values['invocation-id'] || '')) {
+      throw new Error('Specify --workspace and the pending --invocation-id.');
+    }
+    const token = values['invocation-id'];
+    const checkout = await trustedGitDirectory(resolve(values.workspace));
+    const config = await workspaceConfig(checkout);
+    const directory = await privateDirectory(join(config.state, 'approvals'));
+    const raw = await readOwnedFile(join(directory, token + '.json'), 131072, 0o077, 'Pending Ability approval');
+    const packet = JSON.parse(raw);
+    if (packet.request_id !== token || packet.workspace_identity !== checkout.identity ||
+        packet.workspace !== checkout.root || !Number.isSafeInteger(packet.expires_at_ms) || Date.now() >= packet.expires_at_ms) {
+      throw new Error('The pending Ability request expired or its checkout changed.');
+    }
+    await privateDirectory(join(config.state, 'consumed'));
+    try {
+      await lstat(join(config.state, 'consumed', token + '.json'));
+      throw new Error('This approval was already consumed. Look up its execution evidence.');
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    console.log(JSON.stringify({ ability: packet.ability_id, workspace: packet.workspace, effects: packet.effects, input: packet.input, plan: packet.plan }, null, 2));
+    const terminal = createInterface({ input: process.stdin, output: process.stdout });
+    let answer;
+    try { answer = await terminal.question('Type APPROVE to run this exact invocation once. '); }
+    finally { terminal.close(); }
+    if (answer !== 'APPROVE') return { ok: false, code: 'operator_declined' };
+    const { createGateway } = await import('../host/gateway.mjs');
+    const result = await createGateway()('kujo_execute', { id: packet.ability_id, input: packet.input },
+      [{ uri: pathToFileURL(checkout.root).href }], () => false, () => false,
+      { request_id: token, digest: sha(raw) });
+    if (!result.ok) process.exitCode = 1;
+    return result;
   }
   if (command === 'demo') {
     if (!values.workspace) throw new Error('Specify --workspace.');

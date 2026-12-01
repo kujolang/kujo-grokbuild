@@ -1,0 +1,126 @@
+from catalog import failure, load_json, value
+
+func snapshot(root) {
+    pending := [""]
+    paths := []
+    files := []
+    total := 0
+    while len(pending) > 0 {
+        relative := pending[len(pending) - 1]
+        next := []
+        i := 0
+        while i < len(pending) - 1 {next = push(next, pending[i]);i = i + 1}
+        pending = next
+        for item in list_dir(root + "/" + relative) {
+            file := relative + item
+            full := root + "/" + file
+            if contains([".git", "node_modules", "kennel_packages"], item)||path_is_symlink(full) {
+                return failure("starter_project_scope", "A canonical starter included an unsupported path.")
+            }
+            if path_is_dir(full) {
+                if len(paths) >= 128||len(split(file, "/")) > 8 {return failure("starter_limit", "The starter exceeds the inventory limit.")}
+                paths = push(paths, file)
+                pending = push(pending, file + "/")
+            } else {
+                bytes := read_file_beneath(root, file, 65536)
+                total = total + byte_length(bytes)
+                if len(files) >= 64||total > 262144 {return failure("starter_limit", "The starter exceeds the inventory limit.")}
+                files = push(files, {"path": file, "sha256": sha256(bytes), "content": bytes})
+            }
+        }
+    }
+    return {"ok": true, "directories": paths, "files": files, "total_bytes": total}
+}
+
+func parent_dirs(root, path) {
+    cursor := root
+    parts := split(path, "/")
+    i := 0
+    while i < len(parts) - 1 {
+        cursor = cursor + "/" + parts[i]
+        if path_is_dir(cursor) == false {create_dir(cursor)}
+        i = i + 1
+    }
+}
+
+export func run_starter(req, binding, input, destination, execute_child) {
+    name := input["name"]
+    kind := input["kind"]
+    if regex_match(name, "^[a-z][a-z0-9_-]{0,63}$") == false||destination == "" {
+        return failure("starter_destination", "Select a valid project name and contained destination.")
+    }
+    method := binding["method"]
+    if method != "starter_inspect"&&path_exists(destination) {return failure("starter_destination_exists", "Choose a new destination.")}
+    entry := "src/main.kujo"
+    component := {}
+    temp := req["config"]["state"] + "/home/starter-" + req["invocation_id"]
+    root := temp + "/" + name
+    if create_dir(temp) == false {return failure("starter_prepare", "Could not establish private starter staging.")}
+    if kind == "api"||kind == "mcp" {
+        product := "mcp"
+        entry = "server.kujo"
+        if kind == "api" {product = "crud-api";entry = "main.kujo"}
+        index := load_json(req["plugin"], "manifests/starter-components.json", 65536)
+        component = value(index, product, {})
+        if len(component) == 0||has_key(req["pack"], product) == 0 {
+            return failure("starter_component_unavailable", "The pinned canonical starter component is unavailable.")
+        }
+        if create_dir(root) == false {return failure("starter_prepare", "Could not create the staged project.")}
+        for path in component["files"] {
+            parent_dirs(root, path)
+            data := read_file_beneath(req["pack"][product], path, 65536)
+            if write_file_atomic_beneath(root, path, data, false) != true {return failure("starter_copy", "The canonical component could not be staged.")}
+        }
+    } else {
+        args := ["init", "--dir", root, "--name", name]
+        if kind == "agent" {
+            args = ["agent", "new", name, "--dir", root, "--profile", "basic", "--provider", "fixture", "--no-git", "--json"]
+        }
+        created := execute_child(req, binding, temp, args)
+        if created["ok"] == false||created["exit_code"] != 0 {
+            return failure("starter_generator", "The canonical Kujo starter generator did not complete.")
+        }
+    }
+    inventory := snapshot(root)
+    if inventory["ok"] == false {return inventory}
+    if path_is_file(root + "/" + entry) == false {return failure("starter_entry", "The canonical starter entry point is missing.")}
+    hashes := []
+    for record in inventory["files"] {hashes = push(hashes, {"path": record["path"], "sha256": record["sha256"]})}
+    provenance := {"runtime_sha256": req["pack"]["runtime_sha256"], "component": component}
+    digest := sha256(to_json({"kind": kind, "name": name, "provenance": provenance,
+        "directories": inventory["directories"], "files": hashes}))
+    if method == "starter_preview" {
+        return {"ok": true, "result": {"kind": kind, "name": name, "digest": digest, "entrypoint": entry,
+                "files": inventory["files"], "directories": inventory["directories"], "provenance": provenance,
+                "creation_input": {"kind": kind, "name": name, "output_dir": value(input, "output_dir", name), "digest": digest}}}
+    }
+    if input["digest"] != digest {return failure("starter_changed", "The pinned starter differs from its reviewed preview.")}
+    if method == "starter_inspect" {
+        files := []
+        matches := 0
+        for original in hashes {
+            status := "missing"
+            try {
+                rendered := read_file_beneath(destination, original["path"], 65536)
+                status = "changed"
+                if sha256(rendered) == original["sha256"] {status = "matching";matches = matches + 1}
+            } except error {}
+            files = push(files, {"path": original["path"], "status": status})
+        }
+        return {"ok": true, "result": {"digest": digest, "complete": matches == len(hashes), "files": files}}
+    }
+    state := req["config"]["state"]
+    claim := "consumed/starter-" + sha256(destination) + ".json"
+    if write_file_atomic_beneath(state, claim, to_json({"invocation_id": req["invocation_id"]}), false) != true||
+    path_exists(destination)||create_dir(destination) == false {
+        return failure("starter_claim", "This destination exists or is reserved by an earlier starter operation.")
+    }
+    for record in inventory["files"] {
+        parent_dirs(destination, record["path"])
+        if write_file_atomic_beneath(destination, record["path"], record["content"], false) != true {
+            return failure("starter_partial", "A partial starter was retained. Inspect it before taking recovery action.")
+        }
+    }
+    return {"ok": true, "result": {"entrypoint": destination + "/" + entry, "digest": digest, "files": hashes,
+            "artifacts": [destination]}}
+}

@@ -44,12 +44,14 @@
     "category": "casefile",
     "owner": "casefile",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "casefile",
     "hermes_baseline": true
   },
@@ -97,11 +99,14 @@
     "category": "dispatch",
     "owner": "dispatch",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "dispatch",
     "hermes_baseline": false
   },
@@ -112,11 +117,14 @@
     "category": "dispatch",
     "owner": "dispatch",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "dispatch",
     "hermes_baseline": false
   },
@@ -127,11 +135,14 @@
     "category": "dispatch",
     "owner": "dispatch",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "dispatch",
     "hermes_baseline": false
   },
@@ -142,11 +153,14 @@
     "category": "dispatch",
     "owner": "dispatch",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "dispatch",
     "hermes_baseline": true
   },
@@ -211,12 +225,14 @@
     "category": "eval",
     "owner": "eval",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "eval",
     "hermes_baseline": true
   },
@@ -281,11 +297,14 @@
     "category": "foreman",
     "owner": "kujo-foreman",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "kujo-foreman",
     "hermes_baseline": false
   },
@@ -294,14 +313,17 @@
     "kind": "ability",
     "title": "Execute a verification check",
     "category": "foreman",
-    "owner": "kujo-foreman",
+    "owner": "workcell",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "kujo-foreman",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
+    "dependency": "workcell",
     "hermes_baseline": false
   },
   {
@@ -327,14 +349,17 @@
     "kind": "ability",
     "title": "Format Kujo source",
     "category": "hermes",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -398,11 +423,14 @@
     "category": "hermes",
     "owner": "mcp",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "mcp",
     "hermes_baseline": true
   },
@@ -413,12 +441,14 @@
     "category": "howl",
     "owner": "howl",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "howl",
     "hermes_baseline": true
   },
@@ -447,11 +477,14 @@
     "category": "kennel",
     "owner": "kennel",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "kennel",
     "hermes_baseline": true
   },
@@ -498,12 +531,14 @@
     "category": "lens",
     "owner": "lens",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "lens",
     "hermes_baseline": true
   },
@@ -550,11 +585,14 @@
     "category": "muzzle",
     "owner": "muzzle",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "muzzle",
     "hermes_baseline": true
   },
@@ -563,15 +601,17 @@
     "kind": "ability",
     "title": "Run Agents SDK offline examples",
     "category": "opencode",
-    "owner": "kujo-opencode",
+    "owner": "agents-sdk",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": null,
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
+    "dependency": "agents-sdk",
     "hermes_baseline": false
   },
   {
@@ -611,11 +651,14 @@
     "category": "opencode",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -626,11 +669,14 @@
     "category": "opencode",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -641,11 +687,14 @@
     "category": "opencode",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -656,11 +705,14 @@
     "category": "opencode",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -671,11 +723,14 @@
     "category": "opencode",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -684,14 +739,17 @@
     "kind": "ability",
     "title": "Submit a Leash intervention",
     "category": "opencode",
-    "owner": "leash",
+    "owner": "kujo-opencode",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "leash",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
+    "dependency": null,
     "hermes_baseline": false
   },
   {
@@ -699,14 +757,17 @@
     "kind": "ability",
     "title": "Inspect Leash configuration",
     "category": "opencode",
-    "owner": "leash",
+    "owner": "kujo-opencode",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "leash",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": false
   },
   {
@@ -714,15 +775,17 @@
     "kind": "ability",
     "title": "Generate guarded repository MCP scaffold",
     "category": "opencode",
-    "owner": "kujo-opencode",
+    "owner": "mcp",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": null,
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": "mcp",
     "hermes_baseline": false
   },
   {
@@ -730,15 +793,17 @@
     "kind": "ability",
     "title": "Preview repository MCP generation",
     "category": "opencode",
-    "owner": "kujo-opencode",
+    "owner": "mcp",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": null,
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": "mcp",
     "hermes_baseline": false
   },
   {
@@ -748,12 +813,14 @@
     "category": "opencode",
     "owner": "runledger",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "runledger",
     "hermes_baseline": false
   },
@@ -764,12 +831,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -834,12 +903,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -850,12 +921,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -866,12 +939,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -880,14 +955,17 @@
     "kind": "ability",
     "title": "Read configured Watchdog telemetry",
     "category": "opencode",
-    "owner": "watchdog",
+    "owner": "kujo-opencode",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "watchdog",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
+    "dependency": null,
     "hermes_baseline": false
   },
   {
@@ -897,11 +975,14 @@
     "category": "packwrite",
     "owner": "packwrite",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "packwrite",
     "hermes_baseline": true
   },
@@ -967,11 +1048,14 @@
     "category": "rag",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "rag",
     "hermes_baseline": true
   },
@@ -982,11 +1066,14 @@
     "category": "rag",
     "owner": "rag",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "rag",
     "hermes_baseline": true
   },
@@ -997,12 +1084,14 @@
     "category": "redact",
     "owner": "redact",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "redact",
     "hermes_baseline": true
   },
@@ -1013,12 +1102,14 @@
     "category": "redact",
     "owner": "redact",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "redact",
     "hermes_baseline": true
   },
@@ -1029,12 +1120,14 @@
     "category": "runledger",
     "owner": "runledger",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "runledger",
     "hermes_baseline": true
   },
@@ -1063,12 +1156,14 @@
     "category": "runledger",
     "owner": "runledger",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "runledger",
     "hermes_baseline": true
   },
@@ -1095,14 +1190,17 @@
     "kind": "ability",
     "title": "Run Kujo source",
     "category": "runtime",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -1136,8 +1234,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "scent",
     "hermes_baseline": true
   },
@@ -1155,8 +1253,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "scout",
     "hermes_baseline": true
   },
@@ -1192,8 +1290,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "spec",
     "hermes_baseline": true
   },
@@ -1222,12 +1320,14 @@
     "category": "tribunal",
     "owner": "tribunal",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "tribunal",
     "hermes_baseline": true
   },
@@ -1254,14 +1354,17 @@
     "kind": "ability",
     "title": "Check local Watchdog",
     "category": "watchdog",
-    "owner": "watchdog",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "watchdog",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -1269,15 +1372,17 @@
     "kind": "ability",
     "title": "Record Watchdog telemetry",
     "category": "watchdog",
-    "owner": "watchdog",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
-    "dependency": "watchdog",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -1305,11 +1410,14 @@
     "category": "workcell",
     "owner": "workcell",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported but not yet verified",
     "dependency": "workcell",
     "hermes_baseline": true
   },

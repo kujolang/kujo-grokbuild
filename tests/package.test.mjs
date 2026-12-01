@@ -60,14 +60,15 @@ test('parity inventory covers every Hermes entry and preserves source schema var
   assert.equal(catalog.filter(item => item.kind === 'workflow').length, 44);
   assert.equal(catalog.filter(item => item.kind === 'factory').length, 5);
 });
-test('every standalone command resolves to an audited read contract and pinned product', async () => {
+test('standalone commands use audited effects and pinned products', async () => {
   const bindings = await json('manifests/local-tools.json');
   const parity = await json('manifests/parity.json');
   const pins = await json('manifests/dependencies.json');
   for (const [id, binding] of Object.entries(bindings)) {
     const row = parity.abilities.find(item => item.id === id);
     assert.equal(row.execution, 'standalone', id);
-    assert.ok(row.source_variants[0].definition.effects.every(effect => effect.kind === 'read'), id);
+    const effectful = row.source_variants[0].definition.effects.some(effect => effect.kind !== 'read');
+    assert.equal(Boolean(binding.approval), effectful, id);
     if (binding.product) assert.ok(pins.sources[binding.product], id);
   }
   assert.equal(parity.abilities.filter(row => row.execution === 'standalone').length, Object.keys(bindings).length);

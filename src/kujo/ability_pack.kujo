@@ -1,5 +1,6 @@
 from catalog import failure, find, load_json, permitted, public_ability, value
-from receipts import receipt_envelope
+from local_approval import approval_request, bind_operator_approval, local_services
+from receipts import read_receipt, receipt_envelope
 from src.registry import list_ability_definitions
 from src.runtime import execute_ability
 
@@ -48,18 +49,34 @@ export func invoke_pack(req, binding, registry, policy) {
         "surface": "sdk", "request_id": req["invocation_id"], "trace_id": req["session_id"],
         "idempotency_key": "", "approval": {}, "metadata": {}
     }
-    result := execute_ability(registry["registry"], invocation, {
-        "policy": policy,
-        "audit": audit_writer(config)
-    })
+    operator := value(req, "operator", {})
+    if len(operator) > 0 {
+        invocation["idempotency_key"] = value(input, "idempotency_key", operator["request_id"])
+        invocation["approval"] = bind_operator_approval(req, invocation, definition)
+        if len(invocation["approval"]) == 0 {
+            return failure("operator_approval_changed", "The pending approval expired or its exact invocation changed.")
+        }
+    }
+    services := local_services(config)
+    services["policy"] = policy
+    services["audit"] = audit_writer(config)
+    result := execute_ability(registry["registry"], invocation, services)
     if has_key(result, "receipt") == 0 {
         return {"ok": false, "code": value(result, "code", "ability_failed"),
             "message": "Canonical Ability returned no receipt. Check local evidence before retrying.",
             "invocation_id": req["invocation_id"]}
     }
+    if value(result, "replayed", false) {
+        prior := read_receipt(config, result["receipt"]["invocation_id"], false)
+        if prior["ok"] {return {"ok": result["ok"], "replayed": true, "evidence": prior["evidence"]}}
+        return failure("local_replay_unconfirmed", "A prior invocation exists. Inspect its retained evidence before retrying.")
+    }
     retained := receipt_envelope(config, result["receipt"], req["pack"]["revisions"], input)
     if retained["ok"] == false {return retained}
     response := {"ok": result["ok"], "evidence": retained["evidence"]}
+    if binding == "standalone"&&result["receipt"]["status"] == "approval_required"&&len(operator) == 0 {
+        response["approval_request"] = approval_request(req, invocation, definition)
+    }
     if binding == "standalone"&&result["ok"]&&byte_length(to_json(result["receipt"]["result"])) <= 8192 {
         response["result"] = result["receipt"]["result"]
     }

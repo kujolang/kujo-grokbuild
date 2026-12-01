@@ -1,0 +1,131 @@
+from catalog import failure, value
+
+func corpus(root) {
+    todo := [""]
+    files := []
+    bytes := 0
+    entries := 0
+    while len(todo) > 0 {
+        relative := todo[0]
+        more := []
+        i := 1
+        while i < len(todo) {more = push(more, todo[i]);i = i + 1}
+        todo = more
+        for entry in list_dir(root + "/" + relative) {
+            entries = entries + 1
+            if entries > 2048 {return failure("knowledge_limit", "Select a smaller corpus.")}
+            if starts_with(entry, ".")||contains(["node_modules", "dist", "vendor"], entry) {continue}
+            name := relative + entry
+            full := root + "/" + name
+            if path_is_symlink(full) {return failure("knowledge_symlink", "The corpus contains a symbolic link.")}
+            if path_is_dir(full) {todo = push(todo, name + "/");continue}
+            if path_is_file(full) == false||
+            regex_match(to_lower(entry), "\\.(md|markdown|txt|kujo)$") == false {continue}
+            text := read_file_beneath(root, name, 262144)
+            size := byte_length(text)
+            bytes = bytes + size
+            if bytes > 8388608||len(files) >= 128 {return failure("knowledge_limit", "Choose at most 128 text files totaling 8 MiB.")}
+            files = push(files, {"path": name, "sha256": sha256(text), "bytes": size})
+        }
+    }
+    if len(files) == 0 {return failure("knowledge_empty", "No supported text files were found.")}
+    return {"ok": true, "files": files, "bytes": bytes}
+}
+
+export func knowledge_preview(req, folder, name, relative) {
+    try {
+        result := corpus(folder)
+        if result["ok"] == false {return result}
+        manifest := {"schema": "kujo.grokbuild.knowledge/v1", "name": name, "path": relative,
+            "files": result["files"], "provenance": req["pack"]["revisions"]}
+        digest := sha256(to_json(manifest))
+        manifest["digest"] = digest
+        manifest["bytes"] = result["bytes"]
+        manifest["index_input"] = {"name": name, "path": relative, "digest": digest}
+        return {"ok": true, "result": manifest}
+    } except error {return failure("knowledge_read", "The selected corpus exceeded the read boundary or changed.")}
+}
+
+func copy_selection(source, target, files) {
+    for item in files {
+        name := item["path"]
+        raw := read_file_beneath(source, name, 262144)
+        if sha256(raw) != item["sha256"] {return false}
+        segments := split(name, "/")
+        parent := target
+        i := 0
+        while i < len(segments) - 1 {
+            parent = parent + "/" + segments[i]
+            if path_is_dir(parent) == false {create_dir(parent)}
+            i = i + 1
+        }
+        if write_file_atomic_beneath(target, name, raw, false) != true {return false}
+    }
+    return true
+}
+
+func lookup(config, name) {
+    try {
+        data := parse_json(read_file_beneath(config["state"], "home/knowledge-" + name + ".json", 1048576))
+        if data["name"] != name||data["workspace_identity"] != config["workspace_identity"]||
+        regex_match(data["directory"], "^knowledge-[0-9]{13}-[a-f0-9-]{36}$") == false {
+            return failure("knowledge_identity", "The index belongs to another checkout or has an invalid identity.")
+        }
+        raw := read_file_beneath(config["state"], "home/" + data["directory"] + "/index.json", 8388608)
+        if sha256(raw) != data["index_sha256"] {return failure("knowledge_integrity", "The stored index changed.")}
+        return {"ok": true, "record": data, "root": config["state"] + "/home/" + data["directory"]}
+    } except error {return failure("knowledge_unavailable", "No intact published index is available.")}
+}
+
+export func knowledge_run(req, binding, input, root, invoke_child) {
+    method := binding["method"]
+    name := value(input, "name", "default")
+    relative := value(input, "path", "docs")
+    if regex_match(name, "^[a-z][a-z0-9_-]{0,63}$") == false {
+        return failure("knowledge_name", "Choose a valid knowledge index name.")
+    }
+    config := req["config"]
+    if method == "knowledge_preview"||method == "knowledge_index" {
+        if root == "" {return failure("local_tool_path", "Choose a contained corpus directory.")}
+        preview := knowledge_preview(req, root, name, relative)
+        if preview["ok"] == false||method == "knowledge_preview" {return preview}
+        manifest := preview["result"]
+        if manifest["digest"] != input["digest"] {
+            return failure("knowledge_changed", "The corpus differs from the approved preview.")
+        }
+        directory := "knowledge-" + req["invocation_id"]
+        target := config["state"] + "/home/" + directory
+        if create_dir(target) == false||create_dir(target + "/corpus") == false||
+        copy_selection(root, target + "/corpus", manifest["files"]) == false {
+            return failure("knowledge_snapshot", "Could not retain the exact approved corpus snapshot.")
+        }
+        indexed := invoke_child(req, binding, target, ["ingest", "--path", "corpus", "--recursive", "true"])
+        if indexed["ok"] == false||indexed["exit_code"] != 0||type(indexed["data"]) != "dict" {
+            return failure("knowledge_index_failed", "The canonical RAG command did not produce an index.")
+        }
+        summary := value(indexed["data"], "summary", {})
+        if value(summary, "chunks", 0) <= 0 {
+            return failure("knowledge_index_failed", "The canonical RAG command did not produce an index.")
+        }
+        index := read_file_beneath(target, "index.json", 8388608)
+        record := {"name": name, "directory": directory, "workspace_identity": config["workspace_identity"],
+            "index_sha256": sha256(index), "digest": manifest["digest"], "summary": summary, "path": relative}
+        if write_file_atomic_beneath(config["state"], "home/knowledge-" + name + ".json", to_json(record), true) != true {
+            return failure("knowledge_publish", "The prior published index remains authoritative.")
+        }
+        return {"ok": true, "result": {"state": "indexed", "name": name, "summary": summary, "digest": manifest["digest"]}}
+    }
+    current := lookup(config, name)
+    if method == "knowledge_status"||method == "knowledge_recover" {
+        status := "unavailable"
+        if current["ok"] {status = "available"}
+        return {"ok": true, "result": {"state": status, "name": name, "active": value(current, "record", {}),
+                "publication": "atomic", "recovery_needed": current["ok"] == false}}
+    }
+    if current["ok"] == false {return current}
+    queried := invoke_child(req, binding, current["root"], ["query", "--question", input["question"]])
+    if queried["ok"] == false||queried["exit_code"] != 0||type(queried["data"]) != "dict" {
+        return failure("knowledge_query_failed", "The canonical local RAG query did not complete.")
+    }
+    return {"ok": true, "result": queried["data"]}
+}

@@ -49,7 +49,7 @@ export func receipt_summary(receipt, digest, details) {
         "ability_version": receipt["ability_version"],
         "definition_digest": receipt["definition_digest"],
         "status": receipt["status"],
-        "policy": receipt["policy_decision"]["outcome"],
+        "policy": receipt["policy_decision"]["outcome"], "approval_id": value(receipt, "approval_id", ""),
         "duration_ms": receipt["duration_ms"],
         "error_code": error_code,
         "sha256": digest,

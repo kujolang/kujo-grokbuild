@@ -293,7 +293,49 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       assert.equal(await readFile(source, 'utf8'), contents);
       const denied = await execute(mcp, 'kujo.runtime.source.check', { file: 'standalone-alias.kujo' });
       assert.equal(denied.evidence.error_code, 'local_tool_path');
-      assert.equal((await execute(mcp, 'kujo.runtime.source.run', { file: 'standalone.kujo' })).code, 'binding_unavailable');
+      const pending = await execute(mcp, 'kujo.runtime.source.run', { file: 'standalone.kujo' });
+      assert.equal(pending.evidence.status, 'approval_required');
+      assert.equal(pending.approval_request.request_id, pending.evidence.invocation_id);
+      const format = { id: 'kujo.hermes.format.execute', input: { file: 'standalone.kujo' } };
+      await writeFile(source, 'print( "operator" )\n');
+      const write = await mcp.call('kujo_execute', format);
+      assert.equal(write.evidence.status, 'approval_required', JSON.stringify(write));
+      assert.equal(await readFile(source, 'utf8'), 'print( "operator" )\n');
+      const key = write.approval_request.request_id;
+      await assert.rejects(cli('approve', '--workspace', workspace, '--invocation-id', key), /requires an operator terminal/);
+      const approveFixture = async (requestId = key) => JSON.parse((await run(process.execPath, ['--input-type=module', '-e', `
+        import { readFile, realpath } from 'node:fs/promises';
+        import { pathToFileURL } from 'node:url';
+        import { createGateway } from './src/host/gateway.mjs';
+        import { sha, workspacePaths } from './src/host/platform.mjs';
+        const root = await realpath(process.argv[1]);
+        const request_id = process.argv[2];
+        const input = JSON.parse(process.argv[3]);
+        const raw = await readFile(workspacePaths(root).state + '/approvals/' + request_id + '.json');
+        const gateway = createGateway();
+        console.log(JSON.stringify(await gateway('kujo_execute', input, [{ uri: pathToFileURL(root).href }],
+          () => false, () => false, { request_id, digest: sha(raw) })));
+      `, workspace, requestId, JSON.stringify(format)], { cwd: plugin, env })).stdout);
+      const expiring = await mcp.call('kujo_execute', format);
+      const expiredId = expiring.approval_request.request_id;
+      const expiredPath = join(env.KUJO_GROKBUILD_STATE, 'workspaces', sha(await realpath(workspace)), 'approvals', expiredId + '.json');
+      const expired = JSON.parse(await readFile(expiredPath, 'utf8'));
+      expired.issued_at_ms -= 600000;
+      expired.expires_at_ms -= 600000;
+      await writeFile(expiredPath, JSON.stringify(expired));
+      assert.equal((await approveFixture(expiredId)).code, 'operator_approval_changed');
+      await writeFile(source, 'print( "changed" )\n');
+      assert.equal((await approveFixture()).code, 'operator_approval_changed');
+      await writeFile(source, 'print( "operator" )\n');
+      const applied = await approveFixture();
+      assert.equal(applied.ok, true, JSON.stringify(applied));
+      assert.equal(applied.evidence.approval_id, key);
+      assert.equal(await readFile(source, 'utf8'), 'print("operator")\n');
+      await writeFile(source, 'print( "operator" )\n');
+      const replay = await approveFixture();
+      assert.equal(replay.ok, false);
+      assert.equal(replay.evidence.error_code, 'ability_approval_replayed');
+      assert.equal(await readFile(source, 'utf8'), 'print( "operator" )\n');
     } finally {
       await rm(alias);
       await rm(source);
@@ -336,7 +378,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
     const injected = await execute(mcp, patchbrief, { path: '/etc', approval: true });
     assert.equal(injected.ok, false, JSON.stringify(injected));
     assert.equal(injected.evidence.status, 'rejected');
-    assert.equal((await execute(mcp, 'kujo.eval.suite.run')).code, 'binding_unavailable');
+    assert.equal((await execute(mcp, 'kujo.eval.suite.run')).code, 'dependency_missing');
     const multiroot = await mcpClient(plugin, env, [root, { uri: 'file:///etc' }]);
     try {
       assert.equal((await multiroot.call('kujo_status')).workspace_state, 'single_local_root_required');

@@ -1,0 +1,92 @@
+from catalog import value
+from src.contracts import approval_binding_digest
+
+export func local_policy(definition, invocation, exposure) {
+    outcome := "allow"
+    reason := "Read operation admitted in the bound checkout."
+    requirements := []
+    for effect in definition["effects"] {
+        if effect["kind"] != "read" {
+            outcome = "approval_required"
+            reason = "The operator must approve the exact local invocation in a terminal."
+            requirements = ["operator_terminal"]
+        }
+    }
+    return {"schema": "kujo.ability.policy-decision/v1", "decision_id": invocation["invocation_id"] + "-policy",
+        "outcome": outcome, "reason": reason, "requirements": requirements,
+        "policy_id": "kujo.grokbuild.local", "policy_version": "1.0.0"}
+}
+
+func private_record(config, key, record) {
+    try {return write_file_atomic_beneath(config["state"], key, to_json(record), false)}
+    except error {return false}
+}
+
+export func approval_request(req, invocation, definition) {
+    current := current_timestamp()
+    key := invocation["invocation_id"]
+    record := {
+        "schema": "kujo.grokbuild.pending-approval/v1", "request_id": key,
+        "ability_id": invocation["ability_id"], "definition_digest": invocation["definition_digest"],
+        "principal": invocation["principal"], "effects": definition["effects"], "input": invocation["input"],
+        "workspace_identity": req["config"]["workspace_identity"], "workspace": req["config"]["repository"],
+        "component_digests": req["pack"]["revisions"], "plan": value(req, "plan", {}), "issued_at_ms": current, "expires_at_ms": current + 300000
+    }
+    if private_record(req["config"], "approvals/" + key + ".json", record) != true {return {}}
+    return {"request_id": key, "expires_at_ms": record["expires_at_ms"],
+        "message": "Review the exact request using bin/kujo-grokbuild approve --workspace WORKSPACE --invocation-id ID."}
+}
+
+export func bind_operator_approval(req, invocation, definition) {
+    operator := value(req, "operator", {})
+    key := value(operator, "request_id", "")
+    if regex_match(key, "^[0-9]{13}-[a-f0-9-]{36}$") == false {return {}}
+    packet := {}
+    try {
+        raw := read_file_beneath(req["config"]["state"], "approvals/" + key + ".json", 131072)
+        if sha256(raw) != operator["digest"] {return {}}
+        packet = parse_json(raw)
+    } except error {return {}}
+    current := current_timestamp()
+    if packet["schema"] != "kujo.grokbuild.pending-approval/v1"||packet["request_id"] != key||
+    packet["ability_id"] != invocation["ability_id"]||packet["definition_digest"] != invocation["definition_digest"]||
+    packet["workspace_identity"] != req["config"]["workspace_identity"]||packet["workspace"] != req["config"]["repository"]||
+    to_json(packet["input"]) != to_json(invocation["input"])||to_json(packet["principal"]) != to_json(invocation["principal"])||
+    to_json(packet["effects"]) != to_json(definition["effects"])||
+    to_json(packet["component_digests"]) != to_json(req["pack"]["revisions"])||
+    to_json(packet["plan"]) != to_json(value(req, "plan", {}))||
+    current < packet["issued_at_ms"]||current >= packet["expires_at_ms"]||
+    packet["expires_at_ms"] - packet["issued_at_ms"] > 300000 {return {}}
+    approval := {"schema": "kujo.ability.approval/v1", "approval_id": key,
+        "approved_by": {"type": "user", "id": "local-operator", "tenant_id": "local", "claims": {}},
+        "issued_at_ms": current, "expires_at_ms": packet["expires_at_ms"], "nonce": key,
+        "evidence": {"request_sha256": operator["digest"], "workspace_identity_digest": sha256(packet["workspace_identity"])}}
+    approval["binding_digest"] = approval_binding_digest(invocation)
+    return approval
+}
+
+export func local_services(config) {
+    return {
+        "consume_approval": func(approval, invocation) {
+            return {"ok": private_record(config, "consumed/" + approval["approval_id"] + ".json",
+                {"invocation_id": invocation["invocation_id"], "approval_id": approval["approval_id"]})}
+        },
+        "begin_idempotency": func(key, digest, invocation) {
+            key = sha256(key)
+            name := "consumed/" + key + ".start.json"
+            if private_record(config, name, {"digest": digest, "invocation_id": invocation["invocation_id"]}) {
+                return {"state": "started"}
+            }
+            try {
+                prior := parse_json(read_file_beneath(config["state"], name, 4096))
+                if prior["digest"] != digest {return {"state": "conflict"}}
+                terminal := parse_json(read_file_beneath(config["state"], "consumed/" + key + ".done.json", 2097152))
+                if terminal["digest"] == digest {return {"state": "replay", "receipt": terminal["receipt"]}}
+            } except error {}
+            return {"state": "in_progress"}
+        },
+        "complete_idempotency": func(key, digest, receipt) {
+            return {"ok": private_record(config, "consumed/" + sha256(key) + ".done.json", {"digest": digest, "receipt": receipt})}
+        }
+    }
+}

@@ -181,7 +181,7 @@ def main():
                "kujo_mcp_make": "kujo.hermes.mcp.make.execute", "kujo_rag_query": "kujo.rag.knowledge.query",
                "kujo_watchdog": "kujo.watchdog.service.health"}
     recorded = []
-    for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json"):
+    for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json", "demos/standalone-effect-evidence.json"):
         location = HERE / evidence_path
         if location.exists():
             recorded.extend({**row, "artifact": evidence_path} for row in json.loads(location.read_text())["evidence"])
@@ -211,10 +211,10 @@ def main():
         if surface == "standalone":
             dependency = standalone[identifier]["product"] or None
         missing = "Standalone implementation unavailable."
-        if any(e["kind"] != "read" for e in definition["effects"]):
-            missing = "Standalone executor and independent local approval are unavailable."
-        if identifier in {"kujo.foreman.verification.execute", "kujo.foreman.repair.apply-bounded"}:
-            missing = "Canonical Workcell or isolated-worktree executor unavailable."
+        if identifier in {"kujo.opencode.gateway.call", "kujo.opencode.gateway.list"}:
+            missing = "The contract addresses an external Ability gateway service."
+        if identifier == "kujo.workflows.loop.run":
+            missing = "The canonical runner accepts shell command text and needs an isolated executor."
         row = {
             "id": identifier, "kind": "ability", "title": definition.get("title", identifier),
             "category": identifier.split(".")[1], "owner": dependency or (source if not catalog_surface else "ability"),
@@ -223,15 +223,21 @@ def main():
             "status": status,
             "dependency": dependency, "hermes_baseline": any(v["repository"] == "kujo-hermes" for v in variants[identifier]),
         }
+        binding_definition = definition
+        if identifier == "kujo.opencode.mcp.preview":
+            # The upstream two-segment resource fails the current Ability validator.
+            binding_definition = {**definition, "effects": [{"kind": "read", "resource": "kujo.repository.metadata"}]}
         index.append(row)
         entries.append({
+            **({"binding_definition": binding_definition} if binding_definition != definition else {}),
             **row, "version": definition["version"],
             "input_schema": definition["input_schema"], "output_schema": definition["output_schema"],
             "effects": definition["effects"],
             "permissions": ["operator-selected local repository", "Grok Build MCP approval"] if surface in {"repository_review", "mcp_core", "foreman", "standalone"} else [],
             "approval": (
-                "canonical effectful execution unavailable"
-                if any(e["kind"] != "read" for e in definition["effects"])
+                "Grok Build host permission plus independent local terminal approval"
+                if standalone.get(identifier, {}).get("approval")
+                else "Standalone execution unavailable" if surface == "inventory"
                 else "Grok Build host permission and local policy apply to executable calls"
             ),
             "platforms": ["macOS", "Linux"] if surface != "inventory" else [],
