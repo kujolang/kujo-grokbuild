@@ -3,6 +3,7 @@ from catalog import discover, failure, find, load_json, request, value
 from local_approval import local_policy
 from local_foreman_effects import foreman_plan, foreman_run
 from local_knowledge import knowledge_run
+from local_loop import loop_plan, loop_run
 from local_starters import run_starter
 from receipts import receipts
 from src.registry import create_ability_registry, register_ability_binding, register_ability_definition, register_ability_exposure
@@ -92,6 +93,7 @@ func child(req, binding, cwd, arguments) {
         argv = concat(argv, ["run", path_join(pack[product], binding["entry"]), "--interpreter",
         "--isolated-imports", "--untrusted", "--allow-fs-read", "--allow-clock", "--allow-env-read"])
         if binding["process"] {argv = push(argv, "--allow-process-exec")}
+        if binding["method"] == "packwrite_init" {argv = concat(argv, ["--allow-ai", "--allow-net-client"])}
         if value(binding, "write", false) {argv = push(argv, "--allow-fs-write")}
         if value(binding, "delete", false) {argv = push(argv, "--allow-fs-delete")}
         if value(binding, "random", false) {argv = push(argv, "--allow-random")}
@@ -101,6 +103,16 @@ func child(req, binding, cwd, arguments) {
         "KUJO_ISOLATED_IMPORTS": "1", "DISPATCH_ROOT": value(pack, product, ""), "MUZZLE_ROOT": value(pack, product, ""), "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
         "GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "core.fsmonitor", "GIT_CONFIG_VALUE_0": "false",
         "GIT_CONFIG_KEY_1": "core.hooksPath", "GIT_CONFIG_VALUE_1": "/dev/null"}
+    if binding["method"] == "packwrite_init" {
+        environment["KUJO_AI_ALLOWED_ENDPOINTS"] = pack["packwrite_provider"]["endpoint"]
+        environment["KUJO_ALLOW_PRIVATE_NETWORK_DESTINATIONS"] = "1"
+    }
+    if product == "workcell"&&has_key(pack, "workcell_engine") {
+        engine := pack["workcell_engine"]
+        environment["PATH"] = engine["directory"] + ":" + pack["path"]
+        environment["DOCKER_HOST"] = "unix://" + engine["socket"]
+        environment["TMPDIR"] = pack["home"]
+    }
     if product == "rag" {
         environment["KUJO_RAG_EMBEDDING_PROVIDER"] = "hash"
         environment["KUJO_RAG_VECTOR_BACKEND"] = "local_json"
@@ -110,8 +122,10 @@ func child(req, binding, cwd, arguments) {
             environment["KUJO_RAG_NAMESPACE_INDEX_ISOLATION"] = "false"
         }
     }
+    timeout := 22000
+    if binding["method"] == "packwrite_init" {timeout = 100000}
     result := spawn_process(concat(argv, arguments), {
-        "cwd": cwd, "inherit_env": false, "timeout_ms": 22000, "max_output_bytes": 262144,
+        "cwd": cwd, "inherit_env": false, "timeout_ms": timeout, "max_output_bytes": 262144,
         "env": environment
     })
     if result.timed_out||result.stdout_truncated||result.stderr_truncated {
@@ -428,10 +442,70 @@ func leash(req, binding, input) {
     } except error {return failure("leash_delivery_unknown", "Inspect the event ID before resubmitting.")}
 }
 
+func workcell_plan(req, input) {
+    engine := value(req["pack"], "workcell_engine", {})
+    if len(engine) == 0 {
+        return failure("workcell_engine_required", "Configure the operator-owned Docker binary and local Unix socket.")
+    }
+    root := req["config"]["repository"]
+    try {
+        raw := read_file_beneath(root, input["file"], 65536)
+        definition := parse_json(raw)
+        runtime := value(definition, "runtime", {})
+        workspace := value(definition, "workspace", {})
+        image := value(runtime, "image", "")
+        if value(definition, "version", 0) != 1||value(runtime, "backend", "docker") != "docker"||
+        regex_match(image, "^[A-Za-z0-9][A-Za-z0-9_./:-]*@sha256:[a-f0-9]{64}$") == false||
+        value(runtime, "build_context", "") != ""||value(workspace, "strategy", "") != "git-worktree"||
+        value(workspace, "run_as", "host") != "host"||value(value(definition, "network", {}), "mode", "") != "none"||
+        len(value(definition, "secrets", [])) != 0||len(value(value(definition, "environment", {}), "allow", [])) != 0||
+        value(value(definition, "filesystem", {}), "read_only_root", false) != true||
+        value(value(definition, "resources", {}), "timeout_ms", 60000) > 15000 {
+            return failure("workcell_definition_scope", "Use a v1 Docker Git worktree, a digest-pinned image, network none, read-only root, no host environment or secrets, and a timeout at most 15 seconds.")
+        }
+        head := spawn_process([req["pack"]["git"], "rev-parse", "--verify", "HEAD"], {"cwd": root,
+            "inherit_env": false, "timeout_ms": 2500, "max_output_bytes": 1024,
+            "env": {"PATH": req["pack"]["path"], "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"}})
+        commit := trim(head.stdout)
+        if head.exitcode != 0||regex_match(commit, "^[a-f0-9]{40,64}$") == false {
+            return failure("workcell_checkout", "Workcell needs a committed checkout.")
+        }
+        return {"ok": true, "file_digest": sha256(raw), "commit": commit, "image": image,
+            "socket": engine["socket"], "engine_identity": engine["identity"]}
+    } except error {return failure("workcell_definition_read", "Choose a contained Workcell JSON definition.")}
+}
+
+func workcell_run(req, binding, input) {
+    state := req["config"]["state"]
+    root := req["config"]["repository"]
+    plan := req["plan"]
+    raw := read_file_beneath(root, input["file"], 65536)
+    path := "home/workcell-" + req["invocation_id"]
+    if sha256(raw) != plan["file_digest"]||
+    write_file_atomic_beneath(state, path + ".json", raw, false) != true {
+        return failure("workcell_definition_changed", "The reviewed Workcell definition changed or could not be retained.")
+    }
+    result := child(req, binding, root, ["run", "--file", state + "/" + path + ".json", "--repo", root,
+    "--no-pull", "--output", state + "/" + path, "--summary"])
+    if result["ok"] == false {return result}
+    outcome := result["data"]
+    if type(outcome) != "dict" {
+        return failure("workcell_runtime_unconfirmed", "Canonical Workcell did not confirm a passing container run. Inspect its retained artifacts.")
+    }
+    if value(outcome, "ok", false) == false||result["exit_code"] != 0 {
+        return {"ok": false, "code": "workcell_execution_failed", "message": "Canonical Workcell did not complete successfully.",
+            "details": {"stage": value(outcome, "stage", "unknown"), "exit_code": result["exit_code"],
+                "receipt_path": value(outcome, "receipt_path", null)}}
+    }
+    return {"ok": true, "result": outcome}
+}
+
 func handler(req, binding) {
     return func(input, context) {
         method := binding["method"]
         config := req["config"]
+        if method == "loop_run" {return loop_run(req, req["plan"])}
+        if method == "workcell_run" {return workcell_run(req, binding, input)}
         if method == "catalog" {
             index := load_json(req["plugin"], "manifests/discovery.json", 1048576)
             return {"ok": true, "result": discover(index, {"kind": "ability", "limit": 10}, config, req["runtime"])}
@@ -453,6 +527,15 @@ func handler(req, binding) {
         if starts_with(method, "watchdog_") {return watchdog(req, binding, input)}
         cwd := contained(config["repository"], value(input, "path", "."), false)
         if cwd == "" {return failure("local_tool_workspace", "Select a directory inside the operator-bound repository.")}
+        if method == "packwrite_init" {
+            result := child(req, binding, cwd, req["plan"]["argv"])
+            if result["ok"] == false {return result}
+            if result["exit_code"] != 0||contains(result["stdout"], "PackWrite generated an agent pack.") == false {
+                return failure("packwrite_generation_failed", "Canonical PackWrite did not generate a valid pack. Check the configured local model and output directory.")
+            }
+            return {"ok": true, "result": {"status": "generated", "provider": "local", "model": input["model"],
+                    "artifacts": [output_path(cwd, value(input, "output_dir", "agent"))]}}
+        }
         if method == "execute_snapshot" {return execute_snapshot(req, binding, cwd, input)}
         if method == "dispatch_decision" {return dispatch_decision(req, binding, cwd, input)}
         if method == "agents_smoke" {
@@ -511,6 +594,9 @@ func handler(req, binding) {
 
 func prepare_effect(req, binding) {
     input := req["input"]["input"]
+    if type(input) != "dict" {return failure("local_tool_input", "Expected an Ability input object.")}
+    if binding["method"] == "loop_run" {return loop_plan(req["config"]["repository"], input, output_path)}
+    if binding["method"] == "workcell_run" {return workcell_plan(req, input)}
     if binding["product"] == "lens"&&value(binding, "local_url", false) {
         return failure("lens_bridge_unqualified", "Lens page checks need a verified browser bridge outside the checkout.")
     }
@@ -521,10 +607,22 @@ func prepare_effect(req, binding) {
         if destination == ""||path_exists(destination) {return failure("starter_destination", "Choose a new contained starter directory.")}
         return {"ok": true, "destination": destination, "preview_digest": value(input, "digest", "")}
     }
-    if type(input) != "dict" {return failure("local_tool_input", "Expected an Ability input object.")}
     cwd := contained(req["config"]["repository"], value(input, "path", "."), false)
     if cwd == "" {return failure("local_tool_workspace", "Select a directory inside the operator-bound repository.")}
     rendered := render(binding["args"], input, cwd)
+    if binding["method"] == "packwrite_init" {
+        provider := value(req["pack"], "packwrite_provider", {})
+        if value(input, "provider", "") != "local"||len(provider) == 0||value(input, "model", "") != provider["model"] {
+            return failure("packwrite_provider_required", "Configure an operator-selected loopback PackWrite endpoint and model, then choose that local model.")
+        }
+        destination := output_path(cwd, value(input, "output_dir", "agent"))
+        if destination == ""||path_exists(destination)&&value(input, "overwrite", false) == false {
+            return failure("packwrite_output", "Choose a contained new output directory or explicitly request overwrite.")
+        }
+        selected_config := value(input, "config", "packwrite.toml")
+        if output_path(cwd, selected_config) == "" {return failure("packwrite_config", "Use a contained PackWrite configuration file.")}
+        if rendered["ok"] {rendered["argv"] = concat(rendered["argv"], ["--endpoint", provider["endpoint"], "--timeout", "90"])}
+    }
     if binding["method"] == "mcp_generate" {rendered = mcp_plan(req, binding, cwd, input)}
     if binding["method"] == "execute_snapshot" {rendered = snapshot_plan(req, input, cwd)}
     if rendered["ok"] == false {return rendered}
@@ -534,6 +632,7 @@ func prepare_effect(req, binding) {
         field := token["field"]
         scope := value(token, "path", "")
         path := value(input, field, value(token, "default", null))
+        if binding["method"] == "packwrite_init"&&field == "config"&&type(path) == "null"&&path_exists(cwd + "/packwrite.toml") {path = "packwrite.toml"}
         if ends_with(scope, "file")&&type(path) == "string" {
             try {files[path] = sha256(read_file_beneath(cwd, path, 1048576))}
             except error {return failure("local_approval_input", "Could not fingerprint the approved input file.")}
@@ -556,10 +655,12 @@ func registry(req) {
     }
     step := register_ability_definition(create_ability_registry(), definition)
     if step["ok"] == false {return step}
+    timeout := 35000
+    if bindings[id]["method"] == "packwrite_init" {timeout = 110000}
     step = register_ability_binding(step["registry"], {
         "schema": "kujo.ability.binding/v1", "ability_id": id, "ability_version": definition["version"],
         "handler_id": id + ".standalone", "handler_version": "1.0.0", "handler": handler(req, bindings[id]),
-        "result_mode": "kujo.result/v1", "timeout_ms": 35000, "metadata": {}
+        "result_mode": "kujo.result/v1", "timeout_ms": timeout, "metadata": {}
     })
     if step["ok"] == false {return step}
     return register_ability_exposure(step["registry"], {

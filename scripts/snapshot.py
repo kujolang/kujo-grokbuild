@@ -182,7 +182,8 @@ def main():
                "kujo_watchdog": "kujo.watchdog.service.health"}
     recorded = []
     for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json",
-                          "demos/standalone-effect-evidence.json", "demos/standalone-qualification-evidence.json"):
+                          "demos/standalone-effect-evidence.json", "demos/standalone-qualification-evidence.json",
+                          "demos/standalone-production-routes-evidence.json"):
         location = HERE / evidence_path
         if location.exists():
             recorded.extend({**row, "artifact": evidence_path} for row in json.loads(location.read_text())["evidence"])
@@ -214,13 +215,12 @@ def main():
         missing = "Standalone implementation unavailable."
         if identifier in {"kujo.opencode.gateway.call", "kujo.opencode.gateway.list"}:
             missing = "The contract addresses an external Ability gateway service."
-        if identifier == "kujo.workflows.loop.run":
-            missing = "The canonical runner accepts shell command text and needs an isolated executor."
         limitations = {
             "kujo.lens.page.check": "The pinned browser bridge resolves relative to the checkout. Execution requires a verified bridge and browser runtime outside the checkout.",
-            "kujo.packwrite.pack.init": "Generation requires a model provider admitted through a separate configuration and approval boundary.",
+            "kujo.packwrite.pack.init": "Requires an operator-selected loopback chat-completions endpoint and model. The MCP probe used an offline fixture provider.",
             "kujo.opencode.leash.deliver": "Requires an operator-configured loopback Leash instance and device credential.",
-            "kujo.workcell.definition.run": "Requires a working isolated container runtime and a verified local image.",
+            "kujo.workcell.definition.run": "Requires a canonical policy-compliant local Docker engine and a digest-pinned local image.",
+            "kujo.workflows.loop.run": "Supports bounded file and directory existence checks through the pinned runner. Arbitrary shell gates, commits and hooks are outside this standalone scope.",
             "kujo.foreman.verification.execute": "Requires a working isolated Workcell container runtime and a verified local image.",
             "kujo.scout.repository.inspect": "The scoped source fixture passed. The larger mixed-file fixture still fails in the pinned Scout runtime.",
             "kujo.watchdog.service.health": "Requires the local Watchdog service on IPv4 loopback port 7700.",

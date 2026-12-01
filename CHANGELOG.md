@@ -16,6 +16,7 @@
 - Add request-bound terminal approvals for admitted effects, including single-use consumption and verified receipt export.
 - Add local RAG, pinned starter generation and bounded Foreman repair.
 - Qualify Dispatch decisions, RunLedger without shell execution and live loopback Watchdog telemetry. Hold Lens page execution until its browser bridge is verified outside the checkout.
+- Add bounded Loop Engineering gates and workspace setup options for PackWrite and Workcell. Retain verified results from a local PackWrite model fixture, real isolated Workcell execution, and Loop Engineering pass and failure runs.
 - Add the pinned Foreman read pack for change analysis, verification planning and release judgment.
 
 ### Candidate hardening

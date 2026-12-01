@@ -867,7 +867,7 @@
     "category": "packwrite",
     "owner": "packwrite",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1254,7 +1254,7 @@
     "category": "workcell",
     "owner": "workcell",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1301,9 +1301,12 @@
     "kind": "ability",
     "category": "workflows",
     "owner": "kujo-workflows",
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]

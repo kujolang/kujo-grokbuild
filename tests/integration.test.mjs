@@ -47,6 +47,9 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
   });
   let receiptFile, evidence = [];
   await t.test('dry plan does not write state and warm plan reuses verified artifacts', async () => {
+    await assert.rejects(cli('plan', '--packwrite-endpoint', 'https://example.test/v1/chat/completions',
+      '--packwrite-model', 'fixture'), /literal IPv4 loopback/);
+    await assert.rejects(cli('plan', '--docker-binary', '/usr/bin/docker'), /absolute paths for both/);
     const cold = JSON.parse((await cli('plan', '--ship')).stdout);
     assert.equal(cold.artifacts.length >= 4, true);
     await assert.rejects(readdir(env.KUJO_GROKBUILD_STATE), { code: 'ENOENT' });

@@ -982,7 +982,7 @@
       "custom"
     ],
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "dependency": "packwrite",
     "hermes_baseline": true
   },
@@ -1417,7 +1417,7 @@
       "custom"
     ],
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "dependency": "workcell",
     "hermes_baseline": true
   },
@@ -1464,11 +1464,14 @@
     "category": "workflows",
     "owner": "kujo-workflows",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "kujo-workflows",
     "hermes_baseline": true
   },

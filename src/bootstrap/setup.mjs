@@ -4,12 +4,12 @@ import { constants } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { copyFile, cp, lstat, mkdir, mkdtemp, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs, promisify } from 'node:util';
 import {
-  artifactDirectory, base, gitUsesCheckout, lock, modes, plugin, privateDirectory,
+  artifactDirectory, base, gitUsesCheckout, lock, modes, packwriteProvider, plugin, privateDirectory,
   profiles, readOwnedFile, reviewIds, runtimeUnchanged, safePath, sha, sourceEntries, standaloneSources, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspaceConfigLimit, workspacePaths,
 } from '../host/platform.mjs';
 
@@ -91,7 +91,7 @@ async function plan(ship, mcpCore, foreman, tools) {
   return { reuse, steps };
 }
 
-async function configure({ root, identity }, values, custom) {
+async function configure({ root, identity }, values, custom, integrations) {
   await privateDirectory(join(base, 'workspaces'), true);
   const paths = workspacePaths(root);
   await privateDirectory(paths.state, true);
@@ -99,7 +99,7 @@ async function configure({ root, identity }, values, custom) {
   const staged = await mkdtemp(join(paths.state, '.config-'));
   try {
     const config = { schema: 'kujo.grokbuild.workspace/v2', repository: root, workspace_identity: identity,
-      profile: values.profile, mode: values.mode, ship: values.ship, tools: values.tools, foreman: values.foreman, mcp_core: values['mcp-core'], observe: values.observe, custom };
+      profile: values.profile, mode: values.mode, ship: values.ship, tools: values.tools, foreman: values.foreman, mcp_core: values['mcp-core'], observe: values.observe, custom, ...integrations };
     const file = join(staged, 'config.json');
     const encoded = JSON.stringify(config, null, 2) + '\n';
     if (Buffer.byteLength(encoded) > workspaceConfigLimit) throw new Error('Workspace configuration exceeds 4 KiB.');
@@ -247,11 +247,14 @@ async function main() {
   const { values } = parseArgs({ args, options: {
     workspace: { type: 'string' }, 'invocation-id': { type: 'string' }, profile: { type: 'string', default: 'essentials' },
     mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
+    'packwrite-endpoint': { type: 'string' }, 'packwrite-model': { type: 'string' },
+    'docker-binary': { type: 'string' }, 'docker-socket': { type: 'string' },
     tools: { type: 'boolean', default: false }, foreman: { type: 'boolean', default: false }, 'mcp-core': { type: 'boolean', default: false }, ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
   } });
   if (!command || command === 'help') {
     return { commands: ['plan [--ship] [--mcp-core] [--foreman] [--tools]', 'setup --workspace /absolute/trusted/repo [--ship] [--mcp-core] [--foreman] [--tools] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin', 'update-plugin',
+      'setup [--packwrite-endpoint URL --packwrite-model MODEL] [--docker-binary /absolute/docker --docker-socket /absolute/docker.sock]',
       'approve --workspace /absolute/trusted/repo --invocation-id ID',
       'register-workspace --workspace /absolute/trusted/repo', 'unregister-workspace --workspace /absolute/trusted/repo',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
@@ -352,6 +355,18 @@ async function main() {
     }
   }
   if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-grokbuild help.');
+  const integrations = {};
+  if (values['packwrite-endpoint'] !== undefined || values['packwrite-model'] !== undefined) {
+    const provider = packwriteProvider(values['packwrite-endpoint'], values['packwrite-model']);
+    if (!provider) throw new Error('PackWrite requires a literal IPv4 loopback chat-completions URL and model.');
+    integrations.packwrite = provider;
+  }
+  if (values['docker-binary'] !== undefined || values['docker-socket'] !== undefined) {
+    if (!isAbsolute(values['docker-binary'] ?? '') || !isAbsolute(values['docker-socket'] ?? '')) {
+      throw new Error('Workcell requires absolute paths for both the Docker binary and Unix socket.');
+    }
+    integrations.docker = { binary: values['docker-binary'], socket: values['docker-socket'] };
+  }
   const discovery = JSON.parse(await readOwnedFile(join(plugin, 'manifests/discovery.json'), 1048576, 0o022, 'Packaged discovery index'));
   const catalogAbilities = new Set(discovery.filter(row => row.kind === 'ability').map(row => row.id));
   if (!profiles.includes(values.profile) || !modes.includes(values.mode) ||
@@ -381,7 +396,7 @@ async function main() {
   }
   const current = await trustedGitDirectory(repository.root);
   if (current.identity !== repository.identity) throw new Error('The Git checkout changed during setup. Reconfirm it and retry.');
-  await configure(repository, values, [...new Set(values.ability)]);
+  await configure(repository, values, [...new Set(values.ability)], integrations);
   return { ...summary, repository: repository.root, profile: values.profile, mode: values.mode,
     next: 'Reload Grok Build Desktop and invoke kujo_doctor from the selected workspace.' };
 }

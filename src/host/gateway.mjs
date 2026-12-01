@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { lstat, realpath } from 'node:fs/promises';
 import { delimiter, isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -8,6 +9,26 @@ import {
 } from './platform.mjs';
 
 const fail = (code, message) => ({ ok: false, code, message });
+
+async function localWorkcell(repository, config) {
+  const socket = config?.socket;
+  const executable = config?.binary;
+  if (!isAbsolute(socket || '') || !isAbsolute(executable || '')) return null;
+  try {
+    const binary = await realpath(executable);
+    const selected = await realpath(socket);
+    const outside = path => relative(repository, path).startsWith('..' + sep);
+    const [file, directory, connection] = await Promise.all([
+      lstat(binary), lstat(join(binary, '..')), lstat(selected),
+    ]);
+    const trusted = stat => [0, process.getuid()].includes(stat.uid) && !(stat.mode & 0o022);
+    if (!binary.endsWith(sep + 'docker') || !outside(binary) || !outside(selected) ||
+        !file.isFile() || !(file.mode & 0o100) || !trusted(file) || !trusted(directory) ||
+        !connection.isSocket() || ![0, process.getuid()].includes(connection.uid)) return null;
+    return { binary, directory: join(binary, '..'), socket: selected,
+      identity: [file.dev, file.ino, file.mtimeMs, connection.dev, connection.ino].join(':') };
+  } catch { return null; }
+}
 
 async function workspace(roots) {
   if (!roots) return { config: {}, workspace_state: 'host_roots_unavailable' };
@@ -158,6 +179,11 @@ export function createGateway() {
       if (cancelled()) return fail('request_cancelled', 'The request ended before execution admission.');
       const abilityRoot = artifactDirectory(lock.sources.ability);
       if (standalone) {
+        if (standalone.product === 'workcell') {
+          const selection = await localWorkcell(config.repository, config.docker);
+          if (selection) pack.workcell_engine = selection;
+        }
+        if (standalone.method === 'packwrite_init' && config.packwrite) pack.packwrite_provider = config.packwrite;
         if (standalone.method.startsWith('leash_')) {
           const origin = process.env.KUJO_GROKBUILD_LEASH_ORIGIN;
           const file = process.env.KUJO_GROKBUILD_LEASH_TOKEN_FILE;
@@ -177,6 +203,7 @@ export function createGateway() {
         pack.revisions.kujo = lock.runtime_version;
         pack.runtime_sha256 = lock.runtimes[target].binary_sha256;
         return worker(binary, 'local_tools.kujo', request, { moduleRoot: abilityRoot, write: true,
+          timeout: standalone.method === 'packwrite_init' && operator ? 120000 : 40000,
           networkAccess: standalone.method.startsWith('watchdog_') || standalone.method === 'leash_deliver',
           processAccess: !standalone.method.startsWith('watchdog_') && !standalone.method.startsWith('leash_') && !['catalog', 'receipts', 'preview_execution'].includes(standalone.method) });
       }

@@ -1,0 +1,271 @@
+{
+  "schema": "kujo.grokbuild.standalone-effect-verification/v1",
+  "authorization": "Fixture operator exercised the exact packet and canonical approval path.",
+  "platform": "darwin x64",
+  "surface": "Local stdio MCP; native desktop and manual terminal confirmation are separate gates.",
+  "packwrite_provider_fixture": true,
+  "workcell_probe_image": "docker.io/library/busybox@sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4",
+  "evidence": [
+    {
+      "ability_id": "kujo.workcell.definition.run",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "8020d7e543ffb5b3e44462e3633fd7310dbad779de553b022d779de8a239f309",
+      "duration_ms": 27,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796163286021-8c8a219c-d9e5-4912-8219-9f24e28aae0e",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "db71639c090f9018ccd05ab3f43030267a97e94893f4d895a83ff2e6eeb5e547",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-9cbd6ed149b9efbd796db11b",
+      "sha256": "7834cc5ab000021b57a8677663ccb1efb724043c0150fabdcef79b7dac4493a3",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.workcell.definition.run",
+      "ability_version": "1.0.0",
+      "approval_id": "1796163286021-8c8a219c-d9e5-4912-8219-9f24e28aae0e",
+      "definition_digest": "8020d7e543ffb5b3e44462e3633fd7310dbad779de553b022d779de8a239f309",
+      "duration_ms": 5574,
+      "error_code": "",
+      "invocation_id": "1796163288524-3b1c299e-018f-426f-979d-47b2b91e4bf1",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "db71639c090f9018ccd05ab3f43030267a97e94893f4d895a83ff2e6eeb5e547",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-46c657a5aa89bc4d1e6deb3b",
+      "sha256": "5d6ab9abf4eb265a3ca3b02887843a6f437a547504cf9bea99c6b72e4dc965c3",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": true
+    },
+    {
+      "ability_id": "kujo.packwrite.pack.init",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "c8ca09a59c5649b3abaf8822aaa62073c8646aaf1d1a7ad3d77db4962ceecc3b",
+      "duration_ms": 26,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796163295938-f3414463-c70e-452c-a09a-e95f07147f70",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "packwrite": "b8467535c74263abc59fd3f48028b67d42cd7e68"
+        },
+        "input_digest": "e1c80de98b78e2b1ca97f787cef0d9acc5a865522d94d2567daf2c59dd342c52",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-32b0bf8c0e1ae1318c20c959",
+      "sha256": "c07f5580db3f2916a10db0bb51ab8f14222ff43c8457cd64c7124e82827c6224",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.packwrite.pack.init",
+      "ability_version": "1.0.0",
+      "approval_id": "1796163295938-f3414463-c70e-452c-a09a-e95f07147f70",
+      "definition_digest": "c8ca09a59c5649b3abaf8822aaa62073c8646aaf1d1a7ad3d77db4962ceecc3b",
+      "duration_ms": 746,
+      "error_code": "",
+      "invocation_id": "1796163297657-bc68db20-19a0-40b6-a1c7-35029ff32bbb",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "packwrite": "b8467535c74263abc59fd3f48028b67d42cd7e68"
+        },
+        "input_digest": "e1c80de98b78e2b1ca97f787cef0d9acc5a865522d94d2567daf2c59dd342c52",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-4fc9b5ac99a90742f209f8de",
+      "sha256": "a41e70ae26d4f54ca4c86feeaf8f4738fef23cf115b92b6b94e43c09b391e5eb",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "generated"
+    },
+    {
+      "ability_id": "kujo.workflows.loop.run",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "0945399d66100a8f2e762cd1f0502c30a714dd4fe349ee10144f14b547324391",
+      "duration_ms": 28,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796163301138-3561ca72-9fec-4188-8b3b-951b93ba4215",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-workflows": "981edc295dffa657d1f483c534e516e48fe9a872"
+        },
+        "input_digest": "61eb63f6d674d748424d434767be90af71284ebe778ad297c949efb570f0570b",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-0f72dcbd74a8ded8740a4486",
+      "sha256": "0f332f80471d7ccd7d2e1275e34d0176ff1ad9631f146937089b31c2ea66e25f",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.workflows.loop.run",
+      "ability_version": "1.0.0",
+      "approval_id": "1796163301138-3561ca72-9fec-4188-8b3b-951b93ba4215",
+      "definition_digest": "0945399d66100a8f2e762cd1f0502c30a714dd4fe349ee10144f14b547324391",
+      "duration_ms": 1228,
+      "error_code": "",
+      "invocation_id": "1796163303427-ec2ae297-a147-43c8-aaba-88588039bdb8",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-workflows": "981edc295dffa657d1f483c534e516e48fe9a872"
+        },
+        "input_digest": "61eb63f6d674d748424d434767be90af71284ebe778ad297c949efb570f0570b",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-47ad5cae252e9c12a32edcd9",
+      "sha256": "8953057553b2bb36fbcf559b1046c5499f7ec0c980e85567f7d6ca3ac20b0246",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "success"
+    },
+    {
+      "ability_id": "kujo.workflows.loop.run",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "0945399d66100a8f2e762cd1f0502c30a714dd4fe349ee10144f14b547324391",
+      "duration_ms": 25,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796163306763-09cd830b-73da-44e2-97de-6be98be6a1dd",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-workflows": "981edc295dffa657d1f483c534e516e48fe9a872"
+        },
+        "input_digest": "ee27a0645d68be4e4883d22ed3c8cbee9241f11278b9a2b9ee025842baa262af",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-368dbf490402ba24ae702ee9",
+      "sha256": "73f6a3d3e12fc27f87fcec82d60ab76a9c4cfb908086bb43ab98e448831deb50",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.workflows.loop.run",
+      "ability_version": "1.0.0",
+      "approval_id": "1796163306763-09cd830b-73da-44e2-97de-6be98be6a1dd",
+      "definition_digest": "0945399d66100a8f2e762cd1f0502c30a714dd4fe349ee10144f14b547324391",
+      "duration_ms": 1288,
+      "error_code": "",
+      "invocation_id": "1796163309341-94b930ef-47a1-4222-867b-f3886b81c7b6",
+      "metadata": {
+        "checkout_identity_digest": "37a4820a758c2ed9423dff013da07d6b61393e1782098500d7e9b8cb252598a8",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-workflows": "981edc295dffa657d1f483c534e516e48fe9a872"
+        },
+        "input_digest": "ee27a0645d68be4e4883d22ed3c8cbee9241f11278b9a2b9ee025842baa262af",
+        "workspace_digest": "67212d60c97a81119105d582d6bb79c84fc7a1b5231c907f8f545d0fe4d911f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-7e81ea84603ced84ad36d820",
+      "sha256": "0a8e75e5bb64f8d5206a9b03672bf6b3daf4a44e6e0e3ebddc5eca1c7a846a04",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "failed"
+    }
+  ],
+  "workcell_runtime": {
+    "engine": "Docker via Colima",
+    "security_options": [
+      "name=apparmor",
+      "name=seccomp,profile=builtin",
+      "name=cgroupns"
+    ],
+    "product_receipt": {
+      "schema_version": "workcell-receipt/v1",
+      "run_id": "wc-0bf7276a007d48059604b3e847424b84",
+      "source_commit": "3d46be943d2929b3aa2c002e758f8e9d2c355c0f",
+      "final_status": "completed",
+      "network_mode": "none",
+      "container_image_digest": "busybox@sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4",
+      "verification": {
+        "artifacts_exported": true,
+        "checks": [],
+        "cleanup_succeeded": true,
+        "execution_succeeded": true,
+        "verification_succeeded": true
+      },
+      "cleanup_status": "complete"
+    }
+  },
+  "docker_desktop_observation": {
+    "result": "blocked by canonical AppArmor policy",
+    "evidence": {
+      "ability_id": "kujo.workcell.definition.run",
+      "ability_version": "1.0.0",
+      "approval_id": "1796163224622-ac2edb4f-2dbd-44b8-8cc4-d837681b326a",
+      "definition_digest": "8020d7e543ffb5b3e44462e3633fd7310dbad779de553b022d779de8a239f309",
+      "duration_ms": 4039,
+      "error_code": "workcell_execution_failed",
+      "invocation_id": "1796163227932-8b1f4d9a-d01e-4e0c-bec3-a77a7c89da80",
+      "metadata": {
+        "checkout_identity_digest": "861d01d87568899355e74dcb769d469efde1269781c748dc93bab3357ac2389e",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "db71639c090f9018ccd05ab3f43030267a97e94893f4d895a83ff2e6eeb5e547",
+        "workspace_digest": "c3292fd8e7d14d09adf229d48b635aac6be4b1494b0ad0a31cf87ffb7edd48eb"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-f26ef3e057f48b65f3b3e841",
+      "sha256": "08623f8cc62abd5726e3b799ee67ff3747baa7f0b18ba1b9e82cad7193db5b9b",
+      "status": "failed",
+      "kind": "fixture_operator",
+      "product_verdict": null
+    }
+  }
+}

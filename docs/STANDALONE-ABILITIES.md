@@ -18,17 +18,53 @@ Use `kujo_status` for installation readiness and the [parity manifest](../manife
 
 Effectful routes return an approval request. Review it in the local terminal using the command in [Approvals](APPROVALS.md). Local source execution for the preview/execute contract admits the bounded run mode. Managed knowledge uses the canonical offline RAG engine. Starter generation uses pinned canonical components or the Kujo generator.
 
-The Full profile resolves 79 standalone routes from 82 audited IDs, including 50 of the 51 Hermes reference IDs. Two external Ability-gateway contracts remain catalog-only because they address a separately managed service. The Loop Engineering run contract remains catalog-only pending a qualified isolated executor for its shell commands.
+The Full profile installs 80 standalone routes from 82 audited IDs, including all 51 Hermes reference IDs. Two external Ability-gateway contracts remain catalog-only because they address a separately managed service.
 
-Local receipt evidence covers 74 of the 82 audited IDs, including 47 of the 51 baseline IDs. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [qualification probe](../demos/standalone-qualification-evidence.json) covers the Dispatch checkpoint lifecycle, RunLedger start/correlation/finish, metadata accepted by a live local Watchdog, and a scoped Scout scan. Scout still fails on the larger mixed-file fixture. Tests used a fixture operator for approvals. Native Desktop qualification remains open.
+Local receipt evidence covers 77 of the 82 audited IDs, including 50 of the 51 baseline IDs. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [production route probe](../demos/standalone-production-routes-evidence.json) verified a live Workcell container via Colima, PackWrite with a local fixture model endpoint, and passing and failing Loop Engineering gates. Docker Desktop lacked the AppArmor protection canonical Workcell requires. The [qualification probe](../demos/standalone-qualification-evidence.json) covers Dispatch, RunLedger, live local Watchdog, and a scoped Scout scan. Scout still fails on the larger mixed-file fixture. Tests used a fixture operator for approvals. Native Desktop qualification remains open.
 
-Eight contracts still need execution evidence. Workcell and Foreman need a working isolated runtime and a verified local image. Lens requires a verified bridge outside the checkout. PackWrite needs an admitted model-provider configuration. Leash needs an operator-configured service and device token. The application-gateway call and list contracts require the separate service they describe. Loop Engineering needs an isolated shell executor.
+### Workcell, PackWrite and Loop Engineering
+
+Provision the optional PackWrite endpoint and Workcell engine in the private workspace configuration. Pass either pair independently if you only need one.
+
+```sh
+./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --profile full \
+  --packwrite-endpoint http://127.0.0.1:11434/v1/chat/completions \
+  --packwrite-model YOUR_LOCAL_MODEL \
+  --docker-binary /absolute/path/to/docker \
+  --docker-socket /absolute/path/to/docker.sock
+```
+
+- Invoke `kujo.packwrite.pack.init` with `{"prompt_file":"MEGA_PROMPT.md","provider":"local","model":"YOUR_LOCAL_MODEL"}`. The local endpoint receives the prompt and PackWrite's repository context summary after terminal approval. The tool uses the chosen endpoint and model instead of inheriting host credentials. Keep the model loaded locally. Rerun setup with the optional settings you want to keep.
+- Invoke `kujo.workcell.definition.run` with `{"file":"workcell.json"}`. Use a clean committed checkout, a local Docker engine that satisfies Workcell security policy, and a digest-pinned image already present in that engine. The admitted v1 JSON definition uses a Git worktree, no network or host secrets, a read-only container root and a workload timeout of at most 15 seconds. The engine must be able to mount the checkout and private temporary paths.
+- Invoke `kujo.workflows.loop.run` with `{"config":"loop.yml"}`. The bounded profile accepts required file and directory existence gates. It runs the canonical runner over the approved snapshot and retains its summary and ledger. Arbitrary commands, commits, and memory hooks are outside this profile.
+
+```yaml
+objective: Verify release inputs
+max_iterations: 1
+eval_gates:
+  - id: changelog
+    command: test -f CHANGELOG.md
+  - id: docs
+    command: test -d docs
+```
 
 Reproduce the effect probe in a disposable checkout with the pinned Kujo runtime and product packages.
 
 ```sh
 node scripts/probe-standalone-effects.mjs /absolute/path/to/new-proof.json
 node scripts/probe-standalone-effects.mjs /absolute/path/to/qualification.json --remaining
+node scripts/probe-standalone-effects.mjs /absolute/path/to/production-routes.json --production-routes
 ```
 
 For the three live Watchdog operations, run a disposable canonical Watchdog instance on IPv4 loopback port 7700 before the qualification probe. The checked-in evidence records the server revision and accepted telemetry count.
+
+To require a passing container run in the production route probe, preload a digest-pinned image into a policy-compliant local Docker daemon. Run this command from a host location the daemon can mount.
+
+```sh
+TMPDIR=/absolute/path/to/daemon-shared-temp \
+KUJO_GROKBUILD_DOCKER_BINARY=/absolute/path/to/docker \
+KUJO_GROKBUILD_DOCKER_SOCKET=/absolute/path/to/docker.sock \
+KUJO_GROKBUILD_PROBE_WORKCELL_IMAGE='repository/image@sha256:YOUR_IMAGE_DIGEST' \
+KUJO_GROKBUILD_PROBE_REQUIRE_WORKCELL=1 \
+node scripts/probe-standalone-effects.mjs /absolute/path/to/production-routes.json --production-routes
+```

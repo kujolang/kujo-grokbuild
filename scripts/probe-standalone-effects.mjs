@@ -5,11 +5,16 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import { createServer } from 'node:http';
 const plugin=fileURLToPath(new URL('../', import.meta.url));
 import { mcpClient } from '../tests/client.mjs';
 const [output, mode] = process.argv.slice(2);
-if (!output || (mode !== undefined && !['--remaining', '--dispatch'].includes(mode)) || process.argv.length > 4) {
-  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch]');
+const workcellImage = process.env.KUJO_GROKBUILD_PROBE_WORKCELL_IMAGE;
+if (workcellImage && !/^[A-Za-z0-9][A-Za-z0-9_./:-]*@sha256:[0-9a-f]{64}$/.test(workcellImage)) {
+  throw new Error('Use a digest-pinned Workcell probe image');
+}
+if (!output || (mode !== undefined && !['--remaining', '--dispatch', '--production-routes'].includes(mode)) || process.argv.length > 4) {
+  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch|--production-routes]');
 }
 const staging = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-effects-'));
 const workspace = await realpath(await mkdir(join(staging, 'checkout'), { recursive: true }));
@@ -53,10 +58,57 @@ if (mode !== undefined) {
     summary: 'Offline proof', runner: 'bash', script: 'workflows/proof.sh', args: [],
     quiet_by_default: true, safety: { require_git_repo: true, allow_dirty_tree: true, requires_network: false } }));
 }
+if (mode === '--production-routes') {
+  const loop = (path) => 'objective: Local file proof\nmax_iterations: 1\neval_gates:\n  - id: file\n    command: test -f ' + path + '\n';
+  await fixture('loop.yml', loop('docs/notes.md'));
+  await fixture('loop-failure.yml', loop('docs/absent.md'));
+  await fixture('loop-unsupported.yml', 'objective: Unsupported fixture\neval_gates:\n  - id: invalid\n    command: echo invalid\n');
+  await fixture('workcell.json', JSON.stringify({
+    version: 1, name: 'local-proof', runtime: { backend: 'docker',
+      image: workcellImage ?? 'docker.io/library/alpine@sha256:' + '0'.repeat(64), build_context: '' },
+    workspace: { strategy: 'git-worktree', mount_path: '/workspace', run_as: 'host' },
+    command: ['test', '-f', 'docs/notes.md'], environment: { allow: [], set: {} }, secrets: [],
+    resources: { cpus: 1, memory: '128m', pids: 32, timeout_ms: 5000 }, network: { mode: 'none' },
+    filesystem: { read_only_root: true, tmpfs: ['/tmp'] }, artifacts: { export: [] },
+    cleanup: { keep_failed: false }, trust_profile: 'contained-standard', receipt: { path: '.workcell/runs' },
+  }));
+}
 git('init','-q');
 git('add','.');
 git('commit','-qm','verification fixture');
 execFileSync(process.execPath, ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace, '--profile', 'full'], { cwd: plugin });
+let modelFixture;
+let modelRequests = 0;
+if (mode === '--production-routes') {
+  const { artifactDirectory, lock } = await import('../src/host/platform.mjs');
+  const fixturePath = join(artifactDirectory(lock.sources.packwrite), 'tests', 'fixture.kujo');
+  const content = execFileSync('kujo', ['run', fixturePath], { encoding: 'utf8' });
+  modelFixture = createServer(async (request, response) => {
+    if (request.method !== 'POST' || request.url !== '/v1/chat/completions' || request.headers.authorization) {
+      response.writeHead(400).end();
+      return;
+    }
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const payload = JSON.parse(Buffer.concat(chunks));
+    assert.equal(payload.model, 'fixture');
+    assert.ok(payload.messages.length > 0);
+    modelRequests++;
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify({ model: 'fixture', choices: [{ message: { role: 'assistant', content }, finish_reason: 'stop' }] }));
+  });
+  await new Promise((resolve, reject) => {
+    modelFixture.once('error', reject);
+    modelFixture.listen(0, '127.0.0.1', resolve);
+  });
+  const endpoint = 'http://127.0.0.1:' + modelFixture.address().port + '/v1/chat/completions';
+  const args = ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace, '--profile', 'full',
+    '--packwrite-endpoint', endpoint, '--packwrite-model', 'fixture'];
+  const binary = process.env.KUJO_GROKBUILD_DOCKER_BINARY;
+  const socket = process.env.KUJO_GROKBUILD_DOCKER_SOCKET;
+  if (binary && socket) args.push('--docker-binary', binary, '--docker-socket', socket);
+  execFileSync(process.execPath, args, { cwd: plugin });
+}
 const client = await mcpClient(plugin, process.env, roots);
 async function save(result,kind) {
  if(!result?.evidence?.invocation_id) return;
@@ -66,7 +118,7 @@ async function save(result,kind) {
  const bytes=execFileSync(process.execPath,['src/bootstrap/setup.mjs','receipt','--workspace',workspace,'--invocation-id',id], { cwd: plugin });
  assert.equal(sha(bytes),result.evidence.sha256);
  const parsed=JSON.parse(bytes);
- evidence.push({kind,evidence:result.evidence,product_verdict:parsed.result?.ok??parsed.result?.status??parsed.result?.valid??null});
+ evidence.push({kind,evidence:result.evidence,product_verdict:parsed.result?.verdict??parsed.result?.ok??parsed.result?.status??parsed.result?.valid??null});
 }
 async function trial(ability,input={},approve=false) {
  const request={id:ability,input};
@@ -131,7 +183,20 @@ async function qualifyRemaining() {
 }
 try {
  console.log(JSON.stringify({ready: (await client.call('kujo_status')).ready_local_abilities}));
- if (mode === '--dispatch') {
+ if (mode === '--production-routes') {
+  const workcell = await trial('kujo.workcell.definition.run', { file: 'workcell.json' }, true);
+  const pack = await trial('kujo.packwrite.pack.init', { prompt_file: 'MEGA_PROMPT.md', provider: 'local', model: 'fixture' }, true);
+  const approved = await trial('kujo.workflows.loop.run', { config: 'loop.yml' }, true);
+  const failed = await trial('kujo.workflows.loop.run', { config: 'loop-failure.yml' }, true);
+  const rejected = await client.call('kujo_execute', { id: 'kujo.workflows.loop.run', input: { config: 'loop-unsupported.yml' } });
+  assert.equal(modelRequests, 1);
+  assert.equal(pack?.status, 'generated');
+  assert.match(await readFile(join(workspace, 'agent', 'MASTER.md'), 'utf8'), /Stable intent/);
+  assert.equal(approved?.verdict, 'success');
+  assert.equal(failed?.verdict, 'failed');
+  assert.equal(rejected.code, 'loop_config_scope');
+  if (process.env.KUJO_GROKBUILD_PROBE_REQUIRE_WORKCELL === '1') assert.equal(workcell?.ok, true);
+ } else if (mode === '--dispatch') {
   await qualifyDispatch();
  } else if (mode === '--remaining') {
   await qualifyRemaining();
@@ -177,11 +242,13 @@ try {
  }
 } finally {
  await client.close();
+ if (modelFixture) await new Promise(resolve => modelFixture.close(resolve));
  await writeFile(output, JSON.stringify({
    schema: 'kujo.grokbuild.standalone-effect-verification/v1',
    authorization: 'Fixture operator exercised the exact packet and canonical approval path.',
    platform: `${process.platform} ${process.arch}`,
    surface: 'Local stdio MCP; native desktop and manual terminal confirmation are separate gates.',
+   ...(mode === '--production-routes' ? { packwrite_provider_fixture: true, workcell_probe_image: workcellImage ?? null } : {}),
    evidence: evidence.map(row => ({ ...row.evidence, kind: row.kind, product_verdict: row.product_verdict })),
  }, null, 2) + '\n', { flag: 'wx' });
 }

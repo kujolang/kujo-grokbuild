@@ -287,7 +287,8 @@
     "method": "foreman_verify",
     "approval": true,
     "write": true,
-    "random": true
+    "random": true,
+    "delete": true
   },
   "kujo.hermes.format.execute": {
     "product": "",
@@ -817,12 +818,13 @@
         "toggle": true
       }
     ],
-    "process": false,
+    "process": true,
     "text": true,
-    "method": "cli",
+    "method": "packwrite_init",
     "approval": true,
     "write": true,
-    "random": true
+    "random": true,
+    "delete": true
   },
   "kujo.packwrite.pack.summary": {
     "product": "packwrite",
@@ -1321,10 +1323,11 @@
     ],
     "process": true,
     "text": false,
-    "method": "cli",
+    "method": "workcell_run",
     "approval": true,
     "write": true,
-    "random": true
+    "random": true,
+    "delete": true
   },
   "kujo.workcell.definition.validate": {
     "product": "workcell",
@@ -1357,5 +1360,15 @@
     "text": false,
     "method": "cli",
     "random": true
+  },
+  "kujo.workflows.loop.run": {
+    "product": "kujo-workflows",
+    "entry": "loop-engineering/scripts/run-workflow.sh",
+    "args": [],
+    "process": true,
+    "text": false,
+    "method": "loop_run",
+    "approval": true,
+    "write": true
   }
 }

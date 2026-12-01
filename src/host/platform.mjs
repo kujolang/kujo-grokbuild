@@ -37,6 +37,14 @@ let abilityIds;
 const run = promisify(execFile);
 export const sha = data => createHash('sha256').update(data).digest('hex');
 
+export function packwriteProvider(endpoint, model) {
+  const match = /^http:\/\/127[.]0[.]0[.]1:([1-9][0-9]{0,4})\/v1\/chat\/completions$/.exec(endpoint || '');
+  if (match && Number(match[1]) <= 65535 && /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$/.test(model || '')) {
+    return { endpoint, model };
+  }
+  return null;
+}
+
 export async function readOwnedFile(path, limit, forbiddenMode, description) {
   const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
@@ -144,11 +152,14 @@ export async function workspaceConfig({ root, identity }) {
   if (data.schema !== 'kujo.grokbuild.workspace/v2' || data.repository !== root ||
       !profiles.includes(data.profile) || !modes.includes(data.mode) ||
       typeof data.ship !== 'boolean' || (data.tools !== undefined && typeof data.tools !== 'boolean') || (data.foreman !== undefined && typeof data.foreman !== 'boolean') || (data.mcp_core !== undefined && typeof data.mcp_core !== 'boolean') || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
-      !data.custom.every(id => abilityIds?.has(id))) {
+      !data.custom.every(id => abilityIds?.has(id)) ||
+      (data.packwrite && !packwriteProvider(data.packwrite.endpoint, data.packwrite.model)) ||
+      (data.docker && (!isAbsolute(data.docker.binary || '') || !isAbsolute(data.docker.socket || '')))) {
     throw new Error('Review the workspace configuration or rerun setup.');
   }
   for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
-  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, tools: data.tools === true, foreman: data.foreman === true, mcp_core: data.mcp_core === true, observe: data.observe, custom: data.custom };
+  return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, tools: data.tools === true, foreman: data.foreman === true, mcp_core: data.mcp_core === true, observe: data.observe, custom: data.custom,
+    ...(data.packwrite ? { packwrite: data.packwrite } : {}), ...(data.docker ? { docker: data.docker } : {}) };
 }
 
 export async function workspaceUnchanged(snapshot) {

@@ -1,0 +1,79 @@
+from catalog import failure, value
+
+export func loop_plan(root, input, safe_path) {
+    invalid := failure("loop_config_scope", "Use one to sixteen required file or directory existence gates, with one to three iterations. Actions, commits, memory hooks and shell commands are outside the standalone scope.")
+    try {
+        raw := read_file_beneath(root, input["config"], 32768)
+        config := parse_yaml(raw)
+        if type(config) != "dict" {return invalid}
+        for field in keys(config) {
+            if contains(["objective", "max_iterations", "eval_gates"], field) == false {return invalid}
+        }
+        objective := value(config, "objective", "")
+        rounds := value(config, "max_iterations", 1)
+        if type(objective) != "string"||regex_match(objective, "^[A-Za-z0-9][A-Za-z0-9 .,_-]{0,159}$") == false||
+        type(rounds) != "int"||rounds < 1||rounds > 3 {return invalid}
+        gates := value(config, "eval_gates", [])
+        if type(gates) != "array"||len(gates) == 0||len(gates) > 16 {return invalid}
+        checked := []
+        ids := {}
+        for gate in gates {
+            if type(gate) != "dict"||len(gate) < 2||len(gate) > 3||value(gate, "required", true) != true {return invalid}
+            if len(gate) == 3&&has_key(gate, "required") == false {return invalid}
+            id := value(gate, "id", "")
+            command := value(gate, "command", "")
+            if type(id) != "string"||regex_match(id, "^[a-z][a-z0-9_-]{0,31}$") == false||has_key(ids, id)||
+            type(command) != "string"||regex_match(command, "^test -[fd] [A-Za-z0-9][A-Za-z0-9_./-]{0,159}$") == false {return invalid}
+            parts := split(command, " ")
+            path := parts[2]
+            target := safe_path(root, path)
+            if target == "" {return invalid}
+            present := path_is_file(target)
+            if parts[1] == "-d" {present = path_is_dir(target)}
+            checked = push(checked, {"id": id, "test": parts[1], "path": path, "present": present})
+            ids[id] = true
+        }
+        return {"ok": true, "config_digest": sha256(raw), "objective": objective, "iterations": rounds, "gates": checked}
+    } except error {return invalid}
+}
+
+export func loop_run(req, plan) {
+    root := req["config"]["state"] + "/home/loop-" + req["invocation_id"]
+    if create_dir(root + "/inputs") != true {return failure("loop_state", "Could not prepare local Loop Engineering evidence.")}
+    yaml := "objective: " + plan["objective"] + "\nmax_iterations: " + to_string(plan["iterations"]) +
+    "\nmax_no_progress: 3\nmax_consecutive_failures: 3\neval_gates:\n"
+    for gate in plan["gates"] {
+        relative := "inputs/" + gate["id"]
+        if gate["present"] {
+            if gate["test"] == "-d" {create_dir(root + "/" + relative)}
+            else if write_file_atomic_beneath(root, relative, "", false) != true {
+                return failure("loop_state", "Could not prepare the approved gate snapshot.")
+            }
+        }
+        yaml = yaml + "  - id: " + gate["id"] + "\n    command: test " + gate["test"] + " " + relative + "\n    required: true\n"
+    }
+    if write_file_atomic_beneath(root, "loop.yml", yaml, false) != true {
+        return failure("loop_state", "Could not retain the approved Loop Engineering configuration.")
+    }
+    runner := req["pack"]["kujo-workflows"] + "/loop-engineering/scripts/run-workflow.sh"
+    process := spawn_process(["/bin/bash", runner, "--config", "loop.yml"], {"cwd": root,
+        "inherit_env": false, "timeout_ms": 12000, "max_output_bytes": 16384,
+        "env": {"PATH": req["pack"]["path"], "HOME": root, "LC_ALL": "C", "GIT_CEILING_DIRECTORIES": req["config"]["state"],
+            "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"}})
+    if process.exitcode != 0||process.timed_out||process.stdout_truncated {
+        return failure("loop_runner_failed", "The canonical runner did not finish. Inspect its retained evidence before retrying.")
+    }
+    summary := read_file_beneath(root, "SUMMARY.md", 16384)
+    ledger := read_file_beneath(root, "ledger.tsv", 16384)
+    for line in split(process.stdout, "\n") {
+        if starts_with(line, "Verdict: ") {
+            verdict := substring(line, 9, len(line))
+            if contains(["success", "failed", "blocked", "partial"], verdict) {
+                return {"ok": true, "result": {"verdict": verdict, "gates": plan["gates"],
+                        "summary": summary, "artifacts": [root + "/SUMMARY.md", root + "/ledger.tsv"],
+                        "ledger_sha256": sha256(ledger), "summary_sha256": sha256(summary)}}
+            }
+        }
+    }
+    return failure("loop_verdict_missing", "The canonical runner finished without a recognized verdict.")
+}

@@ -314,6 +314,16 @@
       "tree_sha256": "7f1b349960242b47c25ca9b4b1461de2f435ff0346f9aaadee8d204d53c9ef68",
       "tree_files": 66,
       "tree_bytes": 397691
+    },
+    "kujo-workflows": {
+      "revision": "981edc295dffa657d1f483c534e516e48fe9a872",
+      "url": "https://codeload.github.com/kujolang/kujo-workflows/tar.gz/981edc295dffa657d1f483c534e516e48fe9a872",
+      "sha256": "23d7e24c75f2bdedb15d363cdbc12377ba8a880b50cd1c8777d564a4b76d8403",
+      "asset": "kujo-workflows.tar.gz",
+      "bytes": 1223848,
+      "tree_sha256": "3b9238ddfb535acf717fa1dace2d07cc6639d46b4d7783109c2b2f6c7e3852f1",
+      "tree_files": 640,
+      "tree_bytes": 5857457
     }
   }
 }
