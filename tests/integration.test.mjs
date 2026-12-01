@@ -258,57 +258,45 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       await setup('--ship', '--profile', 'ship');
     }
   });
-  await t.test('operator providers enforce exact definitions, profiles and independent approval', async () => {
-    const available = 'kujo.runtime.version.inspect';
-    const effectful = 'kujo.runtime.source.run';
-    const parity = JSON.parse(await readFile(join(plugin, 'manifests', 'parity.json'), 'utf8'));
-    const tools = [available, effectful].map(id => {
-      const { definition } = parity.abilities.find(row => row.id === id).source_variants[0];
-      return { name: id, inputSchema: definition.input_schema, outputSchema: definition.output_schema,
-        _meta: { 'kujo/abilityId': id, 'kujo/abilityVersion': definition.version,
-          'kujo/abilityDigest': 'd'.repeat(64), 'kujo/effects': definition.effects } };
-    });
-    const file = join(await realpath(dir), 'provider.mjs');
-    const fixture = `#!${process.execPath}
-import { createInterface } from 'node:readline';
-const tools = ${JSON.stringify(tools)};
-for await (const line of createInterface({input:process.stdin})) {
-  const msg = JSON.parse(line);
-  if (msg.id === undefined) continue;
-  const id=msg.params.name;
-  const result=msg.method==='initialize'?{protocolVersion:'2025-11-25',capabilities:{tools:{}}}
-    :msg.method==='tools/list'?{tools}
-    :id===${JSON.stringify(effectful)}?{structuredContent:{ok:false,code:'ability_approval_required'}}
-    :{structuredContent:{ok:true,receipt:{
-      schema:'kujo.ability.receipt/v1',ability_id:id,ability_version:'1.0.0',
-      definition_digest:'d'.repeat(64),receipt_id:'fixture',invocation_id:'provider-fixture',
-      status:'succeeded',duration_ms:0,result:{},policy_decision:{outcome:'allow'}}}};
-  console.log(JSON.stringify({jsonrpc:'2.0',id:msg.id,result}));
-}
-`;
-    await writeFile(file, fixture, { mode: 0o700 });
-    const configure = (...args) => cli('configure-provider', '--workspace', workspace, '--provider-executable', file, ...args);
-    await setup('--profile', 'custom', '--ability', available, '--ability', effectful);
-    await configure();
+  await t.test('Full setup provisions and executes standalone Kujo tools in an empty integration environment', async () => {
+    const version = 'kujo.runtime.version.inspect';
+    const contents = 'print("fixture")\n';
+    const source = join(workspace, 'standalone.kujo');
+    const detached = join(dir, 'outside.kujo');
+    const alias = join(workspace, 'standalone-alias.kujo');
+    const required = JSON.parse((await cli('plan', '--profile', 'full')).stdout);
+    assert.ok(required.artifacts.some(item => item.asset === 'concord.tar.gz'));
+    assert.ok(required.artifacts.every(item => !/hermes|opencode/i.test(item.asset)));
+    assert.equal((await execute(mcp, version)).code, 'dependency_missing');
+    await setup('--profile', 'full');
+    await writeFile(source, contents);
+    await writeFile(detached, contents);
+    await symlink(detached, alias);
     try {
-      assert.equal((await mcp.call('kujo_inspect', { id: available })).capability.execution, 'canonical_provider');
-      assert.equal((await execute(mcp, effectful, { file: 'fixture.kujo' })).code, 'provider_approval_disabled');
-      await configure('--provider-approvals');
-      assert.equal((await execute(mcp, effectful, { file: 'fixture.kujo' })).code, 'ability_approval_required');
-      assert.equal((await execute(mcp, effectful, { file: 'fixture.kujo', _kujo: { approvalId: 'fake' } })).code, 'provider_controls_forbidden');
-      const result = await execute(mcp, available);
-      assert.equal(result.ok, true);
-      const id = result.evidence.gateway_invocation_id;
-      const lookup = await mcp.call('kujo_receipts', { invocation_id: id });
-      assert.equal(lookup.evidence.sha256, result.evidence.sha256);
-      assert.equal(sha((await cli('receipt', '--workspace', workspace, '--invocation-id', id)).stdout), result.evidence.sha256);
-      await writeFile(file, fixture + '\n// changed provider bytes\n');
-      assert.equal((await execute(mcp, available)).code, 'binding_unavailable');
-      await setup('--profile', 'essentials');
-      await configure();
-      assert.equal((await execute(mcp, available)).code, 'profile_disabled');
+      const inspected = await mcp.call('kujo_inspect', { id: version });
+      assert.equal(inspected.availability.ready, true, JSON.stringify(inspected));
+      const probes = [
+        [version, {}],
+        ['kujo.runtime.source.check', { file: 'standalone.kujo' }],
+        ['kujo.ability.catalog.list', {}],
+        ['kujo.concord.artifacts.scan', {}],
+        ['kujo.opencode.source.format', { file: 'standalone.kujo' }],
+      ];
+      for (const [id, input] of probes) {
+        const result = await execute(mcp, id, input);
+        assert.equal(result.ok, true, JSON.stringify(result));
+        const { invocation_id, sha256 } = result.evidence;
+        const retrieved = await mcp.call('kujo_receipts', { invocation_id });
+        assert.equal(retrieved.evidence.sha256, sha256);
+        assert.equal(sha((await cli('receipt', '--workspace', workspace, '--invocation-id', invocation_id)).stdout), sha256);
+      }
+      assert.equal(await readFile(source, 'utf8'), contents);
+      const denied = await execute(mcp, 'kujo.runtime.source.check', { file: 'standalone-alias.kujo' });
+      assert.equal(denied.evidence.error_code, 'local_tool_path');
+      assert.equal((await execute(mcp, 'kujo.runtime.source.run', { file: 'standalone.kujo' })).code, 'binding_unavailable');
     } finally {
-      await cli('disable-provider', '--workspace', workspace);
+      await rm(alias);
+      await rm(source);
       await setup('--ship', '--profile', 'ship');
     }
   });

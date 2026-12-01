@@ -2,14 +2,14 @@ import { verifySourceTree } from '../host/source-integrity.mjs';
 import { configureCli, configureWorkspaceMcp } from './cli-config.mjs';
 import { constants } from 'node:fs';
 import { execFile } from 'node:child_process';
-import { copyFile, cp, lstat, mkdir, mkdtemp, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, mkdtemp, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import {
   artifactDirectory, base, gitUsesCheckout, lock, modes, plugin, privateDirectory,
-  profiles, readOwnedFile, reviewIds, runtimeUnchanged, safePath, sourceEntries, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspaceConfigLimit, workspacePaths,
+  profiles, readOwnedFile, reviewIds, runtimeUnchanged, safePath, sourceEntries, standaloneSources, sourceState, target, trustedGitDirectory, verifiedFile, verifyRuntime, workspaceConfig, workspaceConfigLimit, workspacePaths,
 } from '../host/platform.mjs';
 
 const run = promisify(execFile);
@@ -69,10 +69,10 @@ async function installArtifact(pin, entry, runtime = false) {
   }
 }
 
-async function plan(ship, mcpCore, foreman) {
+async function plan(ship, mcpCore, foreman, tools) {
   const pin = lock.runtimes[target];
   if (!pin) throw new Error(`Unsupported local execution target: ${target}.`);
-  const sources = Object.entries(sourceEntries).filter(([repo]) => (repo !== 'shipcheck' || ship) && (repo !== 'mcp' || mcpCore) && (repo !== 'kujo-foreman' || foreman));
+  const sources = Object.entries(sourceEntries).filter(([repo]) => (repo !== 'shipcheck' || ship) && (repo !== 'mcp' || mcpCore) && (repo !== 'kujo-foreman' || foreman) && (!Object.hasOwn(standaloneSources, repo) || tools));
   const [reuse, states] = await Promise.all([
     verifyRuntime(),
     Promise.all(sources.map(([repo, entry]) => sourceState(repo, entry, true))),
@@ -98,7 +98,7 @@ async function configure({ root, identity }, values, custom) {
   const staged = await mkdtemp(join(paths.state, '.config-'));
   try {
     const config = { schema: 'kujo.grokbuild.workspace/v2', repository: root, workspace_identity: identity,
-      profile: values.profile, mode: values.mode, ship: values.ship, foreman: values.foreman, mcp_core: values['mcp-core'], observe: values.observe, custom };
+      profile: values.profile, mode: values.mode, ship: values.ship, tools: values.tools, foreman: values.foreman, mcp_core: values['mcp-core'], observe: values.observe, custom };
     const file = join(staged, 'config.json');
     const encoded = JSON.stringify(config, null, 2) + '\n';
     if (Buffer.byteLength(encoded) > workspaceConfigLimit) throw new Error('Workspace configuration exceeds 4 KiB.');
@@ -245,46 +245,14 @@ async function main() {
   const [command, ...args] = process.argv.slice(2);
   const { values } = parseArgs({ args, options: {
     workspace: { type: 'string' }, 'invocation-id': { type: 'string' }, profile: { type: 'string', default: 'essentials' },
-    'provider-name': { type: 'string', default: 'canonical' }, 'provider-executable': { type: 'string' }, 'provider-approvals': { type: 'boolean', default: false },
     mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
-    foreman: { type: 'boolean', default: false }, 'mcp-core': { type: 'boolean', default: false }, ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
+    tools: { type: 'boolean', default: false }, foreman: { type: 'boolean', default: false }, 'mcp-core': { type: 'boolean', default: false }, ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
   } });
   if (!command || command === 'help') {
-    return { commands: ['plan [--ship] [--mcp-core] [--foreman]', 'setup --workspace /absolute/trusted/repo [--ship] [--mcp-core] [--foreman] [--profile essentials]',
+    return { commands: ['plan [--ship] [--mcp-core] [--foreman] [--tools]', 'setup --workspace /absolute/trusted/repo [--ship] [--mcp-core] [--foreman] [--tools] [--profile essentials]',
       'setup --workspace /absolute/trusted/repo --profile custom --ability ABILITY_ID', 'install-plugin', 'update-plugin',
-      'configure-provider --workspace /absolute/trusted/repo --provider-executable /absolute/trusted/server [--provider-name NAME] [--provider-approvals]',
-      'disable-provider --workspace /absolute/trusted/repo --provider-name NAME',
       'register-workspace --workspace /absolute/trusted/repo', 'unregister-workspace --workspace /absolute/trusted/repo',
       'demo --workspace /absolute/trusted/repo', 'receipt --workspace /absolute/trusted/repo --invocation-id ID', 'disable-workspace --workspace /absolute/trusted/repo', 'register-cli', 'unregister-cli', 'install-specialists [--agent code-reviewer]', 'install-observer'] };
-  }
-  if (command === 'configure-provider' || command === 'disable-provider') {
-    if (!values.workspace) throw new Error('Specify the already bound workspace.');
-    const checkout = await trustedGitDirectory(resolve(values.workspace));
-    const config = await workspaceConfig(checkout);
-    const { providerFingerprint, providerName } = await import('../host/provider.mjs');
-    const name = values['provider-name'];
-    if (!providerName.test(name)) throw new Error('Provider name must contain 1–32 lowercase letters, digits or hyphens.');
-    const directory = await privateDirectory(join(config.state, 'providers'), true);
-    const destination = join(directory, name + '.json');
-    if (command === 'disable-provider') {
-      await rm(destination, { force: true });
-      return { configured: false, name };
-    }
-    const existingNames = (await readdir(directory)).filter(file => file.endsWith('.json') && providerName.test(file.slice(0, -5)));
-    if (!existingNames.includes(name + '.json') && existingNames.length >= 4) throw new Error('Remove an existing provider before registering another.');
-    const executable = values['provider-executable'];
-    const sha256 = await providerFingerprint(executable, config.repository);
-    const record = { schema: 'kujo.grokbuild.provider/v1', workspace_identity: config.workspace_identity,
-      executable, sha256, approvals: values['provider-approvals'] };
-    const staged = await mkdtemp(join(config.state, '.provider-'));
-    try {
-      const file = join(staged, 'provider.json');
-      await writeFile(file, JSON.stringify(record), { mode: 0o600, flag: 'wx' });
-      await rename(file, destination);
-    } finally {
-      await rm(staged, { recursive: true, force: true });
-    }
-    return { configured: true, name, approvals: record.approvals, sha256 };
   }
   if (command === 'update-plugin') return installPlugin('grokbuild', [], true);
   if (['install-plugin', 'install-specialists', 'install-observer'].includes(command)) {
@@ -360,7 +328,10 @@ async function main() {
       throw new Error('Git must resolve the selected directory as the checkout root.');
     }
   }
-  const { reuse, steps } = await plan(values.ship, values['mcp-core'], values.foreman);
+  if (values.profile === 'full') {
+    values.ship = values['mcp-core'] = values.foreman = values.tools = true;
+  }
+  const { reuse, steps } = await plan(values.ship, values['mcp-core'], values.foreman, values.tools);
   const summary = { target, runtime: lock.runtime_version, pinned_runtime_reused: Boolean(reuse),
     download_bytes: steps.reduce((sum, item) => sum + item.pin.bytes, 0),
     artifacts: steps.map(({ pin }) => ({ asset: pin.asset, sha256: pin.sha256 })), os_git: '/usr/bin/git',

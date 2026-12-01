@@ -13,8 +13,8 @@
       "full",
       "custom"
     ],
-    "execution": "gateway",
-    "status": "Supported but not yet verified",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": true
   },
@@ -32,8 +32,8 @@
       "full",
       "custom"
     ],
-    "execution": "gateway",
-    "status": "Supported but not yet verified",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": true
   },
@@ -49,7 +49,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "casefile",
     "hermes_baseline": true
   },
@@ -85,8 +85,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "concord",
     "hermes_baseline": true
   },
@@ -101,7 +101,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "dispatch",
     "hermes_baseline": false
   },
@@ -116,7 +116,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "dispatch",
     "hermes_baseline": false
   },
@@ -131,7 +131,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "dispatch",
     "hermes_baseline": false
   },
@@ -146,7 +146,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "dispatch",
     "hermes_baseline": true
   },
@@ -157,11 +157,14 @@
     "category": "dispatch",
     "owner": "dispatch",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "dispatch",
     "hermes_baseline": true
   },
@@ -178,8 +181,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "dossier",
     "hermes_baseline": true
   },
@@ -196,8 +199,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "dossier",
     "hermes_baseline": true
   },
@@ -213,7 +216,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "eval",
     "hermes_baseline": true
   },
@@ -230,8 +233,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "fence",
     "hermes_baseline": true
   },
@@ -330,7 +333,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "kujo",
     "hermes_baseline": true
   },
@@ -339,14 +342,17 @@
     "kind": "ability",
     "title": "Lint Kujo source",
     "category": "hermes",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -354,14 +360,17 @@
     "kind": "ability",
     "title": "Get Kujo completion candidates",
     "category": "hermes",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -369,14 +378,17 @@
     "kind": "ability",
     "title": "Get Kujo editor diagnostics",
     "category": "hermes",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -390,7 +402,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "mcp",
     "hermes_baseline": true
   },
@@ -406,7 +418,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "howl",
     "hermes_baseline": true
   },
@@ -423,8 +435,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "howl",
     "hermes_baseline": true
   },
@@ -439,7 +451,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "kennel",
     "hermes_baseline": true
   },
@@ -450,12 +462,14 @@
     "category": "kennel",
     "owner": "kennel",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "kennel",
     "hermes_baseline": true
   },
@@ -472,8 +486,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "lens",
     "hermes_baseline": true
   },
@@ -489,7 +503,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "lens",
     "hermes_baseline": true
   },
@@ -540,7 +554,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "muzzle",
     "hermes_baseline": true
   },
@@ -556,7 +570,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -571,7 +585,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "gateway",
     "hermes_baseline": false
   },
@@ -586,7 +600,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "gateway",
     "hermes_baseline": false
   },
@@ -601,7 +615,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -616,7 +630,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -631,7 +645,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -646,7 +660,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -661,7 +675,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": false
   },
@@ -676,7 +690,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "leash",
     "hermes_baseline": false
   },
@@ -691,7 +705,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "leash",
     "hermes_baseline": false
   },
@@ -707,7 +721,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -723,7 +737,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -739,7 +753,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "runledger",
     "hermes_baseline": false
   },
@@ -755,7 +769,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -766,12 +780,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -782,12 +798,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -798,12 +816,14 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -819,7 +839,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -835,7 +855,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -851,7 +871,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": null,
     "hermes_baseline": false
   },
@@ -866,7 +886,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "watchdog",
     "hermes_baseline": false
   },
@@ -881,7 +901,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "packwrite",
     "hermes_baseline": true
   },
@@ -898,8 +918,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "packwrite",
     "hermes_baseline": true
   },
@@ -916,8 +936,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "packwrite",
     "hermes_baseline": true
   },
@@ -951,7 +971,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": true
   },
@@ -966,7 +986,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "rag",
     "hermes_baseline": true
   },
@@ -982,7 +1002,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "redact",
     "hermes_baseline": true
   },
@@ -998,7 +1018,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "redact",
     "hermes_baseline": true
   },
@@ -1014,7 +1034,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "runledger",
     "hermes_baseline": true
   },
@@ -1025,12 +1045,14 @@
     "category": "runledger",
     "owner": "runledger",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "runledger",
     "hermes_baseline": true
   },
@@ -1046,7 +1068,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "runledger",
     "hermes_baseline": true
   },
@@ -1055,14 +1077,17 @@
     "kind": "ability",
     "title": "Check Kujo source",
     "category": "runtime",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -1076,7 +1101,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "kujo",
     "hermes_baseline": true
   },
@@ -1085,14 +1110,17 @@
     "kind": "ability",
     "title": "Inspect Kujo runtime version",
     "category": "runtime",
-    "owner": "kujo",
+    "owner": "kujo-hermes",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
-    "dependency": "kujo",
+    "execution": "standalone",
+    "status": "Supported and verified",
+    "dependency": null,
     "hermes_baseline": true
   },
   {
@@ -1109,7 +1137,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "scent",
     "hermes_baseline": true
   },
@@ -1128,7 +1156,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "scout",
     "hermes_baseline": true
   },
@@ -1165,7 +1193,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "spec",
     "hermes_baseline": true
   },
@@ -1182,8 +1210,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "tribunal",
     "hermes_baseline": true
   },
@@ -1199,7 +1227,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "tribunal",
     "hermes_baseline": true
   },
@@ -1216,8 +1244,8 @@
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "versionseal",
     "hermes_baseline": true
   },
@@ -1232,7 +1260,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "watchdog",
     "hermes_baseline": true
   },
@@ -1248,7 +1276,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "watchdog",
     "hermes_baseline": true
   },
@@ -1259,11 +1287,14 @@
     "category": "workcell",
     "owner": "workcell",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "workcell",
     "hermes_baseline": true
   },
@@ -1278,7 +1309,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "workcell",
     "hermes_baseline": true
   },
@@ -1289,11 +1320,14 @@
     "category": "workcell",
     "owner": "workcell",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "workcell",
     "hermes_baseline": true
   },
@@ -1304,11 +1338,14 @@
     "category": "workcell",
     "owner": "workcell",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ],
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "dependency": "workcell",
     "hermes_baseline": true
   },
@@ -1323,7 +1360,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "dependency": "kujo-workflows",
     "hermes_baseline": true
   },

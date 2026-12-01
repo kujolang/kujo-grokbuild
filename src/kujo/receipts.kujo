@@ -41,9 +41,7 @@ func summary_fields(receipt) {
 
 export func receipt_summary(receipt, digest, details) {
     error_code := ""
-    if type(value(receipt, "error", null)) == "dict" {
-        error_code = value(receipt["error"], "code", value(receipt["error"], "type", ""))
-    }
+    if type(receipt["error"]) == "dict" {error_code = receipt["error"]["code"]}
     out := {
         "receipt_id": receipt["receipt_id"],
         "invocation_id": receipt["invocation_id"],
@@ -51,16 +49,13 @@ export func receipt_summary(receipt, digest, details) {
         "ability_version": receipt["ability_version"],
         "definition_digest": receipt["definition_digest"],
         "status": receipt["status"],
-        "policy": value(value(receipt, "policy_decision", {}), "outcome", "provider_recorded"),
+        "policy": receipt["policy_decision"]["outcome"],
         "duration_ms": receipt["duration_ms"],
         "error_code": error_code,
         "sha256": digest,
         "metadata": value(details, "metadata", {})
     }
     out["product_summary"] = summary_fields(receipt)
-    if value(out["metadata"], "provider", "") != "" {
-        out["gateway_invocation_id"] = out["metadata"]["gateway_invocation_id"]
-    }
     if receipt["ability_id"] == "kujo.shipcheck.repository.scan" {
         gate := value(out["product_summary"], "gate_passed", null)
         out["scan_gate"] = "unavailable"
@@ -71,7 +66,7 @@ export func receipt_summary(receipt, digest, details) {
     return out
 }
 
-export func receipt_envelope(config, receipt, revisions, input, provider, gateway_id) {
+export func receipt_envelope(config, receipt, revisions, input) {
     raw := to_json(receipt)
     digest := sha256(raw)
     metadata := {
@@ -80,20 +75,12 @@ export func receipt_envelope(config, receipt, revisions, input, provider, gatewa
         "input_digest": sha256(to_json(input)),
         "dependency_revisions": revisions
     }
-    key := receipt["invocation_id"]
-    if len(provider) > 0 {
-        key = gateway_id
-        metadata["provider"] = provider["name"]
-        metadata["provider_launcher_digest"] = provider["sha256"]
-        metadata["gateway_invocation_id"] = gateway_id
-    }
-    if receipt_key(key) == false {return failure("invalid_receipt_id", "Invalid gateway evidence key.")}
     data := {
         "schema": "kujo.grokbuild.receipt-envelope/v1",
         "sha256": digest, "receipt_bytes": raw, "metadata": metadata,
         "envelope_sha256": sha256(digest + ":" + to_json(metadata))
     }
-    name := "receipts/" + key + ".json"
+    name := "receipts/" + receipt["invocation_id"] + ".json"
     encoded := to_json(data)
     if byte_length(encoded) > receipt_byte_limit {
         return {"ok": false, "code": "receipt_size_limit", "message": "Execution ended. The receipt exceeds the read and export limit.", "invocation_id": receipt["invocation_id"]}
@@ -142,14 +129,10 @@ export func read_receipt(config, key, include_bytes) {
     }
     try {
         receipt := parse_json(raw)
-        delegated := value(metadata, "provider", "") != ""
-        schema := value(receipt, "schema", "")
-        if type(receipt) != "dict"||(schema != "kujo.ability.receipt/v1"&&( ! delegated||schema != "kujo.hermes.receipt/v1")) {
+        if type(receipt) != "dict"||value(receipt, "schema", "") != "kujo.ability.receipt/v1" {
             return failure("receipt_format", "Canonical receipt schema verification failed.")
         }
-        receipt_id := value(receipt, "invocation_id", "")
-        if delegated {receipt_id = value(metadata, "gateway_invocation_id", "")}
-        if receipt_id != key {return failure("receipt_identity", "Receipt identity verification failed.")}
+        if value(receipt, "invocation_id", "") != key {return failure("receipt_identity", "Receipt identity verification failed.")}
         summary := receipt_summary(receipt, digest, envelope)
         if include_bytes {return {"ok": true, "receipt_bytes": raw}}
         return {"ok": true, "evidence": summary}

@@ -7,7 +7,7 @@
 
 Review local Git changes with PatchBrief and ChangeBucket, run an optional ShipCheck metadata scan, and inspect the evidence each tool produced. Kujo runs the checks locally using pinned canonical tools. Grok Build continues to manage your model.
 
-**Release status.** The local gateway verifies eight built-in read Abilities and can connect to independently configured canonical providers. The Grok Build TUI verified six tools, and Grok Build Desktop completed a project-scoped review and receipt lookup. [Canonical providers](docs/CANONICAL-PROVIDERS.md) · [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
+**Release status.** The local gateway runs standalone Kujo Ability packs. The Full profile provisions the pinned components in one setup. The Grok Build TUI verified six tools, and Grok Build Desktop completed a project-scoped review and receipt lookup. [Standalone Abilities](docs/STANDALONE-ABILITIES.md) · [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
 
 ## Install and verify locally
 

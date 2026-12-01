@@ -30,6 +30,9 @@ export func public_ability(entry, profile, config, runtime) {
     selected := permitted(entry, config, profile)
     local := entry["execution"] == "repository_review"
     installed := configured(config)&&local&&runtime["installed"]
+    if entry["execution"] == "standalone" {
+        installed = configured(config)&&contains(value(runtime, "standalone_ready", []), entry["id"])
+    }
     if entry["execution"] == "foreman" {
         installed = configured(config)&&value(runtime, "foreman_ready", false)
     }

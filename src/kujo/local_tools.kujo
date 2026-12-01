@@ -1,0 +1,212 @@
+from ability_pack import invoke_pack
+from catalog import discover, failure, find, load_json, request, value
+from packs.repository_review.runtime import repository_review_policy
+from receipts import receipts
+from src.registry import create_ability_registry, register_ability_binding, register_ability_definition, register_ability_exposure
+
+func contained(root, path, file) {
+    if type(path) != "string"||byte_length(path) > 4096 {return ""}
+    if path == "."&&file == false {return root}
+    if path == ""||starts_with(path, "/")||contains(path, "\\")||contains(path, parse_json("\"\\u0000\"")) {return ""}
+    cursor := root
+    try {
+        for part in split(path, "/") {
+            if part == ""||part == "."||part == ".."||starts_with(part, "-") {return ""}
+            cursor = cursor + "/" + part
+            if path_is_symlink(cursor) {return ""}
+        }
+        if file {
+            if path_is_file(cursor) == false||file_size(cursor) > 1048576 {return ""}
+        } else if path_is_dir(cursor) == false {return ""}
+    } except error {return ""}
+    return cursor
+}
+
+func render(spec, input, cwd) {
+    argv := []
+    for token in spec {
+        if type(token) == "string" {argv = push(argv, token);continue}
+        if value(token, "workspace", false) {argv = push(argv, cwd);continue}
+        field := token["field"]
+        data := value(input, field, value(token, "default", null))
+        flag := value(token, "flag", "")
+        if value(token, "toggle", false) {
+            if data == true {argv = push(argv, flag)}
+            continue
+        }
+        if type(data) == "null" {continue}
+        scope := value(token, "path", "")
+        if scope != "" {
+            selected := contained(cwd, data, ends_with(scope, "file"))
+            if selected == "" {return failure("local_tool_path", "Select a contained regular file or directory for " + field + ".")}
+            if starts_with(scope, "relative_") == false {data = selected}
+        }
+        if flag != "" {argv = push(argv, flag)}
+        argv = push(argv, to_string(data))
+    }
+    return {"ok": true, "argv": argv}
+}
+
+func child(req, binding, cwd, arguments) {
+    pack := req["pack"]
+    product := binding["product"]
+    argv := [pack["kujo"]]
+    if product != "" {
+        argv = concat(argv, ["run", path_join(pack[product], binding["entry"]), "--interpreter",
+        "--isolated-imports", "--untrusted", "--allow-fs-read", "--allow-clock", "--allow-env-read"])
+        if binding["process"] {argv = push(argv, "--allow-process-exec")}
+        if value(binding, "random", false) {argv = push(argv, "--allow-random")}
+        argv = push(argv, "--")
+    }
+    result := spawn_process(concat(argv, arguments), {
+        "cwd": cwd, "inherit_env": false, "timeout_ms": 22000, "max_output_bytes": 262144,
+        "env": {"PATH": pack["path"], "HOME": pack["home"], "LANG": "C", "KUJO_MODULE_PATH": value(pack, product, ""),
+            "KUJO_ISOLATED_IMPORTS": "1", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "core.fsmonitor", "GIT_CONFIG_VALUE_0": "false",
+            "GIT_CONFIG_KEY_1": "core.hooksPath", "GIT_CONFIG_VALUE_1": "/dev/null"}
+    })
+    if result.timed_out||result.stdout_truncated||result.stderr_truncated {
+        return failure("local_tool_limit", "Canonical command exceeded the time or output budget.")
+    }
+    data := null
+    if trim(result.stdout) != "" {
+        try {data = parse_json(result.stdout)} except error {}
+    }
+    return {"ok": true, "exit_code": result.exitcode, "data": data, "stdout": result.stdout}
+}
+
+func source_preview(req, binding, cwd, input) {
+    file := input["file"]
+    path := contained(cwd, file, true)
+    if path == ""||ends_with(file, ".kujo") == false||file_size(path) > 65536 {
+        return failure("local_source_path", "Select a contained .kujo file no larger than 64 KiB.")
+    }
+    original := read_file_beneath(cwd, file, 65536)
+    result := {"file": file, "sha256": sha256(original), "source_bytes": byte_length(original),
+        "scope": "single-file", "executed_program": false, "modified_source": false}
+    if binding["method"] == "format_source" {
+        formatted := child(req, binding, cwd, ["format", path, "--json"])
+        if formatted["ok"] == false {return formatted}
+        if formatted["exit_code"] != 0||type(formatted["data"]) != "dict"||
+        value(formatted["data"], "status", "") != "preview" {
+            return failure("local_format_failed", "Canonical formatting preview did not return a valid result.")
+        }
+        result["original"] = original
+        result["format"] = {"exit_code": 0, "diagnostics": formatted["data"], "stderr": ""}
+    } else {
+        for command in ["check", "lint"] {
+            check := child(req, binding, cwd, [command, path, "--json"])
+            if check["ok"] == false {return check}
+            if type(check["data"]) != "dict"&&type(check["data"]) != "array" {
+                return failure("local_source_protocol", "Canonical runtime did not return structured diagnostics.")
+            }
+            result[command] = {"exit_code": check["exit_code"], "diagnostics": check["data"], "stderr": ""}
+        }
+        result["valid"] = result["check"]["exit_code"] == 0
+    }
+    return {"ok": true, "result": result}
+}
+
+func preview_execution(req, input, cwd) {
+    paths := input["files"]
+    program := value(input, "entry", "")
+    program_args := value(input, "args", [])
+    mode := input["mode"]
+    argv := []
+    if mode == "run" {
+        if ends_with(program, ".kujo") == false||contains(paths, program) == 0 {
+            return failure("local_preview_entry", "Include the Kujo entry point in the reviewed files.")
+        }
+        for arg in program_args {
+            if contains(arg, parse_json("\"\\u0000\"")) {return failure("local_preview_argument", "Program arguments must be text.")}
+        }
+        argv = concat(["kujo", "run", "--interpreter", "--isolated-imports", program, "--"], program_args)
+    } else {
+        if program != ""||len(program_args) > 0 {return failure("local_preview_test_args", "Test preview accepts no entry point or program arguments.")}
+        fixtures := 0
+        for path in paths {
+            if regex_match(path, "^tests/[^/]+[.]kujo$") {
+                stem := substring(path, 0, len(path) - 5)
+                if contains(paths, stem + ".out") == 0&&contains(paths, stem + ".interpreter.out") == 0 {
+                    return failure("local_preview_test_output", "Include the expected output for every selected test fixture.")
+                }
+                fixtures = fixtures + 1
+            }
+        }
+        if fixtures == 0 {return failure("local_preview_test_fixture", "Include at least one Kujo test fixture.")}
+        argv = ["kujo", "test", "--runtime", "interpreter"]
+    }
+    entries := []
+    seen := []
+    total := 0
+    for path in paths {
+        if contains(seen, path)||contained(cwd, path, true) == "" {
+            return failure("local_preview_path", "Choose unique contained regular files.")
+        }
+        seen = push(seen, path)
+        bytes := read_file_beneath(cwd, path, 1048576)
+        total = total + byte_length(bytes)
+        if total > 4194304 {return failure("local_preview_limit", "The reviewed snapshot exceeds 4 MiB.")}
+        entries = push(entries, {"path": path, "sha256": sha256(bytes)})
+    }
+    execution := {"runtime_sha256": req["pack"]["runtime_sha256"], "mode": mode,
+        "entry": program, "args": program_args, "files": entries}
+    return {"ok": true, "result": {"command": argv, "total_bytes": total, "files": entries,
+            "execution_input": execution, "notice": "Preview only. No program was run and no approval was issued."}}
+}
+
+func handler(req, binding) {
+    return func(input, context) {
+        method := binding["method"]
+        config := req["config"]
+        if method == "catalog" {
+            index := load_json(req["plugin"], "manifests/discovery.json", 1048576)
+            return {"ok": true, "result": discover(index, {"kind": "ability", "limit": 10}, config, req["runtime"])}
+        }
+        if method == "receipts" {
+            if value(input, "include_result", false) {return failure("local_receipt_export", "Export full receipts from the operator CLI.")}
+            return {"ok": true, "result": receipts(config, {"limit": value(input, "limit", 20)})}
+        }
+        cwd := contained(config["repository"], value(input, "path", "."), false)
+        if cwd == "" {return failure("local_tool_workspace", "Select a directory inside the operator-bound repository.")}
+        if method == "preview_execution" {return preview_execution(req, input, cwd)}
+        if method == "inspect_source"||method == "format_source" {return source_preview(req, binding, cwd, input)}
+        rendered := render(binding["args"], input, cwd)
+        if rendered["ok"] == false {return rendered}
+        result := child(req, binding, cwd, rendered["argv"])
+        if result["ok"] == false {return result}
+        if type(result["data"]) == "dict" {return {"ok": true, "result": result["data"]}}
+        if type(result["data"]) == "array" {return {"ok": true, "result": {"items": result["data"], "exit_code": result["exit_code"]}}}
+        if binding["text"]&&result["exit_code"] == 0 {
+            return {"ok": true, "result": {"exit_code": 0, "stdout": result["stdout"]}}
+        }
+        return {"ok": false, "code": "local_tool_command", "message": "Canonical command did not return a usable result.",
+            "details": {"exit_code": result["exit_code"]}}
+    }
+}
+
+func registry(req) {
+    id := req["input"]["id"]
+    bindings := load_json(req["plugin"], "manifests/local-tools.json", 65536)
+    if has_key(bindings, id) == 0 {return failure("binding_unavailable", "No standalone binding is installed.")}
+    parity := load_json(req["plugin"], "manifests/parity.json", 2097152)
+    definition := find(parity["abilities"], id)["source_variants"][0]["definition"]
+    for effect in definition["effects"] {
+        if effect["kind"] != "read" {return failure("local_effect_forbidden", "The standalone read pack rejects effectful definitions.")}
+    }
+    step := register_ability_definition(create_ability_registry(), definition)
+    if step["ok"] == false {return step}
+    step = register_ability_binding(step["registry"], {
+        "schema": "kujo.ability.binding/v1", "ability_id": id, "ability_version": definition["version"],
+        "handler_id": id + ".standalone", "handler_version": "1.0.0", "handler": handler(req, bindings[id]),
+        "result_mode": "kujo.result/v1", "timeout_ms": 35000, "metadata": {}
+    })
+    if step["ok"] == false {return step}
+    return register_ability_exposure(step["registry"], {
+        "schema": "kujo.ability.exposure/v1", "ability_id": id, "ability_version": definition["version"],
+        "surface": "sdk", "name": id, "enabled": true, "public": false, "metadata": {}
+    })
+}
+
+req := request()
+print(to_json(invoke_pack(req, "standalone", registry(req), repository_review_policy)))

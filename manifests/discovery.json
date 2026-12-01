@@ -5,8 +5,8 @@
     "kind": "ability",
     "category": "ability",
     "owner": "ability",
-    "execution": "gateway",
-    "status": "Supported but not yet verified",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "essentials",
       "review",
@@ -22,8 +22,8 @@
     "kind": "ability",
     "category": "ability",
     "owner": "ability",
-    "execution": "gateway",
-    "status": "Supported but not yet verified",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "essentials",
       "review",
@@ -40,7 +40,7 @@
     "category": "casefile",
     "owner": "casefile",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -70,8 +70,8 @@
     "kind": "ability",
     "category": "concord",
     "owner": "concord",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -87,7 +87,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -100,7 +100,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -113,7 +113,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -126,7 +126,7 @@
     "category": "dispatch",
     "owner": "dispatch",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -138,9 +138,12 @@
     "kind": "ability",
     "category": "dispatch",
     "owner": "dispatch",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -151,8 +154,8 @@
     "kind": "ability",
     "category": "dossier",
     "owner": "dossier",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -167,8 +170,8 @@
     "kind": "ability",
     "category": "dossier",
     "owner": "dossier",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -184,7 +187,7 @@
     "category": "eval",
     "owner": "eval",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -197,8 +200,8 @@
     "kind": "ability",
     "category": "fence",
     "owner": "fence",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -288,7 +291,7 @@
     "category": "hermes",
     "owner": "kujo",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -299,10 +302,13 @@
     "title": "Lint Kujo source",
     "kind": "ability",
     "category": "hermes",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -312,10 +318,13 @@
     "title": "Get Kujo completion candidates",
     "kind": "ability",
     "category": "hermes",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -325,10 +334,13 @@
     "title": "Get Kujo editor diagnostics",
     "kind": "ability",
     "category": "hermes",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -340,7 +352,7 @@
     "category": "hermes",
     "owner": "mcp",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -353,7 +365,7 @@
     "category": "howl",
     "owner": "howl",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -366,8 +378,8 @@
     "kind": "ability",
     "category": "howl",
     "owner": "howl",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -383,7 +395,7 @@
     "category": "kennel",
     "owner": "kennel",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -395,10 +407,12 @@
     "kind": "ability",
     "category": "kennel",
     "owner": "kennel",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -409,8 +423,8 @@
     "kind": "ability",
     "category": "lens",
     "owner": "lens",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -426,7 +440,7 @@
     "category": "lens",
     "owner": "lens",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -472,7 +486,7 @@
     "category": "muzzle",
     "owner": "muzzle",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -485,7 +499,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -499,7 +513,7 @@
     "category": "opencode",
     "owner": "gateway",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -512,7 +526,7 @@
     "category": "opencode",
     "owner": "gateway",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -525,7 +539,7 @@
     "category": "opencode",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -538,7 +552,7 @@
     "category": "opencode",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -551,7 +565,7 @@
     "category": "opencode",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -564,7 +578,7 @@
     "category": "opencode",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -577,7 +591,7 @@
     "category": "opencode",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -590,7 +604,7 @@
     "category": "opencode",
     "owner": "leash",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -603,7 +617,7 @@
     "category": "opencode",
     "owner": "leash",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -616,7 +630,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -630,7 +644,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -644,7 +658,7 @@
     "category": "opencode",
     "owner": "runledger",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -658,7 +672,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -671,10 +685,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -685,10 +701,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -699,10 +717,12 @@
     "kind": "ability",
     "category": "opencode",
     "owner": "kujo-opencode",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
       "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -714,7 +734,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -728,7 +748,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -742,7 +762,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "build",
       "full",
@@ -756,7 +776,7 @@
     "category": "opencode",
     "owner": "watchdog",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -769,7 +789,7 @@
     "category": "packwrite",
     "owner": "packwrite",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -781,8 +801,8 @@
     "kind": "ability",
     "category": "packwrite",
     "owner": "packwrite",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -797,8 +817,8 @@
     "kind": "ability",
     "category": "packwrite",
     "owner": "packwrite",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -831,7 +851,7 @@
     "category": "rag",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -844,7 +864,7 @@
     "category": "rag",
     "owner": "rag",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -857,7 +877,7 @@
     "category": "redact",
     "owner": "redact",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -871,7 +891,7 @@
     "category": "redact",
     "owner": "redact",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -885,7 +905,7 @@
     "category": "runledger",
     "owner": "runledger",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -898,9 +918,11 @@
     "kind": "ability",
     "category": "runledger",
     "owner": "runledger",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
       "ship",
       "full",
       "custom"
@@ -913,7 +935,7 @@
     "category": "runledger",
     "owner": "runledger",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -925,10 +947,13 @@
     "title": "Check Kujo source",
     "kind": "ability",
     "category": "runtime",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -940,7 +965,7 @@
     "category": "runtime",
     "owner": "kujo",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -951,10 +976,13 @@
     "title": "Inspect Kujo runtime version",
     "kind": "ability",
     "category": "runtime",
-    "owner": "kujo",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "owner": "kujo-hermes",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -966,7 +994,7 @@
     "category": "scent",
     "owner": "scent",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "review",
       "build",
@@ -982,7 +1010,7 @@
     "category": "scout",
     "owner": "scout",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "essentials",
       "review",
@@ -1016,7 +1044,7 @@
     "category": "spec",
     "owner": "spec",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "review",
       "build",
@@ -1031,8 +1059,8 @@
     "kind": "ability",
     "category": "tribunal",
     "owner": "tribunal",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1048,7 +1076,7 @@
     "category": "tribunal",
     "owner": "tribunal",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -1061,8 +1089,8 @@
     "kind": "ability",
     "category": "versionseal",
     "owner": "versionseal",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -1078,7 +1106,7 @@
     "category": "watchdog",
     "owner": "watchdog",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -1091,7 +1119,7 @@
     "category": "watchdog",
     "owner": "watchdog",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "ship",
       "full",
@@ -1104,9 +1132,12 @@
     "kind": "ability",
     "category": "workcell",
     "owner": "workcell",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -1118,7 +1149,7 @@
     "category": "workcell",
     "owner": "workcell",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"
@@ -1130,9 +1161,12 @@
     "kind": "ability",
     "category": "workcell",
     "owner": "workcell",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -1143,9 +1177,12 @@
     "kind": "ability",
     "category": "workcell",
     "owner": "workcell",
-    "execution": "inventory",
-    "status": "Supported with external configuration",
+    "execution": "standalone",
+    "status": "Supported and verified",
     "profiles": [
+      "review",
+      "build",
+      "ship",
       "full",
       "custom"
     ]
@@ -1157,7 +1194,7 @@
     "category": "workflows",
     "owner": "kujo-workflows",
     "execution": "inventory",
-    "status": "Supported with external configuration",
+    "status": "Blocked by a canonical dependency",
     "profiles": [
       "full",
       "custom"

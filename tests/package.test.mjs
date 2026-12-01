@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { matchingProviderTool } from '../src/host/provider.mjs';
 import { sha, verifiedFile } from '../src/host/platform.mjs';
 
 const plugin = fileURLToPath(new URL('../', import.meta.url));
@@ -61,20 +60,18 @@ test('parity inventory covers every Hermes entry and preserves source schema var
   assert.equal(catalog.filter(item => item.kind === 'workflow').length, 44);
   assert.equal(catalog.filter(item => item.kind === 'factory').length, 5);
 });
-test('every audited Ability variant is eligible for an exact provider contract', async () => {
+test('every standalone command resolves to an audited read contract and pinned product', async () => {
+  const bindings = await json('manifests/local-tools.json');
   const parity = await json('manifests/parity.json');
-  for (const row of parity.abilities) {
-    for (const { definition } of row.source_variants) {
-      const tool = { name: row.id, inputSchema: definition.input_schema, outputSchema: definition.output_schema,
-        _meta: { 'kujo/abilityId': row.id, 'kujo/abilityVersion': definition.version,
-          'kujo/abilityDigest': 'a'.repeat(64), 'kujo/effects': definition.effects } };
-      assert.deepEqual(matchingProviderTool(row, [tool])?.definition, definition);
-      assert.equal(matchingProviderTool(row, [tool, tool]), null);
-      assert.equal(matchingProviderTool(row, [{ ...tool, inputSchema: {} }]), null);
-    }
+  const pins = await json('manifests/dependencies.json');
+  for (const [id, binding] of Object.entries(bindings)) {
+    const row = parity.abilities.find(item => item.id === id);
+    assert.equal(row.execution, 'standalone', id);
+    assert.ok(row.source_variants[0].definition.effects.every(effect => effect.kind === 'read'), id);
+    if (binding.product) assert.ok(pins.sources[binding.product], id);
   }
+  assert.equal(parity.abilities.filter(row => row.execution === 'standalone').length, Object.keys(bindings).length);
 });
-
 test('dependency manifest pins four runtime targets and committed source integrity', async () => {
   const lock = await json('manifests/dependencies.json');
   assert.equal(Object.keys(lock.runtimes).length, 4);

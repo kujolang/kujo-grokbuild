@@ -1,0 +1,405 @@
+{
+  "kujo.ability.catalog.list": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "catalog"
+  },
+  "kujo.ability.receipts.list": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "receipts"
+  },
+  "kujo.concord.artifacts.scan": {
+    "product": "concord",
+    "entry": "concord.kujo",
+    "args": [
+      "scan",
+      "--dir",
+      {
+        "workspace": true
+      },
+      "--format",
+      "json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.dispatch.workflow.validate": {
+    "product": "dispatch",
+    "entry": "dispatch.kujo",
+    "args": [
+      "validate",
+      "--workflow-file",
+      {
+        "field": "workflow_file",
+        "path": "relative_file"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.dossier.records.report": {
+    "product": "dossier",
+    "entry": "dossier.kujo",
+    "args": [
+      "report",
+      {
+        "field": "state_dir",
+        "flag": "--state",
+        "default": ".dossier",
+        "path": "directory"
+      },
+      "--json",
+      {
+        "field": "limit",
+        "flag": "--limit",
+        "default": 100
+      }
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.dossier.records.validate": {
+    "product": "dossier",
+    "entry": "dossier.kujo",
+    "args": [
+      "validate",
+      {
+        "field": "state_dir",
+        "flag": "--state",
+        "default": ".dossier",
+        "path": "directory"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.fence.architecture.check": {
+    "product": "fence",
+    "entry": "fence.kujo",
+    "args": [
+      "check",
+      "--format",
+      "json",
+      {
+        "field": "changed_only",
+        "flag": "--changed-only",
+        "toggle": true
+      },
+      {
+        "field": "baseline",
+        "flag": "--baseline",
+        "toggle": true
+      }
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.hermes.lint.execute": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "lint",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.hermes.lsp.complete.execute": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "lsp-complete",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--json",
+      {
+        "field": "line",
+        "flag": "--line"
+      },
+      {
+        "field": "column",
+        "flag": "--column"
+      }
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.hermes.lsp.diagnostics.execute": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "lsp-diagnostics",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.howl.showcase.validate": {
+    "product": "howl",
+    "entry": "howl.kujo",
+    "args": [
+      "validate",
+      {
+        "field": "manifest",
+        "flag": "--manifest",
+        "default": "howl.json",
+        "path": "file"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli"
+  },
+  "kujo.kennel.project.validate": {
+    "product": "kennel",
+    "entry": "kennel.kujo",
+    "args": [
+      "validate",
+      "--project-dir",
+      {
+        "workspace": true
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli"
+  },
+  "kujo.lens.flow.validate": {
+    "product": "lens",
+    "entry": "lens.kujo",
+    "args": [
+      "flow",
+      {
+        "field": "flow_file",
+        "path": "file"
+      },
+      "--validate",
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.opencode.source.format": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "format_source"
+  },
+  "kujo.opencode.source.inspect": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "inspect_source"
+  },
+  "kujo.opencode.source.preview": {
+    "product": "",
+    "entry": "",
+    "args": [],
+    "process": false,
+    "text": false,
+    "method": "preview_execution"
+  },
+  "kujo.packwrite.pack.summary": {
+    "product": "packwrite",
+    "entry": "packwrite.kujo",
+    "args": [
+      "summary",
+      {
+        "field": "output_dir",
+        "flag": "--output",
+        "default": "agent",
+        "path": "relative_directory"
+      },
+      "--json",
+      {
+        "field": "config",
+        "flag": "--config",
+        "path": "file"
+      }
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.packwrite.pack.validate": {
+    "product": "packwrite",
+    "entry": "packwrite.kujo",
+    "args": [
+      "validate",
+      {
+        "field": "output_dir",
+        "flag": "--output",
+        "default": "agent",
+        "path": "relative_directory"
+      },
+      "--json",
+      {
+        "field": "config",
+        "flag": "--config",
+        "path": "file"
+      }
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.runledger.runs.report": {
+    "product": "runledger",
+    "entry": "runledger.kujo",
+    "args": [
+      "report",
+      {
+        "field": "task",
+        "flag": "--task"
+      }
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli"
+  },
+  "kujo.runtime.source.check": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "check",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.runtime.version.inspect": {
+    "product": "",
+    "entry": "",
+    "args": [
+      "--version"
+    ],
+    "process": false,
+    "text": true,
+    "method": "cli"
+  },
+  "kujo.tribunal.proposal.validate": {
+    "product": "tribunal",
+    "entry": "tribunal.kujo",
+    "args": [
+      "validate",
+      {
+        "field": "file",
+        "path": "file"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.versionseal.records.validate": {
+    "product": "versionseal",
+    "entry": "versionseal.kujo",
+    "args": [
+      "validate",
+      {
+        "field": "state_dir",
+        "flag": "--state",
+        "default": ".versionseal",
+        "path": "directory"
+      },
+      "--json",
+      {
+        "field": "record_id",
+        "flag": "--id"
+      }
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.workcell.definition.inspect": {
+    "product": "workcell",
+    "entry": "main.kujo",
+    "args": [
+      "inspect",
+      {
+        "field": "file",
+        "flag": "--file",
+        "path": "file"
+      },
+      "--repo",
+      {
+        "workspace": true
+      },
+      "--summary"
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.workcell.definition.validate": {
+    "product": "workcell",
+    "entry": "main.kujo",
+    "args": [
+      "validate",
+      {
+        "field": "file",
+        "flag": "--file",
+        "path": "file"
+      },
+      "--json"
+    ],
+    "process": false,
+    "text": false,
+    "method": "cli"
+  },
+  "kujo.workcell.runtime.doctor": {
+    "product": "workcell",
+    "entry": "main.kujo",
+    "args": [
+      "doctor",
+      "--repo",
+      {
+        "workspace": true
+      },
+      "--json"
+    ],
+    "process": true,
+    "text": false,
+    "method": "cli",
+    "random": true
+  }
+}

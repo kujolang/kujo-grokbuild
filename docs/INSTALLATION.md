@@ -20,7 +20,7 @@ Opt into ShipCheck with `./bin/kujo-grokbuild setup --workspace /absolute/path/t
 Enable optional repository profiling and generated-manifest validation with `./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --mcp-core --profile build`. Include both switches in setup when you want both optional packs. Supply already downloaded, exact bytes via the caller-controlled KUJO_GROKBUILD_OFFLINE_ARTIFACTS directory for a disconnected machine. plan lists the required filenames and hashes.
 
 
-Enable the optional Foreman read pack with `--foreman`. To connect existing canonical execution providers, follow [Canonical providers](CANONICAL-PROVIDERS.md).
+Full setup provisions Foreman, MCP core, ShipCheck, and the other packaged Kujo products together. Use `--foreman` or `--tools` to include those packs in another profile. See [Standalone Abilities](STANDALONE-ABILITIES.md).
 
 ### Desktop workspace registration
 
