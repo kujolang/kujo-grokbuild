@@ -117,9 +117,9 @@ if (mode === '--parity') {
     await mkdir(join(workspace, 'tests'));
     await fixture('tests/smoke.kujo', 'print("verified")\n');
     await fixture('tests/smoke.out', 'verified\n');
+    git('add', 'main.kujo', 'tests');
+    git('commit', '-qm', 'Foreman check and test fixtures');
   }
-  git('add', 'main.kujo');
-  git('commit', '-qm', 'Foreman check fixture');
   const args = ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace, '--profile', 'full'];
   if (process.env.KUJO_PROBE_LENS_BROWSERS) args.push('--lens-browsers', process.env.KUJO_PROBE_LENS_BROWSERS);
   if (process.env.KUJO_PROBE_FOREMAN_IMAGE) args.push('--foreman-image', process.env.KUJO_PROBE_FOREMAN_IMAGE,
@@ -260,6 +260,7 @@ try {
   if (process.env.KUJO_PROBE_FOREMAN_IMAGE) {
     productEvidence.foreman = [];
     const verify = async (check, expected) => {
+      assert.equal(git('status', '--porcelain').toString(), '');
       const result = await trial('kujo.foreman.verification.execute', {
         repository: '.', check_id: check, idempotency_key: 'parity-' + check + '-' + expected,
       }, true);

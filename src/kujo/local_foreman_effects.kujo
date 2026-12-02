@@ -32,6 +32,10 @@ export func foreman_plan(req, input, method) {
         }
         revision := git(req, ["rev-parse", "--verify", "HEAD"], root)
         if revision.success == false {return failure("foreman_workcell_checkout", "Workcell needs a committed checkout.")}
+        clean := git(req, ["status", "--porcelain", "--untracked-files=all"], root)
+        if clean.success == false||clean.stdout_truncated||trim(clean.stdout) != "" {
+            return failure("foreman_workcell_dirty", "Commit the intended changes and use a clean checkout for Foreman verification.")
+        }
         return {"ok": true, "execution": "workcell", "check_id": check, "commit": trim(revision.stdout),
             "image": image, "engine_identity": engine["identity"]}
     }
