@@ -1,0 +1,58 @@
+{
+  "schema": "kujo.grokbuild.standalone-effect-verification/v1",
+  "authorization": "Automated pseudo-terminal exercised decline, explicit confirmation, single-use rejection and canonical receipt export.",
+  "platform": "darwin x64",
+  "surface": "Local stdio MCP; native desktop and manual terminal confirmation are separate gates.",
+  "evidence": [
+    {
+      "ability_id": "kujo.hermes.format.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "324732d3dd1d654a7703bbc6b07e87441c400f6e0ff55042bba03fe265846151",
+      "duration_ms": 42,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796216630282-3f5dda4f-7b81-4d07-85cd-a37d7576c9a5",
+      "metadata": {
+        "checkout_identity_digest": "c011374421ab8b8ec4f280acafe90f5aa694e6a029907dd582e42ebb457e6709",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0"
+        },
+        "input_digest": "d441a33a3fcddbc62756e28003223692a9f86590e94f1157d65eab64a85a6c4e",
+        "workspace_digest": "11b5eae254c4ed0b08c31832000d2a39597cb73607cd96a6d8ccba41db15e0c0"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-4b0dfacf5d3ba8d7d279b235",
+      "sha256": "7f786762b22a208360f3ef6d6da743a9744487298cc8d8f1476027852214fd26",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.hermes.format.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "1796216630282-3f5dda4f-7b81-4d07-85cd-a37d7576c9a5",
+      "definition_digest": "324732d3dd1d654a7703bbc6b07e87441c400f6e0ff55042bba03fe265846151",
+      "duration_ms": 100,
+      "error_code": "",
+      "invocation_id": "1796216631684-5341e7c4-c401-4e27-abbc-d6454f253897",
+      "metadata": {
+        "checkout_identity_digest": "c011374421ab8b8ec4f280acafe90f5aa694e6a029907dd582e42ebb457e6709",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0"
+        },
+        "input_digest": "d441a33a3fcddbc62756e28003223692a9f86590e94f1157d65eab64a85a6c4e",
+        "workspace_digest": "11b5eae254c4ed0b08c31832000d2a39597cb73607cd96a6d8ccba41db15e0c0"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-0011c87c0986652f8ecca227",
+      "sha256": "387804c2d84475cdc5a4188fbf491168af654ce635c2dd8b817476ec37094c86",
+      "status": "succeeded",
+      "kind": "fixture_operator_tty",
+      "product_verdict": "written"
+    }
+  ]
+}

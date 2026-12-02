@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { chmod, cp, mkdtemp, mkdir, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, cp, mkdtemp, mkdir, readFile, readdir, realpath, rename, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { once } from 'node:events';
@@ -310,6 +310,8 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       assert.equal(write.evidence.status, 'approval_required', JSON.stringify(write));
       assert.equal(await readFile(source, 'utf8'), 'print( "operator" )\n');
       const key = write.approval_request.request_id;
+      const requestFile = join(env.KUJO_GROKBUILD_STATE, 'workspaces', sha(await realpath(workspace)), 'approvals', key + '.json');
+      assert.equal((await stat(requestFile)).mode & 0o077, 0);
       await assert.rejects(cli('approve', '--workspace', workspace, '--invocation-id', key), /requires an operator terminal/);
       const approveFixture = async (requestId = key) => JSON.parse((await run(process.execPath, ['--input-type=module', '-e', `
         import { readFile, realpath } from 'node:fs/promises';

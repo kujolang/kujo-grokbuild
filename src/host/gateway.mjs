@@ -46,21 +46,27 @@ async function workspace(roots) {
   }
 }
 
-export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, networkAccess = false, isolatedGit = false, timeout = 40000, maxOutput = 524288 } = {}) {
+export function worker(binary, entry, request, { moduleRoot, write = false, processAccess = false, networkAccess = false, isolatedGit = false, privateCreation = false, timeout = 40000, maxOutput = 524288 } = {}) {
   const argv = ['run', join(plugin, 'src', 'kujo', entry), '--interpreter', '--isolated-imports',
     '--untrusted', '--allow-fs-read'];
   if (write) argv.push('--allow-fs-write', '--allow-clock');
   if (processAccess) argv.push('--allow-process-exec', '--allow-env-read');
   if (networkAccess) argv.push('--allow-net-client');
   return new Promise(resolve => {
-    const child = spawn(binary, argv, {
+    const options = {
       cwd: plugin, env: { PATH: safePath, LANG: 'C', ...(moduleRoot ? { KUJO_MODULE_PATH: moduleRoot } : {}),
         ...(networkAccess ? { KUJO_ALLOW_PRIVATE_NETWORK_DESTINATIONS: '1' } : {}),
         ...(isolatedGit ? { GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_COUNT: '3',
           GIT_CONFIG_KEY_0: 'core.fsmonitor', GIT_CONFIG_VALUE_0: 'false', GIT_CONFIG_KEY_1: 'core.hooksPath',
           GIT_CONFIG_VALUE_1: '/dev/null', GIT_CONFIG_KEY_2: 'diff.external', GIT_CONFIG_VALUE_2: '' } : {}) },
       stdio: ['pipe', 'pipe', 'ignore'], detached: true,
-    });
+    };
+    // Approval envelopes contain the exact request. Inherit a private mask
+    // before the runtime creates its atomic temp file, then restore the host.
+    const mask = privateCreation ? process.umask(0o077) : undefined;
+    let child;
+    try { child = spawn(binary, argv, options); }
+    finally { if (mask !== undefined) process.umask(mask); }
     let bytes = 0;
     let error = null;
     const chunks = [];
@@ -203,6 +209,7 @@ export function createGateway() {
         pack.revisions.kujo = lock.runtime_version;
         pack.runtime_sha256 = lock.runtimes[target].binary_sha256;
         return worker(binary, 'local_tools.kujo', request, { moduleRoot: abilityRoot, write: true,
+          privateCreation: Boolean(standalone.approval && tool === 'kujo_execute' && !operator),
           timeout: standalone.method === 'packwrite_init' && operator ? 120000 : 40000,
           networkAccess: standalone.method.startsWith('watchdog_') || standalone.method === 'leash_deliver',
           processAccess: !standalone.method.startsWith('watchdog_') && !standalone.method.startsWith('leash_') && !['catalog', 'receipts', 'preview_execution'].includes(standalone.method) });

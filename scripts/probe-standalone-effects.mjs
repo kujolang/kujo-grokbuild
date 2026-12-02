@@ -13,8 +13,8 @@ const workcellImage = process.env.KUJO_GROKBUILD_PROBE_WORKCELL_IMAGE;
 if (workcellImage && !/^[A-Za-z0-9][A-Za-z0-9_./:-]*@sha256:[0-9a-f]{64}$/.test(workcellImage)) {
   throw new Error('Use a digest-pinned Workcell probe image');
 }
-if (!output || (mode !== undefined && !['--remaining', '--dispatch', '--production-routes'].includes(mode)) || process.argv.length > 4) {
-  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch|--production-routes]');
+if (!output || (mode !== undefined && !['--remaining', '--dispatch', '--production-routes', '--terminal'].includes(mode)) || process.argv.length > 4) {
+  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch|--production-routes|--terminal]');
 }
 const staging = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-effects-'));
 const workspace = await realpath(await mkdir(join(staging, 'checkout'), { recursive: true }));
@@ -120,6 +120,53 @@ async function save(result,kind) {
  const parsed=JSON.parse(bytes);
  evidence.push({kind,evidence:result.evidence,product_verdict:parsed.result?.verdict??parsed.result?.ok??parsed.result?.status??parsed.result?.valid??null});
 }
+function terminalApproval(requestId, answer) {
+  const driver = String.raw`
+import errno
+import os
+import pty
+import select
+import subprocess
+import sys
+import time
+
+binary, workspace, request, answer = sys.argv[1:]
+master, slave = pty.openpty()
+child = subprocess.Popen([binary, 'approve', '--workspace', workspace, '--invocation-id', request],
+                         stdin=slave, stdout=slave, stderr=slave)
+os.close(slave)
+try:
+    deadline = time.monotonic() + 20
+    captured = bytearray()
+    sent = False
+    while time.monotonic() < deadline:
+        if not select.select([master], [], [], 0.2)[0]:
+            continue
+        try:
+            chunk = os.read(master, 4096)
+        except OSError as error:
+            if error.errno == errno.EIO:
+                break
+            raise
+        if not chunk:
+            break
+        captured.extend(chunk)
+        if not sent and b'Type APPROVE' in captured:
+            os.write(master, (answer + '\n').encode())
+            sent = True
+    sys.stdout.buffer.write(captured)
+    raise SystemExit(child.wait(timeout=max(0.1, deadline - time.monotonic())))
+finally:
+    os.close(master)
+    if child.poll() is None:
+        child.kill()
+        child.wait()
+`;
+  const text = execFileSync('python3', ['-c', driver, join(plugin, 'bin/kujo-grokbuild'), workspace, requestId, answer],
+    { cwd: plugin, encoding: 'utf8', timeout: 25000 });
+  const clean = text.replaceAll('\r', '');
+  return JSON.parse(clean.slice(clean.lastIndexOf('\n{') + 1));
+}
 async function trial(ability,input={},approve=false) {
  const request={id:ability,input};
  const first=await client.call('kujo_execute',request);
@@ -183,7 +230,22 @@ async function qualifyRemaining() {
 }
 try {
  console.log(JSON.stringify({ready: (await client.call('kujo_status')).ready_local_abilities}));
- if (mode === '--production-routes') {
+ if (mode === '--terminal') {
+  const input = { id: 'kujo.hermes.format.execute', input: { file: 'source.kujo' } };
+  const pending = await client.call('kujo_execute', input);
+  assert.equal(pending.evidence.status, 'approval_required');
+  await save(pending, 'mcp');
+  const id = pending.approval_request.request_id;
+  const initial = await readFile(join(workspace, 'source.kujo'), 'utf8');
+  assert.equal(terminalApproval(id, 'DECLINE').code, 'operator_declined');
+  assert.equal(await readFile(join(workspace, 'source.kujo'), 'utf8'), initial);
+  const applied = terminalApproval(id, 'APPROVE');
+  assert.equal(applied.ok, true);
+  assert.equal(applied.evidence.approval_id, id);
+  assert.notEqual(await readFile(join(workspace, 'source.kujo'), 'utf8'), initial);
+  await save(applied, 'fixture_operator_tty');
+  assert.throws(() => terminalApproval(id, 'APPROVE'), error => /already consumed/.test(String(error.stdout)));
+ } else if (mode === '--production-routes') {
   const workcell = await trial('kujo.workcell.definition.run', { file: 'workcell.json' }, true);
   const pack = await trial('kujo.packwrite.pack.init', { prompt_file: 'MEGA_PROMPT.md', provider: 'local', model: 'fixture' }, true);
   const approved = await trial('kujo.workflows.loop.run', { config: 'loop.yml' }, true);
@@ -245,7 +307,9 @@ try {
  if (modelFixture) await new Promise(resolve => modelFixture.close(resolve));
  await writeFile(output, JSON.stringify({
    schema: 'kujo.grokbuild.standalone-effect-verification/v1',
-   authorization: 'Fixture operator exercised the exact packet and canonical approval path.',
+   authorization: mode === '--terminal'
+     ? 'Automated pseudo-terminal exercised decline, explicit confirmation, single-use rejection and canonical receipt export.'
+     : 'Fixture operator exercised the exact packet and canonical approval path.',
    platform: `${process.platform} ${process.arch}`,
    surface: 'Local stdio MCP; native desktop and manual terminal confirmation are separate gates.',
    ...(mode === '--production-routes' ? { packwrite_provider_fixture: true, workcell_probe_image: workcellImage ?? null } : {}),
