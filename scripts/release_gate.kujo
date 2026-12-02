@@ -55,6 +55,39 @@ func verify_local_packs(evidence) {
     assert(len(verified) == len(products), "Canonical evidence is missing successful local executions")
 }
 
+func verify_foreman_parity(proof, sources) {
+    ability_id := "kujo.foreman.verification.execute"
+    cases := {"verify-kujo-check:passed": "completed", "verify-kujo-tests:passed": "completed",
+        "verify-kujo-check:failed": "workload-failed"}
+    outcomes := proof["product_evidence"]["foreman"]
+    assert(type(outcomes) == "array"&&len(outcomes) == len(cases), "Expected three isolated Foreman outcomes")
+    recorded := {}
+    approvals := {}
+    for receipt in proof["evidence"] {
+        if receipt["ability_id"] != ability_id {continue}
+        if receipt["status"] == "approval_required" {approvals[receipt["invocation_id"]] = true}
+        if receipt["status"] != "succeeded" {continue}
+        approval_id := receipt["approval_id"]
+        assert(receipt["policy"] == "approval_required"&&approvals[approval_id] == true,
+        "Missing single-use Foreman fixture approval")
+        approvals[approval_id] = false
+        pins := receipt["metadata"]["dependency_revisions"]
+        assert(pins["ability"] == sources["ability"]["revision"]&&pins["workcell"] == sources["workcell"]["revision"]&&
+        pins["kujo-foreman"] == sources["kujo-foreman"]["revision"], "Foreman receipt does not match pinned dependencies")
+        recorded[receipt["receipt_id"]] = receipt["product_verdict"]
+    }
+    matched_cases := {}
+    for outcome in outcomes {
+        key := outcome["check_id"] + ":" + outcome["verdict"]
+        receipt_id := outcome["ability_receipt_id"]
+        assert(has_key(cases, key) == 1&&has_key(matched_cases, key) == 0&&cases[key] == outcome["workcell_status"]&&
+        recorded[receipt_id] == outcome["verdict"]&&regex_match(outcome["receipt_sha256"], "^[0-9a-f]{64}$")&&
+        regex_match(outcome["image"], "^sha256:[0-9a-f]{64}$")&&len(outcome["workcell_run_id"]) > 0,
+        "Invalid Foreman Workcell evidence for " + key)
+        matched_cases[key] = true
+    }
+}
+
 func verify_parity(manifest) {
     expected_external := ["kujo.opencode.gateway.call", "kujo.opencode.gateway.list"]
     assert(manifest["schema"] == "kujo.grokbuild.parity/v1", "Invalid Ability parity manifest")
@@ -95,6 +128,11 @@ func verify_parity(manifest) {
             regex_match(ref["sha256"], "^[0-9a-f]{64}$") {matched = true}
         }
         assert(matched, "Missing retained canonical execution evidence for " + id)
+        if id == "kujo.foreman.verification.execute" {
+            proof := parse_json(read_file_beneath(".", "demos/foreman-workcell-evidence.json", 524288))
+            sources := parse_json(read_file_beneath(".", "manifests/dependencies.json", 65536))["sources"]
+            verify_foreman_parity(proof, sources)
+        }
         verified = verified + 1
     }
     assert(len(seen) == manifest["counts"]["ability"]&&baseline == 51&&excluded == len(expected_external),

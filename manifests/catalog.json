@@ -322,7 +322,7 @@
       "custom"
     ],
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "dependency": "workcell",
     "hermes_baseline": false
   },

@@ -4,7 +4,7 @@
     { "id": "local-canonical-pack", "status": "passed", "evidence": "demos/local-evidence.json" },
     { "id": "grok-build-cli-registration", "status": "passed", "evidence": "demos/grok-cli-evidence.json" },
     { "id": "native-desktop-execution", "status": "blocked", "evidence": "docs/GROK-BUILD-HOST-CAPABILITIES.md" },
-    { "id": "execution-parity", "status": "blocked", "evidence": "manifests/parity.json" },
+    { "id": "execution-parity", "status": "passed", "evidence": "manifests/parity.json" },
     { "id": "effectful-approvals", "status": "blocked", "evidence": "docs/APPROVALS.md" },
     { "id": "interactive-host-matrix", "status": "blocked", "evidence": "docs/COMPATIBILITY.md" },
     { "id": "factory-integration", "status": "blocked", "evidence": "docs/FACTORIES.md" },

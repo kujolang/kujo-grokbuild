@@ -181,12 +181,17 @@ def main():
                "kujo_mcp_make": "kujo.hermes.mcp.make.execute", "kujo_rag_query": "kujo.rag.knowledge.query",
                "kujo_watchdog": "kujo.watchdog.service.health"}
     recorded = []
+    evidence_platforms = {"darwin": "macOS x64", "darwin x64": "macOS x64", "linux x64": "Linux x64"}
     for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json",
                           "demos/standalone-effect-evidence.json", "demos/standalone-qualification-evidence.json",
-                          "demos/standalone-production-routes-evidence.json", "demos/standalone-parity-evidence.json"):
+                          "demos/standalone-production-routes-evidence.json", "demos/standalone-parity-evidence.json",
+                          "demos/foreman-workcell-evidence.json"):
         location = HERE / evidence_path
         if location.exists():
-            recorded.extend({**row, "artifact": evidence_path} for row in json.loads(location.read_text())["evidence"])
+            report = json.loads(location.read_text())
+            platform = report.get("platform", "macOS x64")
+            recorded.extend({**row, "artifact": evidence_path, "platform": evidence_platforms.get(platform, platform)}
+                            for row in report["evidence"])
     standalone = json.loads((HERE / "manifests/local-tools.json").read_text())
     entries, index = [], []
     for identifier, (definition, dependency, source) in sorted(abilities.items()):
@@ -261,7 +266,9 @@ def main():
                 "Gateway operation, standalone canonical Ability invocation unavailable."),
             "dependencies": [dependency] if dependency else [],
             "verification_scope": (
-                "Local MCP contract client on macOS x64" if verified else
+                "Local MCP contract client on " + ", ".join(sorted({
+                    r.get("platform") or "macOS x64" for r in receipts if r["status"] == "succeeded"
+                })) if verified else
                 "No canonical execution evidence"
             ),
             "test_evidence": sorted({r["artifact"] for r in receipts}) if verified else [],

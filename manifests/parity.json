@@ -3525,7 +3525,7 @@
         "custom"
       ],
       "execution": "standalone",
-      "status": "Supported but not yet verified",
+      "status": "Supported and verified",
       "dependency": "workcell",
       "hermes_baseline": false,
       "version": "1.0.0",
@@ -3599,8 +3599,11 @@
       "dependencies": [
         "workcell"
       ],
-      "verification_scope": "No canonical execution evidence",
-      "test_evidence": [],
+      "verification_scope": "Local MCP contract client on Linux x64",
+      "test_evidence": [
+        "demos/foreman-workcell-evidence.json",
+        "demos/standalone-effect-evidence.json"
+      ],
       "receipt_references": [
         {
           "receipt_id": "receipt-4fde378a40f5a6940c22b034",
@@ -3608,6 +3611,48 @@
           "status": "approval_required",
           "sha256": "7a80e9eff1274ec78d00b3ea58801a9f8805b9310fb9ad9e4c1b2d534c86afae",
           "artifact": "demos/standalone-effect-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-cbd5c0a461b763f38edce5e8",
+          "invocation_id": "1796247689721-c2e30854-22a1-4ec0-a362-a555a61c5d4b",
+          "status": "approval_required",
+          "sha256": "07c778c9c7081eaa0b506b9ebb440902ba442dc1016a51a85a2b34b9f595c300",
+          "artifact": "demos/foreman-workcell-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-d368ac6e438ea1b5c2440f9d",
+          "invocation_id": "1796247690128-7af9d78f-da08-4425-bd7a-a6194d12f261",
+          "status": "succeeded",
+          "sha256": "96a24b3053d795ad250386167ffe82f8f47757cf1c71ebc28c44242531df6482",
+          "artifact": "demos/foreman-workcell-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-6d629e3fe8afc938175c0698",
+          "invocation_id": "1796247693690-9270558a-dbce-41a0-8502-e7bd962eade2",
+          "status": "approval_required",
+          "sha256": "cd059f377978196151f2709e95b15fab062e6800c4577ef61ab62d28e27d6225",
+          "artifact": "demos/foreman-workcell-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-13bea7ac0d8c86e973953510",
+          "invocation_id": "1796247693981-99fc2856-206f-4fcb-a120-f8f3d94db285",
+          "status": "succeeded",
+          "sha256": "b4842a7324ff2350632149730f965a819fb31f34c3cc9c91bead8ee34da6a867",
+          "artifact": "demos/foreman-workcell-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-144d3064cd10ddc07004318a",
+          "invocation_id": "1796247695120-2b27fd76-4202-49a0-86cf-8d469339cdef",
+          "status": "approval_required",
+          "sha256": "9f9980aee8b7ea9bff299d9cf00f4f7daf18ace410b7a9c032ddc6687bc390b4",
+          "artifact": "demos/foreman-workcell-evidence.json"
+        },
+        {
+          "receipt_id": "receipt-b997a45157a265d9564192d5",
+          "invocation_id": "1796247695420-ed1c7671-9865-4487-a26b-bfc65f5247c6",
+          "status": "succeeded",
+          "sha256": "b3cc8bbe90dc3be2dea1b9dd9ae79be82ce580edc367134f0706a2fa33bc61c8",
+          "artifact": "demos/foreman-workcell-evidence.json"
         }
       ],
       "source_variants": [

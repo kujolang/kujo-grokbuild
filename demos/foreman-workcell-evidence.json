@@ -1,0 +1,210 @@
+{
+  "schema": "kujo.grokbuild.standalone-effect-verification/v1",
+  "authorization": "Fixture operator exercised the exact packet and canonical approval path.",
+  "product_evidence": {
+    "foreman": [
+      {
+        "check_id": "verify-kujo-check",
+        "verdict": "passed",
+        "workcell_run_id": "wc-2c23963317ce414ba0bff941985f5244",
+        "receipt_sha256": "267c5a0caf4b77148165f04c0c9fb9dc60efc20583ea6e828e22a259376c98a9",
+        "image": "sha256:a4a03f17885a3a117eb0a043e5ef94b24b11d3a92cdc9b8a9506125da215f0da",
+        "source_commit": "a7e399380d832df15fe36a92020723906998ab24",
+        "workcell_status": "completed",
+        "ability_receipt_id": "receipt-d368ac6e438ea1b5c2440f9d"
+      },
+      {
+        "check_id": "verify-kujo-tests",
+        "verdict": "passed",
+        "workcell_run_id": "wc-a2aa2f4b047a479b84bc6e7d18b629e8",
+        "receipt_sha256": "90993c3d28b2fcb090d178ce176327d0b923949e90d35b98bab4d9292174505c",
+        "image": "sha256:a4a03f17885a3a117eb0a043e5ef94b24b11d3a92cdc9b8a9506125da215f0da",
+        "source_commit": "a7e399380d832df15fe36a92020723906998ab24",
+        "workcell_status": "completed",
+        "ability_receipt_id": "receipt-13bea7ac0d8c86e973953510"
+      },
+      {
+        "check_id": "verify-kujo-check",
+        "verdict": "failed",
+        "workcell_run_id": "wc-0429deba38aa4f8e9892854524391564",
+        "receipt_sha256": "cf6dd5fd80a8805d134918a5dd8d61a97f0ee8e33dc72f0d5d4863627585c70b",
+        "image": "sha256:a4a03f17885a3a117eb0a043e5ef94b24b11d3a92cdc9b8a9506125da215f0da",
+        "source_commit": "93c4af5c738b3bde21a08a68aae2ad33b15ce11f",
+        "workcell_status": "workload-failed",
+        "ability_receipt_id": "receipt-b997a45157a265d9564192d5"
+      }
+    ]
+  },
+  "platform": "linux x64",
+  "surface": "Local stdio MCP; native desktop and manual terminal confirmation are separate gates.",
+  "evidence": [
+    {
+      "ability_id": "kujo.foreman.verification.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "9fd206a9bb530626e75f451ceaee28d1894c97530984a8c5bc71c45069e0d0db",
+      "duration_ms": 61,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796247689721-c2e30854-22a1-4ec0-a362-a555a61c5d4b",
+      "metadata": {
+        "checkout_identity_digest": "b6214f9c6722a581c89d04b5e097cfb6c28b1a254fd9bd56be84d17aa13d0089",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "81cd507705cbf3b62fc5894b852c9bdf4ff098638bb3282b9c8d17b476f9568c",
+        "workspace_digest": "347c3fdad1ac3a69e76fcb5212284f237f36ed01351feb8617c761ca29c5c5f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-cbd5c0a461b763f38edce5e8",
+      "sha256": "07c778c9c7081eaa0b506b9ebb440902ba442dc1016a51a85a2b34b9f595c300",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.foreman.verification.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "1796247689721-c2e30854-22a1-4ec0-a362-a555a61c5d4b",
+      "definition_digest": "9fd206a9bb530626e75f451ceaee28d1894c97530984a8c5bc71c45069e0d0db",
+      "duration_ms": 3275,
+      "error_code": "",
+      "invocation_id": "1796247690128-7af9d78f-da08-4425-bd7a-a6194d12f261",
+      "metadata": {
+        "checkout_identity_digest": "b6214f9c6722a581c89d04b5e097cfb6c28b1a254fd9bd56be84d17aa13d0089",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "81cd507705cbf3b62fc5894b852c9bdf4ff098638bb3282b9c8d17b476f9568c",
+        "workspace_digest": "347c3fdad1ac3a69e76fcb5212284f237f36ed01351feb8617c761ca29c5c5f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-d368ac6e438ea1b5c2440f9d",
+      "sha256": "96a24b3053d795ad250386167ffe82f8f47757cf1c71ebc28c44242531df6482",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "passed"
+    },
+    {
+      "ability_id": "kujo.foreman.verification.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "9fd206a9bb530626e75f451ceaee28d1894c97530984a8c5bc71c45069e0d0db",
+      "duration_ms": 1,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796247693690-9270558a-dbce-41a0-8502-e7bd962eade2",
+      "metadata": {
+        "checkout_identity_digest": "b6214f9c6722a581c89d04b5e097cfb6c28b1a254fd9bd56be84d17aa13d0089",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "d0dc3d5962d88771799727fcf6275e09997839b7feadd0039389b062ba11bd88",
+        "workspace_digest": "347c3fdad1ac3a69e76fcb5212284f237f36ed01351feb8617c761ca29c5c5f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-6d629e3fe8afc938175c0698",
+      "sha256": "cd059f377978196151f2709e95b15fab062e6800c4577ef61ab62d28e27d6225",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.foreman.verification.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "1796247693690-9270558a-dbce-41a0-8502-e7bd962eade2",
+      "definition_digest": "9fd206a9bb530626e75f451ceaee28d1894c97530984a8c5bc71c45069e0d0db",
+      "duration_ms": 827,
+      "error_code": "",
+      "invocation_id": "1796247693981-99fc2856-206f-4fcb-a120-f8f3d94db285",
+      "metadata": {
+        "checkout_identity_digest": "b6214f9c6722a581c89d04b5e097cfb6c28b1a254fd9bd56be84d17aa13d0089",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "d0dc3d5962d88771799727fcf6275e09997839b7feadd0039389b062ba11bd88",
+        "workspace_digest": "347c3fdad1ac3a69e76fcb5212284f237f36ed01351feb8617c761ca29c5c5f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-13bea7ac0d8c86e973953510",
+      "sha256": "b4842a7324ff2350632149730f965a819fb31f34c3cc9c91bead8ee34da6a867",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "passed"
+    },
+    {
+      "ability_id": "kujo.foreman.verification.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "9fd206a9bb530626e75f451ceaee28d1894c97530984a8c5bc71c45069e0d0db",
+      "duration_ms": 1,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796247695120-2b27fd76-4202-49a0-86cf-8d469339cdef",
+      "metadata": {
+        "checkout_identity_digest": "b6214f9c6722a581c89d04b5e097cfb6c28b1a254fd9bd56be84d17aa13d0089",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "5dc2d11a296185749ec1adb9610a0f6fc9ceadec4e5f58762bc61c310d99456f",
+        "workspace_digest": "347c3fdad1ac3a69e76fcb5212284f237f36ed01351feb8617c761ca29c5c5f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-144d3064cd10ddc07004318a",
+      "sha256": "9f9980aee8b7ea9bff299d9cf00f4f7daf18ace410b7a9c032ddc6687bc390b4",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.foreman.verification.execute",
+      "ability_version": "1.0.0",
+      "approval_id": "1796247695120-2b27fd76-4202-49a0-86cf-8d469339cdef",
+      "definition_digest": "9fd206a9bb530626e75f451ceaee28d1894c97530984a8c5bc71c45069e0d0db",
+      "duration_ms": 869,
+      "error_code": "",
+      "invocation_id": "1796247695420-ed1c7671-9865-4487-a26b-bfc65f5247c6",
+      "metadata": {
+        "checkout_identity_digest": "b6214f9c6722a581c89d04b5e097cfb6c28b1a254fd9bd56be84d17aa13d0089",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "kujo-foreman": "f7544c1fabd2e08ebcf858f3915a251fc52ee48f",
+          "workcell": "bc3f47afe54977fe4b4f8a00fd499c138f20779b"
+        },
+        "input_digest": "5dc2d11a296185749ec1adb9610a0f6fc9ceadec4e5f58762bc61c310d99456f",
+        "workspace_digest": "347c3fdad1ac3a69e76fcb5212284f237f36ed01351feb8617c761ca29c5c5f2"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-b997a45157a265d9564192d5",
+      "sha256": "b3cc8bbe90dc3be2dea1b9dd9ae79be82ce580edc367134f0706a2fa33bc61c8",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "failed"
+    }
+  ],
+  "github_actions": {
+    "run_id": "46976959107",
+    "artifact_id": "15657978834",
+    "archive_sha256": "7195012778ad22485386518139442193082bb31d36a969ff193142849791f449",
+    "tested_commit": "3384ff2071e92603962157dab6e237ad8bc4fc64"
+  }
+}

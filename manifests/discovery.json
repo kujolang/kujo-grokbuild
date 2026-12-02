@@ -281,7 +281,7 @@
     "category": "foreman",
     "owner": "workcell",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
