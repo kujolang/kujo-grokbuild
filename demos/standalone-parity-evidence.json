@@ -1,0 +1,122 @@
+{
+  "schema": "kujo.grokbuild.standalone-effect-verification/v1",
+  "authorization": "Fixture operator exercised the exact packet and canonical approval path.",
+  "product_evidence": {
+    "lens": {
+      "screenshot_sha256": "9ab5177e5c2dc54929a64b0fd0001db205a7112bc49a9af39b0b9a6018bcf0ae",
+      "verdict": "passed"
+    },
+    "leash": {
+      "event_id": "evt-kujo-grokbuild-parity",
+      "status": "awaiting_decision"
+    }
+  },
+  "platform": "darwin x64",
+  "surface": "Local stdio MCP; native desktop and manual terminal confirmation are separate gates.",
+  "evidence": [
+    {
+      "ability_id": "kujo.lens.page.check",
+      "ability_version": "1.0.0",
+      "approval_id": "",
+      "definition_digest": "b4a28bf1c9b8eb311515a2358c9109a85010112c15fb211a23477fbe88489018",
+      "duration_ms": 4,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796236126602-57a83903-afd5-4bab-9af2-7f0b7af9f1a9",
+      "metadata": {
+        "checkout_identity_digest": "ef52b88eb006f79e3c32fd84874371d7525c075aacf83d7a929edba00e358836",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "lens": "20071d8e30220d5ddbb8c548a1f3be25695a821f",
+          "playwright-core": "1.61.1"
+        },
+        "input_digest": "f54147577e10a23ea3f5701bd5cbc3608d92bc0fb5bac987de43fe00ee01bbe2",
+        "workspace_digest": "73c3a941daa4de1306c3033d632c25878626a7257db904534bfd583550cbe350"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-e1f1b3cd58ab47f9815a04fe",
+      "sha256": "286ae81ccf8a2adee0c2445e9e48c99f0e2bba5b127499ea6c6684575e7fb811",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.lens.page.check",
+      "ability_version": "1.0.0",
+      "approval_id": "1796236126602-57a83903-afd5-4bab-9af2-7f0b7af9f1a9",
+      "definition_digest": "b4a28bf1c9b8eb311515a2358c9109a85010112c15fb211a23477fbe88489018",
+      "duration_ms": 3403,
+      "error_code": "",
+      "invocation_id": "1796236128048-7e247866-4cda-4d62-8939-9c5c4f674d76",
+      "metadata": {
+        "checkout_identity_digest": "ef52b88eb006f79e3c32fd84874371d7525c075aacf83d7a929edba00e358836",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0",
+          "lens": "20071d8e30220d5ddbb8c548a1f3be25695a821f",
+          "playwright-core": "1.61.1"
+        },
+        "input_digest": "f54147577e10a23ea3f5701bd5cbc3608d92bc0fb5bac987de43fe00ee01bbe2",
+        "workspace_digest": "73c3a941daa4de1306c3033d632c25878626a7257db904534bfd583550cbe350"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-b01a57af5964b181b45157ca",
+      "sha256": "0682840be431a56d9ee7036b92885a919ac2266c26be124d3e3e172baa320b01",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "passed"
+    },
+    {
+      "ability_id": "kujo.opencode.leash.deliver",
+      "ability_version": "1.0.1",
+      "approval_id": "",
+      "definition_digest": "033cd9397b2735af28bbd1d588a85241320c7ecbc8068359e320e0b7914b1e0d",
+      "duration_ms": 4,
+      "error_code": "ability_approval_required",
+      "invocation_id": "1796236132466-be7b1d73-3a3a-42c2-900a-9fdba4638dd6",
+      "metadata": {
+        "checkout_identity_digest": "ef52b88eb006f79e3c32fd84874371d7525c075aacf83d7a929edba00e358836",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0"
+        },
+        "input_digest": "bf85cc6bf5c616ae1d3d797bc79eb4681efe2ab4b7cdece04ffc480422349df4",
+        "workspace_digest": "73c3a941daa4de1306c3033d632c25878626a7257db904534bfd583550cbe350"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-6ebf7028af736bc24640fc9f",
+      "sha256": "1014f89c38ece5f9dad44d3f157729f76a9295cefa46b4dc0008a0519c40e892",
+      "status": "approval_required",
+      "kind": "mcp",
+      "product_verdict": null
+    },
+    {
+      "ability_id": "kujo.opencode.leash.deliver",
+      "ability_version": "1.0.1",
+      "approval_id": "1796236132466-be7b1d73-3a3a-42c2-900a-9fdba4638dd6",
+      "definition_digest": "033cd9397b2735af28bbd1d588a85241320c7ecbc8068359e320e0b7914b1e0d",
+      "duration_ms": 48,
+      "error_code": "",
+      "invocation_id": "1796236133632-d0c43441-ab4a-4b07-894a-546ea77d4080",
+      "metadata": {
+        "checkout_identity_digest": "ef52b88eb006f79e3c32fd84874371d7525c075aacf83d7a929edba00e358836",
+        "dependency_revisions": {
+          "ability": "13106032028d1f89645352b64d48f45b2cecaffe",
+          "kujo": "1.10.0"
+        },
+        "input_digest": "bf85cc6bf5c616ae1d3d797bc79eb4681efe2ab4b7cdece04ffc480422349df4",
+        "workspace_digest": "73c3a941daa4de1306c3033d632c25878626a7257db904534bfd583550cbe350"
+      },
+      "policy": "approval_required",
+      "product_summary": {},
+      "receipt_id": "receipt-1de82fdeef15266956b4d6f6",
+      "sha256": "a03b98564236aea495cd797af3cd4a9cac23b173771f31c1d56f79824f94c590",
+      "status": "succeeded",
+      "kind": "fixture_operator",
+      "product_verdict": "awaiting_decision"
+    }
+  ]
+}

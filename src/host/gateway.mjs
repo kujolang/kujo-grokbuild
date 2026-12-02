@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { lstat, realpath } from 'node:fs/promises';
-import { delimiter, isAbsolute, join, relative, sep } from 'node:path';
+import { lstat, realpath, symlink } from 'node:fs/promises';
+import { delimiter, dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   artifactDirectory, base, foremanIds, gitUsesCheckout, lock, localIds, mcpCoreIds, plugin, privateDirectory, runtimeUnchanged, verifyRuntime,
@@ -188,19 +188,36 @@ export function createGateway() {
         if (standalone.product === 'workcell') {
           const selection = await localWorkcell(config.repository, config.docker);
           if (selection) pack.workcell_engine = selection;
+          if (config.foreman_image) pack.foreman_image = config.foreman_image;
+        }
+        if (tool === 'kujo_execute' && standalone.method === 'lens_page' && config.lens_browsers) {
+          try {
+            const browsers = await realpath(config.lens_browsers);
+            const cache = await lstat(browsers);
+            if (relative(config.repository, browsers).startsWith('..' + sep) && cache.isDirectory() &&
+                [0, process.getuid()].includes(cache.uid) && !(cache.mode & 0o022)) {
+              const modules = await privateDirectory(join(pack.home, 'lens-modules'), true);
+              const link = join(modules, 'playwright-core');
+              const target = pack['playwright-core'];
+              try { await symlink(target, link, 'dir'); }
+              catch (error) { if (error.code !== 'EEXIST') throw error; }
+              if (await realpath(link) === target) pack.lens_runtime = { browsers, modules, node: dirname(await realpath(process.execPath)) };
+            }
+          } catch { /* Fail closed in the Lens plan. */ }
         }
         if (standalone.method === 'packwrite_init' && config.packwrite) pack.packwrite_provider = config.packwrite;
         if (standalone.method.startsWith('leash_')) {
           const origin = process.env.KUJO_GROKBUILD_LEASH_ORIGIN;
           const file = process.env.KUJO_GROKBUILD_LEASH_TOKEN_FILE;
           if (/^http:\/\/127[.]0[.]0[.]1:[1-9][0-9]{0,4}$/.test(origin || '') && file && isAbsolute(file)) {
-            const outside = relative(config.repository, file);
-            if (outside.startsWith('..' + sep) || isAbsolute(outside)) {
-              try {
-                const token = (await readOwnedFile(file, 8192, 0o077, 'Private Leash token')).toString('utf8').trim();
+            try {
+              const selected = await realpath(file);
+              const outside = relative(config.repository, selected);
+              if (selected === file && outside.startsWith('..' + sep)) {
+                const token = (await readOwnedFile(selected, 8192, 0o077, 'Private Leash token')).toString('utf8').trim();
                 if (/^[A-Za-z0-9_.-]{16,4096}$/.test(token)) pack.leash = { origin, token, authority: sha(token) };
-              } catch { /* Configuration remains unavailable. */ }
-            }
+              }
+            } catch { /* Configuration remains unavailable. */ }
           }
         }
         if (standalone.approval && tool === 'kujo_execute') {

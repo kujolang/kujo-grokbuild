@@ -324,6 +324,16 @@
       "tree_sha256": "3b9238ddfb535acf717fa1dace2d07cc6639d46b4d7783109c2b2f6c7e3852f1",
       "tree_files": 640,
       "tree_bytes": 5857457
+    },
+    "playwright-core": {
+      "revision": "1.61.1",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.61.1.tgz",
+      "sha256": "3740bba3a3e93b4c7bd7c0f6e3c0e5f8cdce498bef13511e4d534cc99a8ce198",
+      "asset": "playwright-core-1.61.1.tgz",
+      "bytes": 2859694,
+      "tree_sha256": "42bb93ff30e2ca8bc9c5c6127d5c53919c68f563ac2523234b3b7891b637d4c9",
+      "tree_files": 106,
+      "tree_bytes": 12701224
     }
   }
 }

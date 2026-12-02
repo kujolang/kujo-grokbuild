@@ -538,7 +538,7 @@
       "custom"
     ],
     "execution": "standalone",
-    "status": "Blocked by a canonical dependency",
+    "status": "Supported and verified",
     "dependency": "lens",
     "hermes_baseline": true
   },
@@ -625,7 +625,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "status": "Unsupported by the host",
     "dependency": "gateway",
     "hermes_baseline": false
   },
@@ -640,7 +640,7 @@
       "custom"
     ],
     "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "status": "Unsupported by the host",
     "dependency": "gateway",
     "hermes_baseline": false
   },
@@ -748,7 +748,7 @@
       "custom"
     ],
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "dependency": null,
     "hermes_baseline": false
   },

@@ -473,7 +473,7 @@
     "category": "lens",
     "owner": "lens",
     "execution": "standalone",
-    "status": "Blocked by a canonical dependency",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",
@@ -553,7 +553,7 @@
     "category": "opencode",
     "owner": "gateway",
     "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "status": "Unsupported by the host",
     "profiles": [
       "full",
       "custom"
@@ -566,7 +566,7 @@
     "category": "opencode",
     "owner": "gateway",
     "execution": "inventory",
-    "status": "Blocked by a canonical dependency",
+    "status": "Unsupported by the host",
     "profiles": [
       "full",
       "custom"
@@ -659,7 +659,7 @@
     "category": "opencode",
     "owner": "kujo-opencode",
     "execution": "standalone",
-    "status": "Supported but not yet verified",
+    "status": "Supported and verified",
     "profiles": [
       "review",
       "build",

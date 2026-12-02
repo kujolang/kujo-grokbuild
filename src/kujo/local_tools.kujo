@@ -107,6 +107,12 @@ func child(req, binding, cwd, arguments) {
         environment["KUJO_AI_ALLOWED_ENDPOINTS"] = pack["packwrite_provider"]["endpoint"]
         environment["KUJO_ALLOW_PRIVATE_NETWORK_DESTINATIONS"] = "1"
     }
+    if binding["method"] == "lens_page" {
+        browser := pack["lens_runtime"]
+        environment["PATH"] = browser["node"] + ":" + pack["path"]
+        environment["NODE_PATH"] = browser["modules"]
+        environment["PLAYWRIGHT_BROWSERS_PATH"] = browser["browsers"]
+    }
     if product == "workcell"&&has_key(pack, "workcell_engine") {
         engine := pack["workcell_engine"]
         environment["PATH"] = engine["directory"] + ":" + pack["path"]
@@ -124,6 +130,7 @@ func child(req, binding, cwd, arguments) {
     }
     timeout := 22000
     if binding["method"] == "packwrite_init" {timeout = 100000}
+    if binding["method"] == "lens_page" {timeout = 32000}
     result := spawn_process(concat(argv, arguments), {
         "cwd": cwd, "inherit_env": false, "timeout_ms": timeout, "max_output_bytes": 262144,
         "env": environment
@@ -505,6 +512,17 @@ func handler(req, binding) {
         method := binding["method"]
         config := req["config"]
         if method == "loop_run" {return loop_run(req, req["plan"])}
+        if method == "lens_page" {
+            outcome := child(req, binding, req["pack"]["lens"], req["plan"]["argv"])
+            if outcome["ok"] == false {return outcome}
+            if contains([0, 1], outcome["exit_code"]) == false||type(outcome["data"]) != "dict" {
+                return failure("lens_browser_failed", "Canonical Lens did not complete browser checks. Inspect the output directory and configured Chromium cache.")
+            }
+            verdict := "findings"
+            if outcome["exit_code"] == 0 {verdict = "passed"}
+            return {"ok": true, "result": {"status": verdict, "exit_code": outcome["exit_code"],
+                    "artifacts": [req["plan"]["output"] + "/lens-report.json"], "report": outcome["data"]}}
+        }
         if method == "workcell_run" {return workcell_run(req, binding, input)}
         if method == "catalog" {
             index := load_json(req["plugin"], "manifests/discovery.json", 1048576)
@@ -597,8 +615,23 @@ func prepare_effect(req, binding) {
     if type(input) != "dict" {return failure("local_tool_input", "Expected an Ability input object.")}
     if binding["method"] == "loop_run" {return loop_plan(req["config"]["repository"], input, output_path)}
     if binding["method"] == "workcell_run" {return workcell_plan(req, input)}
-    if binding["product"] == "lens"&&value(binding, "local_url", false) {
-        return failure("lens_bridge_unqualified", "Lens page checks need a verified browser bridge outside the checkout.")
+    if binding["method"] == "lens_page" {
+        browser := value(req["pack"], "lens_runtime", {})
+        if len(browser) == 0 {
+            return failure("lens_browser_required", "Select an operator-owned Playwright Chromium cache outside the checkout using setup --lens-browsers.")
+        }
+        url := value(input, "url", "")
+        if value(input, "allow_external", false)||regex_match(url, "^http://127[.]0[.]0[.]1:[0-9]{1,5}(/[^\\s]*)?$") == false {
+            return failure("local_url_required", "Lens checks are limited to literal IPv4 loopback HTTP URLs.")
+        }
+        root := req["config"]["repository"]
+        output := output_path(root, value(input, "output_dir", ".lens/runs/grokbuild"))
+        if output == ""||path_exists(output) {
+            return failure("lens_output", "Choose a new contained Lens output directory.")
+        }
+        rendered := render(binding["args"], input, root)
+        if rendered["ok"] == false {return rendered}
+        return {"ok": true, "argv": rendered["argv"], "browser": browser, "output": output}
     }
     if binding["method"] == "leash_deliver" {return leash_plan(req, input)}
     if starts_with(binding["method"], "foreman_") {return foreman_plan(req, input, binding["method"])}

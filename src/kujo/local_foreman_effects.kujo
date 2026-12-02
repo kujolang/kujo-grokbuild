@@ -21,13 +21,19 @@ export func foreman_plan(req, input, method) {
     root := repopath(req, input)
     if root == "" {return failure("foreman_workspace_mismatch", "Choose the operator-bound checkout.")}
     if method == "foreman_verify" {
+        engine := value(req["pack"], "workcell_engine", {})
+        image := value(req["pack"], "foreman_image", "")
+        if len(engine) == 0||image == "" {
+            return failure("foreman_workcell_required", "Set up a compliant local Docker engine and immutable --foreman-image before running Foreman verification.")
+        }
         check := input["check_id"]
         if contains(["verify-kujo-check", "verify-kujo-tests"], check) == 0 {
             return failure("foreman_workcell_check", "The packaged Workcell definition covers only canonical Kujo check and test.")
         }
         revision := git(req, ["rev-parse", "--verify", "HEAD"], root)
         if revision.success == false {return failure("foreman_workcell_checkout", "Workcell needs a committed checkout.")}
-        return {"ok": true, "execution": "workcell", "check_id": check, "commit": trim(revision.stdout)}
+        return {"ok": true, "execution": "workcell", "check_id": check, "commit": trim(revision.stdout),
+            "image": image, "engine_identity": engine["identity"]}
     }
     if has_key(input, "approval") {return failure("foreman_model_approval", "Use the operator terminal; an input field cannot approve a repair.")}
     proposal := input["proposal"]
@@ -61,6 +67,9 @@ export func foreman_run(req, binding, input, invoke_child) {
     id := req["invocation_id"]
     if method == "foreman_verify" {
         definition := load_json(req["pack"]["kujo-foreman"], "workcell/golden.json", 65536)
+        definition["runtime"]["image"] = plan["image"]
+        definition["resources"]["timeout_ms"] = 15000
+        definition["cleanup"]["keep_failed"] = false
         definition["verification"]["commands"] = []
         if plan["check_id"] == "verify-kujo-check" {definition["command"] = ["kujo", "check", "main.kujo"]}
         else {definition["command"] = ["kujo", "test", "-v"]}
@@ -75,8 +84,13 @@ export func foreman_run(req, binding, input, invoke_child) {
         if type(outcome) != "dict"||len(outcome) == 0 {
             return failure("foreman_workcell_unavailable", "The canonical Workcell engine returned no receipt.")
         }
-        status := value(outcome, "status", "blocked")
-        if contains(["passed", "failed", "blocked"], status) == 0 {status = "blocked"}
+        status := "blocked"
+        if value(outcome, "ok", false)&&tried["exit_code"] == 0 {status = "passed"}
+        else if value(outcome, "stage", "") == "workload-failed" {status = "failed"}
+        if status == "blocked" {
+            return {"ok": false, "code": "foreman_workcell_blocked", "message": "Workcell did not complete the verification workload.",
+                "details": {"receipt_path": value(outcome, "receipt_path", null), "stage": value(outcome, "stage", "unknown")}}
+        }
         return {"ok": true, "result": {"status": status, "receipt": outcome, "executor": "workcell"}}
     }
     private := config["state"] + "/home/foreman-repair-" + id

@@ -300,7 +300,7 @@ test('packaged local gateway and installer acceptance', { timeout: 240000 }, asy
       assert.equal(pending.evidence.status, 'approval_required');
       assert.equal(pending.approval_request.request_id, pending.evidence.invocation_id);
       const browser = await execute(mcp, 'kujo.lens.page.check', { url: 'http://127.0.0.1:7700/healthz' });
-      assert.equal(browser.code, 'lens_bridge_unqualified');
+      assert.equal(browser.code, 'lens_browser_required');
       assert.equal(browser.approval_request, undefined);
       const browserStatus = await mcp.call('kujo_inspect', { id: 'kujo.lens.page.check' });
       assert.equal(browserStatus.availability.ready, false);

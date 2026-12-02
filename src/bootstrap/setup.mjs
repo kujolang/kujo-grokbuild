@@ -249,6 +249,7 @@ async function main() {
     mode: { type: 'string', default: 'passive' }, ability: { type: 'string', multiple: true, default: [] },
     'packwrite-endpoint': { type: 'string' }, 'packwrite-model': { type: 'string' },
     'docker-binary': { type: 'string' }, 'docker-socket': { type: 'string' },
+    'lens-browsers': { type: 'string' }, 'foreman-image': { type: 'string' },
     tools: { type: 'boolean', default: false }, foreman: { type: 'boolean', default: false }, 'mcp-core': { type: 'boolean', default: false }, ship: { type: 'boolean', default: false }, observe: { type: 'boolean', default: false }, agent: { type: 'string', multiple: true, default: [] },
   } });
   if (!command || command === 'help') {
@@ -356,6 +357,16 @@ async function main() {
   }
   if (command !== 'plan' && command !== 'setup') throw new Error('Unknown command. See bin/kujo-grokbuild help.');
   const integrations = {};
+  if (values['lens-browsers'] !== undefined) {
+    if (!isAbsolute(values['lens-browsers'])) throw new Error('Lens requires an absolute Playwright browser cache path.');
+    integrations.lens_browsers = values['lens-browsers'];
+  }
+  if (values['foreman-image'] !== undefined) {
+    if (!/^(?:[A-Za-z0-9][A-Za-z0-9_./:-]*@)?sha256:[a-f0-9]{64}$/.test(values['foreman-image'])) {
+      throw new Error('Foreman requires an immutable local Docker image reference.');
+    }
+    integrations.foreman_image = values['foreman-image'];
+  }
   if (values['packwrite-endpoint'] !== undefined || values['packwrite-model'] !== undefined) {
     const provider = packwriteProvider(values['packwrite-endpoint'], values['packwrite-model']);
     if (!provider) throw new Error('PackWrite requires a literal IPv4 loopback chat-completions URL and model.');

@@ -48,7 +48,9 @@ export func public_ability(entry, profile, config, runtime) {
         "execution": entry["execution"], "status": entry["status"],
         "profiles": entry["profiles"], "selected_by_profile": selected,
         "workspace_bound": configured(config), "installed_for_execution": installed,
-        "ready": (installed&&selected&&entry["status"] != "Blocked by a canonical dependency")
+        "ready": (installed&&selected&&entry["status"] != "Blocked by a canonical dependency"&&
+        (entry["id"] != "kujo.lens.page.check"||has_key(config, "lens_browsers"))&&
+        (entry["id"] != "kujo.foreman.verification.execute"||(has_key(config, "docker")&&has_key(config, "foreman_image"))))
     }
 }
 

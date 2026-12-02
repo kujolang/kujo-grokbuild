@@ -3,11 +3,11 @@
 [![Version](https://img.shields.io/badge/version-0.1.0-black)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
-[![Status](https://img.shields.io/badge/status-release%20candidate-black)](docs/PRODUCTION-READINESS.md)
+[![Ability verification](https://img.shields.io/badge/standalone%20Abilities-79%2F80-black)](docs/CAPABILITY-PARITY.md)
 
 Review local Git changes with PatchBrief and ChangeBucket, run an optional ShipCheck metadata scan, and inspect the evidence each tool produced. Kujo runs the checks locally using pinned canonical tools. Grok Build continues to manage your model.
 
-**Release status.** The local gateway runs standalone Kujo Ability packs. The Full profile provisions the pinned components in one setup. The Grok Build TUI verified six tools, and Grok Build Desktop completed a project-scoped review and receipt lookup. [Standalone Abilities](docs/STANDALONE-ABILITIES.md) · [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
+**Standalone verification.** The Full profile provisions pinned Kujo components in one setup. Local MCP tests verified 79 of 80 standalone Abilities, including all 51 Hermes reference contracts, with no Hermes or OpenCode installation. Foreman verification still needs a successful run through Workcell on a policy-compliant Docker engine. The Grok Build TUI verified six tools. An earlier Desktop build completed a project-scoped review and receipt lookup. [Standalone Abilities](docs/STANDALONE-ABILITIES.md) · [Verification](docs/VERIFICATION.md) · [Production gates](docs/PRODUCTION-READINESS.md)
 
 ## Install and verify locally
 

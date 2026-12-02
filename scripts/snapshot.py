@@ -183,7 +183,7 @@ def main():
     recorded = []
     for evidence_path in ("demos/local-evidence.json", "demos/standalone-evidence.json",
                           "demos/standalone-effect-evidence.json", "demos/standalone-qualification-evidence.json",
-                          "demos/standalone-production-routes-evidence.json"):
+                          "demos/standalone-production-routes-evidence.json", "demos/standalone-parity-evidence.json"):
         location = HERE / evidence_path
         if location.exists():
             recorded.extend({**row, "artifact": evidence_path} for row in json.loads(location.read_text())["evidence"])
@@ -208,15 +208,16 @@ def main():
         receipts = [receipt for receipt in recorded if receipt["ability_id"] == identifier]
         verified = surface in {"repository_review", "mcp_core", "foreman", "standalone"} and any(r["status"] == "succeeded" for r in receipts)
         status = "Supported and verified" if verified else "Supported but not yet verified"
-        if surface == "inventory" or identifier == "kujo.lens.page.check":
+        if surface == "inventory":
             status = "Blocked by a canonical dependency"
         if surface == "standalone":
             dependency = standalone[identifier]["product"] or None
         missing = "Standalone implementation unavailable."
         if identifier in {"kujo.opencode.gateway.call", "kujo.opencode.gateway.list"}:
-            missing = "The contract addresses an external Ability gateway service."
+            status = "Unsupported by the host"
+            missing = "This contract requires a separately operated authenticated Ability gateway with its own tenant and approval authority. The standalone plugin does not implement that service."
         limitations = {
-            "kujo.lens.page.check": "The pinned browser bridge resolves relative to the checkout. Execution requires a verified bridge and browser runtime outside the checkout.",
+            "kujo.lens.page.check": "Uses the pinned bridge and Playwright package with an operator-owned Chromium cache. Only literal IPv4 loopback targets are admitted.",
             "kujo.packwrite.pack.init": "Requires an operator-selected loopback chat-completions endpoint and model. The MCP probe used an offline fixture provider.",
             "kujo.opencode.leash.deliver": "Requires an operator-configured loopback Leash instance and device credential.",
             "kujo.workcell.definition.run": "Requires a canonical policy-compliant local Docker engine and a digest-pinned local image.",

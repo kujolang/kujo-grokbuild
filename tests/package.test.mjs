@@ -81,8 +81,9 @@ test('dependency manifest pins four runtime targets and committed source integri
     assert.match(pin.sha256, /^[0-9a-f]{64}$/);
     assert.match(pin.binary_sha256, /^[0-9a-f]{64}$/);
   }
-  for (const pin of Object.values(lock.sources)) {
-    assert.ok(pin.url.endsWith(pin.revision));
+  for (const [name, pin] of Object.entries(lock.sources)) {
+    const expectedSuffix = name === 'playwright-core' ? '/playwright-core-' + pin.revision + '.tgz' : pin.revision;
+    assert.ok(pin.url.endsWith(expectedSuffix));
     assert.match(pin.sha256, /^[0-9a-f]{64}$/);
   }
 });

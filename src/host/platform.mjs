@@ -153,13 +153,18 @@ export async function workspaceConfig({ root, identity }) {
       !profiles.includes(data.profile) || !modes.includes(data.mode) ||
       typeof data.ship !== 'boolean' || (data.tools !== undefined && typeof data.tools !== 'boolean') || (data.foreman !== undefined && typeof data.foreman !== 'boolean') || (data.mcp_core !== undefined && typeof data.mcp_core !== 'boolean') || typeof data.observe !== 'boolean' || !Array.isArray(data.custom) ||
       !data.custom.every(id => abilityIds?.has(id)) ||
+      (data.lens_browsers !== undefined && (typeof data.lens_browsers !== 'string' || !isAbsolute(data.lens_browsers))) ||
+      (data.foreman_image !== undefined && (typeof data.foreman_image !== 'string' ||
+        !/^(?:[A-Za-z0-9][A-Za-z0-9_./:-]*@)?sha256:[a-f0-9]{64}$/.test(data.foreman_image))) ||
       (data.packwrite && !packwriteProvider(data.packwrite.endpoint, data.packwrite.model)) ||
       (data.docker && (!isAbsolute(data.docker.binary || '') || !isAbsolute(data.docker.socket || '')))) {
     throw new Error('Review the workspace configuration or rerun setup.');
   }
   for (const name of ['home', 'receipts', 'audit', 'observations']) await privateDirectory(join(paths.state, name));
   return { ...paths, repository: root, workspace_identity: identity, profile: data.profile, mode: data.mode, ship: data.ship, tools: data.tools === true, foreman: data.foreman === true, mcp_core: data.mcp_core === true, observe: data.observe, custom: data.custom,
-    ...(data.packwrite ? { packwrite: data.packwrite } : {}), ...(data.docker ? { docker: data.docker } : {}) };
+    ...(data.packwrite ? { packwrite: data.packwrite } : {}), ...(data.docker ? { docker: data.docker } : {}),
+    ...(data.lens_browsers ? { lens_browsers: data.lens_browsers } : {}),
+    ...(data.foreman_image ? { foreman_image: data.foreman_image } : {}) };
 }
 
 export async function workspaceUnchanged(snapshot) {

@@ -13,8 +13,8 @@ const workcellImage = process.env.KUJO_GROKBUILD_PROBE_WORKCELL_IMAGE;
 if (workcellImage && !/^[A-Za-z0-9][A-Za-z0-9_./:-]*@sha256:[0-9a-f]{64}$/.test(workcellImage)) {
   throw new Error('Use a digest-pinned Workcell probe image');
 }
-if (!output || (mode !== undefined && !['--remaining', '--dispatch', '--production-routes', '--terminal'].includes(mode)) || process.argv.length > 4) {
-  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch|--production-routes|--terminal]');
+if (!output || (mode !== undefined && !['--remaining', '--dispatch', '--production-routes', '--terminal', '--parity'].includes(mode)) || process.argv.length > 4) {
+  throw new Error('Usage: node scripts/probe-standalone-effects.mjs /absolute/proof.json [--remaining|--dispatch|--production-routes|--terminal|--parity]');
 }
 const staging = await mkdtemp(join(tmpdir(), 'kujo-grokbuild-effects-'));
 const workspace = await realpath(await mkdir(join(staging, 'checkout'), { recursive: true }));
@@ -27,6 +27,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 const gateway=createGateway();
 const evidence=[];
+const productEvidence = {};
 const fixture=(p,content) => writeFile(join(workspace,p),content);
 await mkdir(join(workspace,'docs'),{recursive:true});
 await fixture('docs/notes.md','# Local fixtures\n\nKujo carbonate membership.\n');
@@ -108,6 +109,23 @@ if (mode === '--production-routes') {
   const socket = process.env.KUJO_GROKBUILD_DOCKER_SOCKET;
   if (binary && socket) args.push('--docker-binary', binary, '--docker-socket', socket);
   execFileSync(process.execPath, args, { cwd: plugin });
+}
+let parityServer;
+if (mode === '--parity') {
+  await fixture('main.kujo', 'print("Foreman parity fixture")\n');
+  git('add', 'main.kujo');
+  git('commit', '-qm', 'Foreman check fixture');
+  const args = ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace, '--profile', 'full'];
+  if (process.env.KUJO_PROBE_LENS_BROWSERS) args.push('--lens-browsers', process.env.KUJO_PROBE_LENS_BROWSERS);
+  if (process.env.KUJO_PROBE_FOREMAN_IMAGE) args.push('--foreman-image', process.env.KUJO_PROBE_FOREMAN_IMAGE,
+    '--docker-binary', process.env.KUJO_GROKBUILD_DOCKER_BINARY, '--docker-socket', process.env.KUJO_GROKBUILD_DOCKER_SOCKET);
+  execFileSync(process.execPath, args, { cwd: plugin });
+  parityServer = createServer((_, response) => response.writeHead(200, { 'Content-Type': 'text/html' })
+    .end('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lens proof</title></head><body><main><h1>Lens local fixture</h1><p>The page rendered.</p></main></body></html>'));
+  await new Promise((resolve, reject) => {
+    parityServer.once('error', reject);
+    parityServer.listen(0, '127.0.0.1', resolve);
+  });
 }
 const client = await mcpClient(plugin, process.env, roots);
 async function save(result,kind) {
@@ -230,7 +248,30 @@ async function qualifyRemaining() {
 }
 try {
  console.log(JSON.stringify({ready: (await client.call('kujo_status')).ready_local_abilities}));
- if (mode === '--terminal') {
+ if (mode === '--parity') {
+  if (process.env.KUJO_PROBE_FOREMAN_IMAGE) {
+    const checked = await trial('kujo.foreman.verification.execute', {
+      repository: '.', check_id: 'verify-kujo-check', idempotency_key: 'standalone-foreman-parity',
+    }, true);
+    assert.equal(checked?.status, 'passed');
+  }
+  if (process.env.KUJO_PROBE_LENS_BROWSERS) {
+    const url = 'http://127.0.0.1:' + parityServer.address().port + '/';
+    const checked = await trial('kujo.lens.page.check', { url, output_dir: 'lens-proof', quick: true, timeout_seconds: 10 }, true);
+    assert.ok(checked);
+    const screenshot = await readFile(join(workspace, 'lens-proof', 'screenshots', 'desktop.png'));
+    assert.equal(screenshot.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.ok([0, 1].includes(checked.exit_code));
+    productEvidence.lens = { screenshot_sha256: sha(screenshot), verdict: checked.status };
+  }
+  if (process.env.KUJO_PROBE_LEASH_EVENT) {
+    const event = JSON.parse(await readFile(process.env.KUJO_PROBE_LEASH_EVENT, 'utf8'));
+    const delivered = await trial('kujo.opencode.leash.deliver', { origin: process.env.KUJO_GROKBUILD_LEASH_ORIGIN, event }, true);
+    assert.equal(delivered?.event_id, event.event_id);
+    assert.equal(delivered?.status, 'awaiting_decision');
+    productEvidence.leash = { event_id: delivered.event_id, status: delivered.status };
+  }
+ } else if (mode === '--terminal') {
   const input = { id: 'kujo.hermes.format.execute', input: { file: 'source.kujo' } };
   const pending = await client.call('kujo_execute', input);
   assert.equal(pending.evidence.status, 'approval_required');
@@ -304,12 +345,14 @@ try {
  }
 } finally {
  await client.close();
+ if (parityServer) await new Promise(resolve => parityServer.close(resolve));
  if (modelFixture) await new Promise(resolve => modelFixture.close(resolve));
  await writeFile(output, JSON.stringify({
    schema: 'kujo.grokbuild.standalone-effect-verification/v1',
    authorization: mode === '--terminal'
      ? 'Automated pseudo-terminal exercised decline, explicit confirmation, single-use rejection and canonical receipt export.'
      : 'Fixture operator exercised the exact packet and canonical approval path.',
+   ...(mode === '--parity' ? { product_evidence: productEvidence } : {}),
    platform: `${process.platform} ${process.arch}`,
    surface: 'Local stdio MCP; native desktop and manual terminal confirmation are separate gates.',
    ...(mode === '--production-routes' ? { packwrite_provider_fixture: true, workcell_probe_image: workcellImage ?? null } : {}),

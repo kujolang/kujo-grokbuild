@@ -20,7 +20,24 @@ Effectful routes return an approval request. Review it in the local terminal usi
 
 The Full profile installs 80 standalone routes from 82 audited IDs, including all 51 Hermes reference IDs. Two external Ability-gateway contracts remain catalog-only because they address a separately managed service.
 
-Local receipt evidence covers 77 of the 82 audited IDs, including 50 of the 51 baseline IDs. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [production route probe](../demos/standalone-production-routes-evidence.json) verified a live Workcell container via Colima, PackWrite with a local fixture model endpoint, and passing and failing Loop Engineering gates. Docker Desktop lacked the AppArmor protection canonical Workcell requires. The [qualification probe](../demos/standalone-qualification-evidence.json) covers Dispatch, RunLedger, live local Watchdog, and a scoped Scout scan. Scout still fails on the larger mixed-file fixture. Tests used a fixture operator for approvals. Native Desktop qualification remains open.
+Local receipt evidence covers 79 of the 80 standalone routes, including all 51 baseline IDs. The remaining supported route is Foreman verification through Workcell. The [parity manifest](../manifests/parity.json) distinguishes receipt-backed execution, dependency readiness and inventory-only coverage. The [production route probe](../demos/standalone-production-routes-evidence.json) verified a live Workcell container via Colima, PackWrite with a local fixture model endpoint, and passing and failing Loop Engineering gates. Docker Desktop lacked the AppArmor protection canonical Workcell requires. The [qualification probe](../demos/standalone-qualification-evidence.json) covers Dispatch, RunLedger, live local Watchdog, and a scoped Scout scan. Scout still fails on the larger mixed-file fixture. Tests used a fixture operator for approvals. Native Desktop qualification remains open.
+
+### Lens, Leash and Foreman verification
+
+Lens takes local screenshots using the pinned Kujo Lens bridge and Playwright Core. Install Chromium into an operator-owned cache outside the checkout using the pinned Playwright Core package's `node cli.js install chromium --only-shell` command. Then bind the cache:
+
+```sh
+./bin/kujo-grokbuild setup --workspace /absolute/path/to/repo --profile full \
+  --lens-browsers /absolute/path/to/playwright-cache
+```
+
+Start the app on loopback and invoke `kujo.lens.page.check` with `{"url":"http://127.0.0.1:3000/","output_dir":"lens-proof","quick":true}`. Use a new output directory and approve the request at the terminal. The returned product verdict and the report describe the checks. Lens uses its canonical browser networking policy for page resources.
+
+Leash delivery uses an optional local Kujo Leash daemon and a registered device token. Set `KUJO_GROKBUILD_LEASH_ORIGIN` to its literal IPv4 loopback origin and `KUJO_GROKBUILD_LEASH_TOKEN_FILE` to the real absolute path of the operator-owned token file (mode 0600, outside the checkout) in the MCP launch environment. Call `kujo.opencode.leash.deliver` with that origin and a canonical Leash intervention event. Approval authorizes delivery. A receipt with `awaiting_decision` confirms acceptance by Leash.
+
+Foreman verification needs a Workcell-compliant Docker engine and a locally present immutable image that supplies Kujo. Pass `--foreman-image sha256:IMAGE_ID` alongside `--docker-binary` and `--docker-socket`. Use the canonical `verify-kujo-check` or `verify-kujo-tests` check ID in a committed checkout. A successful end-to-end execution is still pending. The local Colima container store reported an I/O error while preparing the proof image.
+
+[Local Lens and Leash evidence](../demos/standalone-parity-evidence.json) includes the screenshot digest, Leash event result and independent receipt export digests. To reproduce, supply the browser cache as `KUJO_PROBE_LENS_BROWSERS` or provide an isolated Leash fixture as `KUJO_PROBE_LEASH_EVENT` with the two Leash environment variables above, then run `node scripts/probe-standalone-effects.mjs /absolute/path/to/parity-proof.json --parity`.
 
 ### Workcell, PackWrite and Loop Engineering
 

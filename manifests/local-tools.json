@@ -513,14 +513,20 @@
     ],
     "process": true,
     "text": false,
-    "method": "cli",
+    "method": "lens_page",
     "approval": true,
     "write": true,
     "random": true,
     "deny_true": [
       "allow_external"
     ],
-    "local_url": true
+    "local_url": true,
+    "components": [
+      "playwright-core"
+    ],
+    "component_entries": {
+      "playwright-core": "package.json"
+    }
   },
   "kujo.muzzle.workflow.run": {
     "product": "muzzle",
