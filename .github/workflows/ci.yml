@@ -27,15 +27,6 @@ jobs:
           dirname "$runtime" >> "$GITHUB_PATH"
       - name: Check Kujo formatting
         run: npm run format:check
-      - name: Build and verify artifacts
-        run: |
-          node scripts/package.mjs
-          cd dist
-          if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
-          extract=$(mktemp -d)
-          tar -xzf kujo-grokbuild-*.tar.gz -C "$extract"
-          cd "$extract/kujo-grokbuild"
-          npm test
       - name: Verify Foreman against isolated Workcell
         if: matrix.os == 'ubuntu-latest'
         shell: bash
@@ -55,7 +46,22 @@ jobs:
           export KUJO_GROKBUILD_DOCKER_BINARY
           KUJO_GROKBUILD_DOCKER_BINARY=$(command -v docker)
           export KUJO_GROKBUILD_DOCKER_SOCKET=/var/run/docker.sock
-          node scripts/probe-standalone-effects.mjs "$RUNNER_TEMP/foreman-proof.json" --parity
+          docker info --format '{{json .SecurityOptions}}'
+          smoke_dir=$(mktemp -d)
+          if ! TMPDIR="$smoke_dir" node scripts/probe-standalone-effects.mjs "$RUNNER_TEMP/foreman-proof.json" --parity; then
+            find "$smoke_dir" -path '*/home/workcell-*/receipt.json' -exec jq '{final_status, exit_code, errors, verification, cleanup_status}' {} \;
+            find "$smoke_dir" -path '*/home/workcell-*/stderr.log' -exec tail -c 4096 {} \;
+            exit 1
+          fi
+      - name: Build and verify artifacts
+        run: |
+          node scripts/package.mjs
+          cd dist
+          if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
+          extract=$(mktemp -d)
+          tar -xzf kujo-grokbuild-*.tar.gz -C "$extract"
+          cd "$extract/kujo-grokbuild"
+          npm test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: matrix.os == 'ubuntu-latest' && always()
         with:
