@@ -123,11 +123,19 @@ test('local documentation links resolve', async () => {
 
 test('production gate reports unsatisfied requirements and exits nonzero', async () => {
   const gate = await json('manifests/release-gates.json');
+  const { abilities } = await json('manifests/parity.json');
+  const abilityParity = {
+    audited: abilities.length,
+    supported: abilities.filter(row => row.execution !== 'inventory').length,
+    verified: abilities.filter(row => row.status === 'Supported and verified').length,
+  };
   const blocked = gate.gates.filter(row => row.status === 'blocked').map(row => row.id);
   const result = spawnSync('kujo', ['run', 'scripts/release_gate.kujo', '--untrusted', '--allow-fs-read'],
     { cwd: plugin, encoding: 'utf8' });
   assert.equal(result.status, blocked.length ? 1 : 0, result.stderr);
-  assert.deepEqual(JSON.parse(result.stdout), { ready: blocked.length === 0, gates_checked: gate.gates.length, blocked });
+  assert.deepEqual(JSON.parse(result.stdout), {
+    ready: blocked.length === 0, gates_checked: gate.gates.length, blocked, ability_parity: abilityParity,
+  });
 });
 
 test('release gate rejects an incomplete manifest even when every remaining entry passes', async () => {
