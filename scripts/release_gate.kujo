@@ -55,6 +55,53 @@ func verify_local_packs(evidence) {
     assert(len(verified) == len(products), "Canonical evidence is missing successful local executions")
 }
 
+func verify_parity(manifest) {
+    expected_external := ["kujo.opencode.gateway.call", "kujo.opencode.gateway.list"]
+    assert(manifest["schema"] == "kujo.grokbuild.parity/v1", "Invalid Ability parity manifest")
+    seen := {}
+    artifacts := {}
+    baseline := 0
+    verified := 0
+    excluded := 0
+    for row in manifest["abilities"] {
+        id := row["id"]
+        assert(type(id) == "string"&&has_key(seen, id) == 0, "Duplicate or invalid Ability ID")
+        seen[id] = true
+        if row["hermes_baseline"] {baseline = baseline + 1}
+        if row["status"] == "Unsupported by the host" {
+            assert(contains(expected_external, id)&&row["execution"] == "inventory"&&row["hermes_baseline"] == false,
+            "Unexpected standalone exclusion for " + id)
+            excluded = excluded + 1
+            continue
+        }
+        assert(row["execution"] != "inventory", "Missing standalone binding for " + id)
+        if row["status"] != "Supported and verified" {continue}
+        matched := false
+        for ref in row["receipt_references"] {
+            if ref["status"] != "succeeded" {continue}
+            path := ref["artifact"]
+            assert(regex_match(path, "^demos/[a-z0-9-]+[.]json$"), "Invalid parity evidence path")
+            if has_key(artifacts, path) == 0 {
+                index := {}
+                for receipt in parse_json(read_file_beneath(".", path, 524288))["evidence"] {
+                    index[receipt["receipt_id"]] = receipt
+                }
+                artifacts[path] = index
+            }
+            if has_key(artifacts[path], ref["receipt_id"]) == 0 {continue}
+            recorded := artifacts[path][ref["receipt_id"]]
+            if recorded["ability_id"] == id&&recorded["status"] == "succeeded"&&
+            recorded["invocation_id"] == ref["invocation_id"]&&recorded["sha256"] == ref["sha256"]&&
+            regex_match(ref["sha256"], "^[0-9a-f]{64}$") {matched = true}
+        }
+        assert(matched, "Missing retained canonical execution evidence for " + id)
+        verified = verified + 1
+    }
+    assert(len(seen) == manifest["counts"]["ability"]&&baseline == 51&&excluded == len(expected_external),
+    "Incomplete audited Ability inventory")
+    return {"audited": len(seen), "supported": len(seen) - excluded, "verified": verified}
+}
+
 func verify_cli(evidence) {
     assert(evidence["credential_free"] == true&&type(evidence["version"]) == "string"&&
     starts_with(evidence["version"], "grok "), "Expected a versioned credential-free Grok Build TUI probe")
@@ -110,14 +157,20 @@ required := [
 for id in required {
     assert(has_key(seen, id) == 1, "Missing required release gate " + id)
 }
+parity := {}
 for gate in gates {
     evidence := read_file_beneath(".", gate["evidence"], 2097152)
     assert(len(evidence) > 0, "Missing release gate evidence")
+    if gate["id"] == "execution-parity" {
+        parity = verify_parity(parse_json(evidence))
+        assert((gate["status"] == "passed") == (parity["verified"] == parity["supported"]),
+        "Execution parity gate does not match retained standalone evidence")
+    }
     if gate["status"] != "passed" {continue}
     if gate["id"] == "local-canonical-pack" {verify_local_packs(parse_json(evidence))}
     if gate["id"] == "grok-build-cli-registration" {verify_cli(parse_json(evidence))}
     if gate["id"] == "startup-budget" {verify_startup(parse_json(evidence))}
 }
 ready := len(blocked) == 0
-print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked}))
+print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked, "ability_parity": parity}))
 if ready == false {exit(1)}
