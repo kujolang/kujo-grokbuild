@@ -141,6 +141,9 @@ async function save(result,kind) {
  const bytes=execFileSync(process.execPath,['src/bootstrap/setup.mjs','receipt','--workspace',workspace,'--invocation-id',id], { cwd: plugin });
  assert.equal(sha(bytes),result.evidence.sha256);
  const parsed=JSON.parse(bytes);
+ if (mode === '--parity' && parsed.error?.code === 'foreman_workcell_blocked') {
+   console.error(JSON.stringify({ foreman_diagnostic: parsed.error.details }));
+ }
  evidence.push({kind,evidence:result.evidence,product_verdict:parsed.result?.verdict??parsed.result?.ok??parsed.result?.status??parsed.result?.valid??null});
 }
 function terminalApproval(requestId, answer) {

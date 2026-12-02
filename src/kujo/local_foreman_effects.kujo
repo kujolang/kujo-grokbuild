@@ -88,8 +88,11 @@ export func foreman_run(req, binding, input, invoke_child) {
         if value(outcome, "ok", false)&&tried["exit_code"] == 0 {status = "passed"}
         else if value(outcome, "stage", "") == "workload-failed" {status = "failed"}
         if status == "blocked" {
+            cause := value(outcome, "error", "")
+            if byte_length(cause) > 1024 {cause = "Inspect the canonical Workcell diagnostic."}
             return {"ok": false, "code": "foreman_workcell_blocked", "message": "Workcell did not complete the verification workload.",
-                "details": {"receipt_path": value(outcome, "receipt_path", null), "stage": value(outcome, "stage", "unknown")}}
+                "details": {"receipt_path": value(outcome, "receipt_path", null), "stage": value(outcome, "stage", "unknown"),
+                    "cause": cause}}
         }
         return {"ok": true, "result": {"status": status, "receipt": outcome, "executor": "workcell"}}
     }
