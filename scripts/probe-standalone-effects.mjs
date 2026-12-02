@@ -112,7 +112,12 @@ if (mode === '--production-routes') {
 }
 let parityServer;
 if (mode === '--parity') {
-  await fixture('main.kujo', 'print("Foreman parity fixture")\n');
+  if (process.env.KUJO_PROBE_FOREMAN_IMAGE) {
+    await fixture('main.kujo', 'print("Foreman parity fixture")\n');
+    await mkdir(join(workspace, 'tests'));
+    await fixture('tests/smoke.kujo', 'print("verified")\n');
+    await fixture('tests/smoke.out', 'verified\n');
+  }
   git('add', 'main.kujo');
   git('commit', '-qm', 'Foreman check fixture');
   const args = ['src/bootstrap/setup.mjs', 'setup', '--workspace', workspace, '--profile', 'full'];
@@ -250,10 +255,37 @@ try {
  console.log(JSON.stringify({ready: (await client.call('kujo_status')).ready_local_abilities}));
  if (mode === '--parity') {
   if (process.env.KUJO_PROBE_FOREMAN_IMAGE) {
-    const checked = await trial('kujo.foreman.verification.execute', {
-      repository: '.', check_id: 'verify-kujo-check', idempotency_key: 'standalone-foreman-parity',
-    }, true);
-    assert.equal(checked?.status, 'passed');
+    productEvidence.foreman = [];
+    const verify = async (check, expected) => {
+      const result = await trial('kujo.foreman.verification.execute', {
+        repository: '.', check_id: check, idempotency_key: 'parity-' + check + '-' + expected,
+      }, true);
+      assert.equal(result?.status, expected);
+      assert.equal(result.executor, 'workcell');
+      const summary = result.receipt;
+      assert.equal(summary.schema_version, 'workcell-run-summary/v1');
+      assert.equal(summary.ok, expected === 'passed');
+      const bytes = await readFile(summary.receipt_path);
+      const receipt = JSON.parse(bytes);
+      assert.equal(receipt.source_commit, git('rev-parse', 'HEAD').toString().trim());
+      assert.equal(receipt.network_mode, 'none');
+      assert.deepEqual(receipt.secret_names, []);
+      assert.equal(receipt.container_image_id, process.env.KUJO_PROBE_FOREMAN_IMAGE);
+      assert.equal(receipt.verification.execution_succeeded, expected === 'passed');
+      assert.equal(receipt.exit_code === 0, expected === 'passed');
+      assert.equal(git('status', '--porcelain').toString(), '');
+      productEvidence.foreman.push({
+        check_id: check, verdict: result.status, workcell_run_id: summary.run_id, receipt_sha256: sha(bytes),
+        image: receipt.container_image_id, source_commit: receipt.source_commit, workcell_status: receipt.final_status,
+        ability_receipt_id: evidence.at(-1).evidence.receipt_id,
+      });
+    };
+    await verify('verify-kujo-check', 'passed');
+    await verify('verify-kujo-tests', 'passed');
+    await fixture('main.kujo', 'print(\n');
+    git('add', 'main.kujo');
+    git('commit', '-qm', 'verification fixture with syntax failure');
+    await verify('verify-kujo-check', 'failed');
   }
   if (process.env.KUJO_PROBE_LENS_BROWSERS) {
     const url = 'http://127.0.0.1:' + parityServer.address().port + '/';

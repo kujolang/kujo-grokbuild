@@ -36,6 +36,31 @@ jobs:
           tar -xzf kujo-grokbuild-*.tar.gz -C "$extract"
           cd "$extract/kujo-grokbuild"
           npm test
+      - name: Verify Foreman against isolated Workcell
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          build=$(mktemp -d)
+          runtime=$(command -v kujo)
+          expected=$(jq -er '.runtimes["linux-x64"].binary_sha256' manifests/dependencies.json)
+          printf '%s  %s\n' "$expected" "$runtime" | sha256sum -c -
+          install -m 0755 "$runtime" "$build/kujo"
+          cat > "$build/Dockerfile" <<'DOCKERFILE'
+          FROM docker.io/library/debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          COPY kujo /usr/local/bin/kujo
+          DOCKERFILE
+          docker build --tag kujo-grokbuild-foreman-proof "$build"
+          export KUJO_PROBE_FOREMAN_IMAGE
+          KUJO_PROBE_FOREMAN_IMAGE=$(docker image inspect --format '{{.Id}}' kujo-grokbuild-foreman-proof)
+          export KUJO_GROKBUILD_DOCKER_BINARY
+          KUJO_GROKBUILD_DOCKER_BINARY=$(command -v docker)
+          export KUJO_GROKBUILD_DOCKER_SOCKET=/var/run/docker.sock
+          node scripts/probe-standalone-effects.mjs "$RUNNER_TEMP/foreman-proof.json" --parity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.os == 'ubuntu-latest' && always()
+        with:
+          name: foreman-workcell-proof
+          path: ${{ runner.temp }}/foreman-proof.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: kujo-grokbuild-${{ matrix.os }}
