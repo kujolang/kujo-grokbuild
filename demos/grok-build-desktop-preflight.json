@@ -1,0 +1,15 @@
+{
+  "schema": "kujo.grokbuild.desktop-preflight/v1",
+  "vendor_install_docs": "https://docs.grok.com/build/agents-window/help/getting-started/install",
+  "version": "3.32.24",
+  "architecture": "x64",
+  "platform": "darwin",
+  "disk_image_sha256": "51a734b5e4fa4b601a73f8e3300b885b431f002cd1b75d2be0b882d14507d555",
+  "code_signature_verified": true,
+  "isolated_profile": true,
+  "native_process_started": true,
+  "plugin_installer_completed": true,
+  "workspace_registration_written": true,
+  "ui_automation": "timed_out",
+  "native_execution_verified": false
+}

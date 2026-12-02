@@ -1,7 +1,7 @@
 {
   "platform": "darwin",
   "architecture": "x64",
-  "version": "grok 2.0.5 (d7d7ffad0170, public 1.0.96) [unified]",
+  "version": "grok 1.0.98 (11c359439e88)",
   "credential_free": true,
   "server": "kujo-workspace",
   "rejected_without_trust": true,

@@ -69,6 +69,23 @@ func verify_cli(evidence) {
     }
 }
 
+func verify_startup(evidence) {
+    assert(evidence["schema"] == "kujo.grokbuild.startup-overhead/v1"&&
+    evidence["warmup_pairs"] >= 3&&evidence["target_ms"] == 100, "Invalid startup benchmark contract")
+    for path in ["bin/kujo-grokbuild", "src/host/mcp.mjs", "src/host/profiles.mjs"] {
+        source := read_file_beneath(".", path, 65536)
+        assert(sha256(source) == evidence["source_sha256"][path], "Startup evidence predates " + path)
+    }
+    samples := evidence["samples"]
+    assert(type(samples) == "array"&&len(samples) >= 24, "At least 24 paired launcher samples are required")
+    passing := 0
+    for sample in samples {
+        assert(sample["plugin_ms"] > 0&&sample["baseline_ms"] > 0, "Invalid startup timing")
+        if sample["plugin_ms"] - sample["baseline_ms"] < 100 {passing = passing + 1}
+    }
+    assert(passing * 100 >= len(samples) * 95, "Paired launcher overhead exceeded 100 ms at the 95th percentile")
+}
+
 manifest := parse_json(read_file_beneath(".", "manifests/release-gates.json", 65536))
 assert(manifest["schema"] == "kujo.grokbuild.release-gates/v1", "Unrecognized release gate schema")
 gates := manifest["gates"]
@@ -99,6 +116,7 @@ for gate in gates {
     if gate["status"] != "passed" {continue}
     if gate["id"] == "local-canonical-pack" {verify_local_packs(parse_json(evidence))}
     if gate["id"] == "grok-build-cli-registration" {verify_cli(parse_json(evidence))}
+    if gate["id"] == "startup-budget" {verify_startup(parse_json(evidence))}
 }
 ready := len(blocked) == 0
 print(to_json({"ready": ready, "gates_checked": len(gates), "blocked": blocked}))

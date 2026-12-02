@@ -1,0 +1,116 @@
+{
+  "schema": "kujo.grokbuild.startup-overhead/v1",
+  "scope": "Native MCP launcher from spawn through initialize, paired with a minimal Node stdio initialize response. Grok Build UI overhead is outside this measurement.",
+  "environment": {
+    "platform": "darwin",
+    "arch": "x64",
+    "os": "25.6.0",
+    "node": "v26.12.1",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz"
+  },
+  "warmup_pairs": 3,
+  "target_ms": 100,
+  "source_sha256": {
+    "bin/kujo-grokbuild": "8ccfdfd8a0a8533e0c839f30c7ea8f5627fe7e0708b8ffe3934824a57d5a9f98",
+    "src/host/mcp.mjs": "01c3c5b2a3e54c5d576f21d7923d6dad373956d439f465e1f76609b2839c9944",
+    "src/host/profiles.mjs": "4d5cdb686567e8c5971b5513671745cc0c4251d30bc61c18d9828a03d1e941da"
+  },
+  "samples": [
+    {
+      "baseline_ms": 229.54,
+      "plugin_ms": 175.38
+    },
+    {
+      "baseline_ms": 100.57,
+      "plugin_ms": 125.36
+    },
+    {
+      "baseline_ms": 104.01,
+      "plugin_ms": 130.51
+    },
+    {
+      "baseline_ms": 103.33,
+      "plugin_ms": 129.29
+    },
+    {
+      "baseline_ms": 107.05,
+      "plugin_ms": 127.72
+    },
+    {
+      "baseline_ms": 104.59,
+      "plugin_ms": 129.08
+    },
+    {
+      "baseline_ms": 112.01,
+      "plugin_ms": 119.01
+    },
+    {
+      "baseline_ms": 87.37,
+      "plugin_ms": 109.6
+    },
+    {
+      "baseline_ms": 82.78,
+      "plugin_ms": 106.84
+    },
+    {
+      "baseline_ms": 91.08,
+      "plugin_ms": 111.17
+    },
+    {
+      "baseline_ms": 93.83,
+      "plugin_ms": 104.1
+    },
+    {
+      "baseline_ms": 100.64,
+      "plugin_ms": 114.72
+    },
+    {
+      "baseline_ms": 91.24,
+      "plugin_ms": 104.42
+    },
+    {
+      "baseline_ms": 96.81,
+      "plugin_ms": 115.38
+    },
+    {
+      "baseline_ms": 102.26,
+      "plugin_ms": 117.77
+    },
+    {
+      "baseline_ms": 96.98,
+      "plugin_ms": 115.41
+    },
+    {
+      "baseline_ms": 90.99,
+      "plugin_ms": 115.76
+    },
+    {
+      "baseline_ms": 99.16,
+      "plugin_ms": 115.78
+    },
+    {
+      "baseline_ms": 107.61,
+      "plugin_ms": 111.59
+    },
+    {
+      "baseline_ms": 104.35,
+      "plugin_ms": 119.76
+    },
+    {
+      "baseline_ms": 94.29,
+      "plugin_ms": 109.01
+    },
+    {
+      "baseline_ms": 103.65,
+      "plugin_ms": 122.47
+    },
+    {
+      "baseline_ms": 99.33,
+      "plugin_ms": 120.14
+    },
+    {
+      "baseline_ms": 93.89,
+      "plugin_ms": 108.18
+    }
+  ]
+}

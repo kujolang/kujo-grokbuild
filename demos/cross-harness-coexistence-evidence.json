@@ -1,0 +1,40 @@
+{
+  "schema": "kujo.grokbuild.coexistence-probe/v1",
+  "test_scope": "Disposable macOS x64 checkout and isolated user state, local source checkouts for CMD/OpenCode, no account or model calls",
+  "checks": {
+    "cmd_and_opencode_installed_before_grok": true,
+    "grok_installed_registered_invoked_unregistered_and_binding_disabled": true,
+    "other_host_configs_digest_unchanged": true,
+    "other_host_receipts_after_grok_removal": true
+  },
+  "revisions": {
+    "cmd": "f2c35c2d1fbbae8f26da85372e5288333b9f3058",
+    "opencode": "d3d6b2ccb69d53e90ca6b3821c2fc46e171b0370"
+  },
+  "receipts": {
+    "cmd": {
+      "ability_id": "kujo.patchbrief.changes.summarize",
+      "receipt_id": "receipt-0d289710-a371-470c-be8d-da55c270566e",
+      "invocation_id": "invocation-c6b4b3de-8142-4bff-b8c5-b7f1b87833d5",
+      "status": "succeeded"
+    },
+    "opencode": {
+      "ability_id": "kujo.patchbrief.changes.summarize",
+      "receipt_id": "receipt-fdc3acfb-e2eb-4f2d-a87b-ab78074be2c0",
+      "invocation_id": "e6d71a61-43c8-4bb1-ad7c-92cc3a0ab731",
+      "status": "succeeded"
+    },
+    "grok_build": {
+      "ability_id": "kujo.patchbrief.changes.summarize",
+      "invocation_id": "1796216805832-620fbc7a-3e74-478c-86d2-a9ad6cf4ccad",
+      "receipt_id": "receipt-c528fd760cf8a1ca6d09dba2",
+      "status": "succeeded",
+      "sha256": "6310352838f1873a8b98f03d908f85579874a3303d657284162479a85868e9f6"
+    }
+  },
+  "unverified": [
+    "Pi and Hermes",
+    "cross-harness update",
+    "portable receipt import"
+  ]
+}

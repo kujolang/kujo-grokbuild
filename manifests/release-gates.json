@@ -10,7 +10,7 @@
     { "id": "factory-integration", "status": "blocked", "evidence": "docs/FACTORIES.md" },
     { "id": "cross-harness-coexistence", "status": "blocked", "evidence": "docs/COMPATIBILITY.md" },
     { "id": "flagship-demonstrations", "status": "blocked", "evidence": "demos/README.md" },
-    { "id": "startup-budget", "status": "blocked", "evidence": "docs/PERFORMANCE.md" },
+    { "id": "startup-budget", "status": "passed", "evidence": "benchmarks/grokbuild-startup-overhead-macos-x64.json" },
     { "id": "distribution-authorization", "status": "blocked", "evidence": "docs/RELEASING.md" }
   ]
 }
