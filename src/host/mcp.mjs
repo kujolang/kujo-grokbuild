@@ -79,7 +79,11 @@ process.stdout.on('error', err => {
 
 function toolResult(id, result) {
   let encoded = JSON.stringify(result);
-  if (Buffer.byteLength(JSON.stringify(encoded)) > MAX_RESULT) {
+  const bytes = Buffer.byteLength(encoded);
+  // Encoded JSON contains no literal control characters. Its enclosing
+  // JSON string adds two quotes and at most one byte per existing byte.
+  if (bytes + 2 > MAX_RESULT ||
+      (2 * bytes + 2 > MAX_RESULT && Buffer.byteLength(JSON.stringify(encoded)) > MAX_RESULT)) {
     result = { ok: false, code: 'result_limit', message: 'Result exceeds the MCP response budget. Use narrower inspection.' };
     encoded = JSON.stringify(result);
   }
