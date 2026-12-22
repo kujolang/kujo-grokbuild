@@ -77,7 +77,7 @@ test('dependency manifest pins four runtime targets and committed source integri
   const lock = await json('manifests/dependencies.json');
   assert.equal(Object.keys(lock.runtimes).length, 4);
   for (const pin of Object.values(lock.runtimes)) {
-    assert.match(pin.url, /^https:\/\/github\.com\/kujolang\/kujo\/releases\/download\/v1\.10\.0\//);
+    assert.match(pin.url, /^https:\/\/github\.com\/kujolang\/kujo\/releases\/download\/v1\.11\.0\//);
     assert.match(pin.sha256, /^[0-9a-f]{64}$/);
     assert.match(pin.binary_sha256, /^[0-9a-f]{64}$/);
   }
