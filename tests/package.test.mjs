@@ -251,3 +251,15 @@ test('pinned file verification requires exact regular bytes', async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('factory metadata matches each pinned release', async () => {
+  const sources = await json('manifests/ecosystem.json');
+  const factories = (await json('manifests/catalog.json')).filter(row => row.kind === 'factory');
+  assert.equal(factories.length, 5);
+  for (const factory of factories) {
+    const source = sources.find(row => row.repository === factory.source.repository);
+    assert.equal(factory.source.commit, source.commit, factory.id);
+    assert.equal(factory.package_version, source.nearest_tag.replace(/^v/, ''), factory.id);
+    assert.ok(factory.setup && factory.engines.node, factory.id);
+  }
+});

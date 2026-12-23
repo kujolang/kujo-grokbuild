@@ -1845,7 +1845,7 @@
     "execution": "canonical-setup",
     "status": "Supported with external configuration",
     "dependency": "@kujolang/software-factory",
-    "package_version": "0.2.0",
+    "package_version": "0.2.1",
     "bin": {
       "software-factory": "bin/software-factory.mjs"
     },
@@ -1855,7 +1855,7 @@
     "setup": "node scripts/setup.mjs",
     "source": {
       "repository": "software-factory",
-      "commit": "8489ab2dc05df6f20ca7f5bd616c85dcb4601f9d",
+      "commit": "d12f1a4728699f461d279e9b19a437ebfac8a96c",
       "path": "package.json"
     },
     "manual_url": "https://github.com/kujolang/software-factory"
@@ -1873,7 +1873,7 @@
     "execution": "canonical-setup",
     "status": "Supported with external configuration",
     "dependency": "@kujolang/webops-factory",
-    "package_version": "0.1.0",
+    "package_version": "0.1.1",
     "bin": null,
     "engines": {
       "node": ">=26.12.1 <27"
@@ -1881,7 +1881,7 @@
     "setup": "node scripts/setup.mjs",
     "source": {
       "repository": "webops-factory",
-      "commit": "fa669512d654218dc27fb8395a1be7c86e829694",
+      "commit": "82eaa57036af4b5ac444704c3498e84587f8024c",
       "path": "package.json"
     },
     "manual_url": "https://github.com/kujolang/webops-factory"
@@ -1899,7 +1899,7 @@
     "execution": "canonical-setup",
     "status": "Supported with external configuration",
     "dependency": "@kujolang/videoops-factory",
-    "package_version": "0.1.0",
+    "package_version": "0.1.1",
     "bin": null,
     "engines": {
       "node": ">=26.12.1 <27"
@@ -1907,7 +1907,7 @@
     "setup": "node scripts/setup.mjs",
     "source": {
       "repository": "videoops-factory",
-      "commit": "16612b71aa4b0f70b76db02b28c3a76e5fa0136f",
+      "commit": "c979408eb817ab5dc69aca9f83d7f53f947648b4",
       "path": "package.json"
     },
     "manual_url": "https://github.com/kujolang/videoops-factory"
@@ -1925,7 +1925,7 @@
     "execution": "canonical-setup",
     "status": "Supported with external configuration",
     "dependency": "@kujolang/publishing-house-factory",
-    "package_version": "0.1.0",
+    "package_version": "0.1.1",
     "bin": null,
     "engines": {
       "node": ">=26.12.1 <27"
@@ -1933,7 +1933,7 @@
     "setup": "node scripts/setup.mjs",
     "source": {
       "repository": "publishing-house-factory",
-      "commit": "1c3b171d1338ce644e0c3beb5c653ce2e46a52af",
+      "commit": "dd546b1fd0439f348708a39fd0ddd42475e4b9a5",
       "path": "package.json"
     },
     "manual_url": "https://github.com/kujolang/publishing-house-factory"
@@ -1951,7 +1951,7 @@
     "execution": "canonical-setup",
     "status": "Supported with external configuration",
     "dependency": "@kujolang/product-launch-factory",
-    "package_version": "0.1.0",
+    "package_version": "0.1.1",
     "bin": null,
     "engines": {
       "node": ">=26.12.1 <27"
@@ -1959,7 +1959,7 @@
     "setup": "python3 scripts/setup.py",
     "source": {
       "repository": "product-launch-factory",
-      "commit": "15dbf37e5810b7e0ce2c36412f652fb850f4d46a",
+      "commit": "0bdc5b3ffdd4f83f1424ecda981b5f0a2ad62e3f",
       "path": "package.json"
     },
     "manual_url": "https://github.com/kujolang/product-launch-factory"

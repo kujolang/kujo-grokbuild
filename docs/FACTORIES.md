@@ -15,3 +15,5 @@ Use the owning project's pinned checkout and review its requirements. Each facto
 ## Independent service connection
 
 Where an operator already runs an authenticated canonical Ability gateway, the [Kujo Ability connector](https://github.com/kujolang/mcp/tree/main/integrations/kujo-ability) can coexist with Kujo for Grok Build. Follow the connector’s own host setup instructions. Its authorization and receipts remain separate.
+
+The catalog pins Software Factory 0.2.1 and the other four factories at 0.1.1. Discovery verifies metadata only. Live setup and execution require separate host acceptance.
