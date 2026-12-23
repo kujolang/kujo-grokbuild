@@ -5,112 +5,112 @@
     "platform": "darwin",
     "arch": "x64",
     "os": "25.6.0",
-    "node": "v26.12.1",
+    "node": "v22.23.4",
     "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz"
   },
   "warmup_pairs": 3,
   "target_ms": 100,
   "source_sha256": {
     "bin/kujo-grokbuild": "8ccfdfd8a0a8533e0c839f30c7ea8f5627fe7e0708b8ffe3934824a57d5a9f98",
-    "src/host/mcp.mjs": "00fe5bcbba46b9220fea17a435d9ae1c3fb3d2826415982a6f193fea4cdd25e3",
+    "src/host/mcp.mjs": "c20cb66f6edf1ab6fa6bad06fa2ffca095c1caba1cc78be1716574347e193f8a",
     "src/host/profiles.mjs": "4d5cdb686567e8c5971b5513671745cc0c4251d30bc61c18d9828a03d1e941da"
   },
   "samples": [
     {
-      "baseline_ms": 143.42,
-      "plugin_ms": 160.4
+      "baseline_ms": 187.9,
+      "plugin_ms": 286.62
     },
     {
-      "baseline_ms": 130.92,
-      "plugin_ms": 154.69
+      "baseline_ms": 198.63,
+      "plugin_ms": 311.6
     },
     {
-      "baseline_ms": 131.41,
-      "plugin_ms": 158.62
+      "baseline_ms": 234.42,
+      "plugin_ms": 237.58
     },
     {
-      "baseline_ms": 135.89,
-      "plugin_ms": 173.88
+      "baseline_ms": 212.03,
+      "plugin_ms": 271.16
     },
     {
-      "baseline_ms": 133.9,
-      "plugin_ms": 160.58
+      "baseline_ms": 208.05,
+      "plugin_ms": 241.39
     },
     {
-      "baseline_ms": 133.82,
-      "plugin_ms": 185.44
+      "baseline_ms": 169.74,
+      "plugin_ms": 229.39
     },
     {
-      "baseline_ms": 144.11,
-      "plugin_ms": 151.68
+      "baseline_ms": 160.87,
+      "plugin_ms": 217.43
     },
     {
-      "baseline_ms": 134.13,
-      "plugin_ms": 165.71
+      "baseline_ms": 161.15,
+      "plugin_ms": 222.41
     },
     {
-      "baseline_ms": 130.18,
-      "plugin_ms": 152.88
+      "baseline_ms": 165.04,
+      "plugin_ms": 213.7
     },
     {
-      "baseline_ms": 156.38,
-      "plugin_ms": 177.84
+      "baseline_ms": 161.97,
+      "plugin_ms": 224.96
     },
     {
-      "baseline_ms": 150.37,
-      "plugin_ms": 184.84
+      "baseline_ms": 175.15,
+      "plugin_ms": 212.6
     },
     {
-      "baseline_ms": 140.54,
-      "plugin_ms": 171.82
+      "baseline_ms": 154.61,
+      "plugin_ms": 225.99
     },
     {
-      "baseline_ms": 149.96,
-      "plugin_ms": 168.72
+      "baseline_ms": 162.45,
+      "plugin_ms": 215.39
     },
     {
-      "baseline_ms": 144.95,
-      "plugin_ms": 153.4
+      "baseline_ms": 180.76,
+      "plugin_ms": 231.25
     },
     {
-      "baseline_ms": 142.45,
-      "plugin_ms": 169.88
+      "baseline_ms": 166.49,
+      "plugin_ms": 251.92
     },
     {
-      "baseline_ms": 149.35,
-      "plugin_ms": 148.83
+      "baseline_ms": 183.57,
+      "plugin_ms": 223.49
     },
     {
-      "baseline_ms": 142.85,
-      "plugin_ms": 175.02
+      "baseline_ms": 156.1,
+      "plugin_ms": 220.74
     },
     {
-      "baseline_ms": 137.7,
-      "plugin_ms": 170.55
+      "baseline_ms": 169.52,
+      "plugin_ms": 219.07
     },
     {
-      "baseline_ms": 130.19,
-      "plugin_ms": 164.19
+      "baseline_ms": 173.64,
+      "plugin_ms": 243.92
     },
     {
-      "baseline_ms": 133.23,
-      "plugin_ms": 161.86
+      "baseline_ms": 376.75,
+      "plugin_ms": 229.53
     },
     {
-      "baseline_ms": 141.96,
-      "plugin_ms": 154.61
+      "baseline_ms": 177.46,
+      "plugin_ms": 232.66
     },
     {
-      "baseline_ms": 141.08,
-      "plugin_ms": 159.24
+      "baseline_ms": 182.19,
+      "plugin_ms": 270.39
     },
     {
-      "baseline_ms": 137.04,
-      "plugin_ms": 163.15
+      "baseline_ms": 217.32,
+      "plugin_ms": 234.79
     },
     {
-      "baseline_ms": 140.06,
-      "plugin_ms": 170.4
+      "baseline_ms": 157.11,
+      "plugin_ms": 224.09
     }
   ]
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Pin Kujo 1.11.0 and align the five factory catalog entries with their verified releases.
+- Publish developer source on GitHub. The seven outstanding production checks remain documented in [Production readiness](docs/PRODUCTION-READINESS.md).
+
 ## 0.1.0
 
 - The native plugin, launcher and state use the `kujo-grokbuild` identity.

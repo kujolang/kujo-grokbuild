@@ -1,6 +1,6 @@
 # Kujo for Grok Build
 
-[![Version](https://img.shields.io/badge/version-0.1.0-black)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.1-black)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 [![Ability verification](https://img.shields.io/badge/standalone%20Abilities-80%2F80-black)](docs/CAPABILITY-PARITY.md)

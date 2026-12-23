@@ -263,3 +263,14 @@ test('factory metadata matches each pinned release', async () => {
     assert.ok(factory.setup && factory.engines.node, factory.id);
   }
 });
+
+test('the developer release reports one version across plugins, MCP and telemetry', async () => {
+  const { version } = await json('package.json');
+  for (const prefix of ['', 'observer/', 'specialists/']) {
+    assert.equal((await json(prefix + '.cursor-plugin/plugin.json')).version, version);
+  }
+  assert.ok((await read('src/host/mcp.mjs')).includes(`serverInfo: { name: 'kujo-grokbuild', version: '${version}' }`));
+  const telemetry = await read('src/kujo/local_tools.kujo');
+  assert.ok(telemetry.includes(`"name": "kujo-grokbuild", "version": "${version}"`));
+  assert.ok(telemetry.includes(`"adapter_version": "${version}"`));
+});

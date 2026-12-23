@@ -11,7 +11,7 @@ const reference = [
   "const { createInterface } = require('node:readline');",
   "createInterface({input:process.stdin}).on('line', line => {",
   "  const msg = JSON.parse(line);",
-  "  if (msg.method === 'initialize') console.log(JSON.stringify({jsonrpc:'2.0',id:msg.id,result:{protocolVersion:msg.params.protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'kujo-grokbuild',version:'0.1.0'}}}));",
+  "  if (msg.method === 'initialize') console.log(JSON.stringify({jsonrpc:'2.0',id:msg.id,result:{protocolVersion:msg.params.protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'kujo-grokbuild',version:'0.1.1'}}}));",
   "});",
 ].join('\n');
 const control = { command: process.execPath, args: ['--input-type=commonjs', '-e', reference] };

@@ -293,8 +293,8 @@ func watchdog(req, binding, input) {
         specified["method"] = "POST"
         specified["headers"]["Content-Type"] = "application/json"
         specified["body"] = to_json({"schema_version": "watchdog.telemetry.v2", "batch_id": "kujo-grokbuild:" + id,
-            "sent_at": stamp, "producer": {"name": "kujo-grokbuild", "version": "0.1.0", "adapter_id": "kujo.grokbuild.local",
-                "adapter_version": "0.1.0", "original_schema": "kujo.ability/v1"}, "records": [event]})
+            "sent_at": stamp, "producer": {"name": "kujo-grokbuild", "version": "0.1.1", "adapter_id": "kujo.grokbuild.local",
+                "adapter_version": "0.1.1", "original_schema": "kujo.ability/v1"}, "records": [event]})
     }
     try {
         match http_request(origin + path, specified) {
